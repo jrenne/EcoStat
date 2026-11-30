@@ -1,19 +1,25 @@
-# Using the course in RStudio
+# Using the course examples in RStudio
 
-The R examples use AEC for the course datasets and functions.
+The examples use AEC. Install it once from the RStudio Console:
 
-To use the course in RStudio, download and extract the project, then open
-`EcoStat_bookdown.Rproj`. In the RStudio Console, run the setup once:
+```r
+install.packages("remotes")
+remotes::install_github("jrenne/AEC@v0.2.0", upgrade = "never")
+```
+
+At the start of each session, load it with:
+
+```r
+library(AEC)
+```
+
+## Rebuilding or editing the book
+
+Open `EcoStat_bookdown.Rproj` from the complete source project in RStudio. Run the following in its Console:
 
 ```r
 source("scripts/setup.R")
-```
-
-It installs the course packages and loads AEC. Wait for **AEC is ready**.
-When reopening the project in a later session, run:
-
-```r
-source("scripts/start.R")
+source("scripts/build.R")
 ```
 
 ## Package versions for rebuilding the book

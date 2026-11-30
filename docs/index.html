@@ -367,20 +367,13 @@ div.csl-indent {
 <p><strong>Notation.</strong> Bold letters denote vectors and matrices; a prime denotes transpose. The identity matrix is <span class="math inline">\(\mathbf{Id}_n\)</span>, the vector of ones is <span class="math inline">\(\mathbf{1}_n\)</span>, and <span class="math inline">\(\mathbb{I}_{A}\)</span> is the indicator of event <span class="math inline">\(A\)</span>. Fisher information uses a different symbol: <span class="math inline">\(\mathcal{I}_Y(\boldsymbol\theta)\)</span> is information per observation and <span class="math inline">\(\mathbf{I}(\boldsymbol\theta)\)</span> is full-sample information. For i.i.d. observations, <span class="math inline">\(\mathbf{I}=n\mathcal{I}_Y\)</span>. The second argument of <span class="math inline">\(\mathcal{N}(\mu,\sigma^2)\)</span> is a variance, or a covariance matrix in the multivariate case. We distinguish an exact distribution (<span class="math inline">\(\sim\)</span>), a large-sample approximation (<span class="math inline">\(\overset{a}{\sim}\)</span>), and a limiting distribution (<span class="math inline">\(\overset{d}{\rightarrow}\)</span>). Dimensions and any local changes of notation are stated where introduced.</p>
 <div id="running-examples" class="section level2 unnumbered hasAnchor">
 <h2>Running the examples in RStudio<a href="index.html#running-examples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>The R examples use <strong>AEC</strong>, a package that contains the course datasets and functions. Follow these steps to get started.</p>
-<p><strong>The first time</strong></p>
-<ol style="list-style-type: decimal">
-<li>Install <strong>R</strong> and <strong>RStudio</strong> if needed, using the links below.</li>
-<li><a href="https://github.com/jrenne/EcoStat/archive/refs/heads/main.zip">Download the course files</a> and extract the ZIP archive.</li>
-<li>Open the file <code>EcoStat_bookdown.Rproj</code> in RStudio.</li>
-<li>Click the <strong>Console</strong> tab (the pane with the <code>&gt;</code> prompt). Copy the following line into it and press <strong>Enter</strong>:</li>
-</ol>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/setup.R&quot;</span>)</span></code></pre></div>
-<p>This installs the packages used in the course and loads AEC. Keep your internet connection on and wait for the message <strong>AEC is ready</strong>. You can then run the examples.</p>
-<p><strong>When you return to the course</strong></p>
-<p>Open <code>EcoStat_bookdown.Rproj</code> in RStudio again. In the <strong>Console</strong>, run:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb2-1"><a href="index.html#cb2-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/start.R&quot;</span>)</span></code></pre></div>
-<p>You can now copy code from a chapter into a new R script in RStudio. To run a line, place the cursor on it and click <strong>Run</strong> at the top of the script editor. The results appear in the Console or the <strong>Plots</strong> tab.</p>
+<p>The course uses <strong>AEC</strong> for its datasets.</p>
+<p><strong>Install once.</strong> Open RStudio and click the <strong>Console</strong> tab (the pane with the <code>&gt;</code> prompt). Paste these two lines and press <strong>Enter</strong>. An internet connection is needed for installation.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;remotes&quot;</span>)</span>
+<span id="cb1-2"><a href="index.html#cb1-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;jrenne/AEC@v0.2.0&quot;</span>, <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span></code></pre></div>
+<p><strong>At the start of each session.</strong> Run this line in the RStudio Console:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb2-1"><a href="index.html#cb2-1" tabindex="-1"></a><span class="fu">library</span>(AEC)</span></code></pre></div>
+<p>You can then copy an example into a new R script and click <strong>Run</strong> to execute it. Additional R packages are introduced in the chapters that use them.</p>
 <p><strong>Data and examples.</strong> Appendix <a href="data-appendix.html#data-appendix">10</a> describes the packaged data and maps them to the applications. Simulated and hypothetical examples are identified as such. A recorded-data comparison, a probability experiment that samples from those records, and a model for a wider population are different objects; each example states which one it uses.</p>
 <p><strong>Useful R links:</strong></p>
 <ul>

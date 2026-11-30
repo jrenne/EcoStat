@@ -260,42 +260,26 @@ Definitions and propositions state the core results. Examples show how those res
 \section*{Running the examples in RStudio}\label{running-examples}
 \addcontentsline{toc}{section}{Running the examples in RStudio}
 
-The R examples use \textbf{AEC}, a package that contains the course datasets and functions. Follow these steps to get started.
+The course uses \textbf{AEC} for its datasets.
 
-\textbf{The first time}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Install \textbf{R} and \textbf{RStudio} if needed, using the links below.
-\item
-  \href{https://github.com/jrenne/EcoStat/archive/refs/heads/main.zip}{Download the course files} and extract the ZIP archive.
-\item
-  Open the file \texttt{EcoStat\_bookdown.Rproj} in RStudio.
-\item
-  Click the \textbf{Console} tab (the pane with the \texttt{\textgreater{}} prompt). Copy the following line into it and press \textbf{Enter}:
-\end{enumerate}
+\textbf{Install once.} Open RStudio and click the \textbf{Console} tab (the pane with the \texttt{\textgreater{}} prompt). Paste these two lines and press \textbf{Enter}. An internet connection is needed for installation.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{source}\NormalTok{(}\StringTok{"scripts/setup.R"}\NormalTok{)}
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"remotes"}\NormalTok{)}
+\NormalTok{remotes}\SpecialCharTok{::}\FunctionTok{install\_github}\NormalTok{(}\StringTok{"jrenne/AEC@v0.2.0"}\NormalTok{, }\AttributeTok{upgrade =} \StringTok{"never"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-This installs the packages used in the course and loads AEC. Keep your internet connection on and wait for the message \textbf{AEC is ready}. You can then run the examples.
-
-\textbf{When you return to the course}
-
-Open \texttt{EcoStat\_bookdown.Rproj} in RStudio again. In the \textbf{Console}, run:
+\textbf{At the start of each session.} Run this line in the RStudio Console:
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{source}\NormalTok{(}\StringTok{"scripts/start.R"}\NormalTok{)}
+\FunctionTok{library}\NormalTok{(AEC)}
 \end{Highlighting}
 \end{Shaded}
 
-You can now copy code from a chapter into a new R script in RStudio. To run a line, place the cursor on it and click \textbf{Run} at the top of the script editor. The results appear in the Console or the \textbf{Plots} tab.
+You can then copy an example into a new R script and click \textbf{Run} to execute it. Additional R packages are introduced in the chapters that use them.
 
 \textbf{Data and examples.} Appendix \ref{data-appendix} describes the packaged data and maps them to the applications. Simulated and hypothetical examples are identified as such. A recorded-data comparison, a probability experiment that samples from those records, and a model for a wider population are different objects; each example states which one it uses.
 

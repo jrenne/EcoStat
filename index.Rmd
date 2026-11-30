@@ -61,31 +61,22 @@ Definitions and propositions state the core results. Examples show how those res
 
 ## Running the examples in RStudio {#running-examples .unnumbered}
 
-The R examples use **AEC**, a package that contains the course datasets and functions. Follow these steps to get started.
+The course uses **AEC** for its datasets.
 
-**The first time**
-
-1. Install **R** and **RStudio** if needed, using the links below.
-2. [Download the course files](https://github.com/jrenne/EcoStat/archive/refs/heads/main.zip) and extract the ZIP archive.
-3. Open the file `EcoStat_bookdown.Rproj` in RStudio.
-4. Click the **Console** tab (the pane with the `>` prompt). Copy the following line into it and press **Enter**:
+**Install once.** Open RStudio and click the **Console** tab (the pane with the `>` prompt). Paste these two lines and press **Enter**. An internet connection is needed for installation.
 
 ```{r setupCompanion, eval=FALSE, ecostat_hide_pdf_code=FALSE, class.source="fold-none"}
-source("scripts/setup.R")
+install.packages("remotes")
+remotes::install_github("jrenne/AEC@v0.2.0", upgrade = "never")
 ```
 
-This installs the packages used in the course and loads AEC. Keep your internet connection on and wait for the message **AEC is ready**. You can then run the examples.
-
-**When you return to the course**
-
-Open `EcoStat_bookdown.Rproj` in RStudio again. In the **Console**, run:
+**At the start of each session.** Run this line in the RStudio Console:
 
 ```{r installCompanion, eval=FALSE, ecostat_hide_pdf_code=FALSE, class.source="fold-none"}
-source("scripts/start.R")
+library(AEC)
 ```
 
-You can now copy code from a chapter into a new R script in RStudio. To run a line, place the cursor on it and click **Run** at the top of the script editor. The results appear in the Console or the **Plots** tab.
-
+You can then copy an example into a new R script and click **Run** to execute it. Additional R packages are introduced in the chapters that use them.
 
 **Data and examples.** Appendix \@ref(data-appendix) describes the packaged data and maps them to the applications. Simulated and hypothetical examples are identified as such. A recorded-data comparison, a probability experiment that samples from those records, and a model for a wider population are different objects; each example states which one it uses.
 
