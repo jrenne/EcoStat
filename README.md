@@ -1,21 +1,30 @@
-# Reproducible course environment — November 2026
+# Using the course in RStudio
 
-Companion package: **AEC 0.2.0**, supplied as a source archive in
-`packages/`, with a SHA-256 manifest. The course does not install a moving
-GitHub branch or use an unrelated globally installed copy.
+The R examples use AEC for the course datasets and functions.
 
-Use R 4.5.1. From the complete course source directory:
+To use the course in RStudio, download and extract the project, then open
+`EcoStat_bookdown.Rproj`. In the RStudio Console, run the setup once:
 
-```sh
-Rscript --vanilla scripts/setup.R
-Rscript --vanilla scripts/build.R all
+```r
+source("scripts/setup.R")
 ```
+
+It installs the course packages and loads AEC. Wait for **AEC is ready**.
+When reopening the project in a later session, run:
+
+```r
+source("scripts/start.R")
+```
+
+## Package versions for rebuilding the book
+
+The recorded environment uses R 4.5.1 and AEC 0.2.0.
 
 Setup restores the CRAN versions in `renv.lock` into `renv/library/`; it then
 installs the checked companion archive into `.course-library/`. Both are
 ignored by Git. CRAN restoration requires internet; subsequent course builds
 use the installed dependencies and packaged data without live data downloads.
-Use `html` or `pdf` instead of `all` for a single format. Pandoc is required;
+The book can also be rebuilt from the RStudio Console (see below). Pandoc is required;
 PDF also needs XeLaTeX. On macOS the build discovers RStudio's bundled Pandoc.
 Each format runs in a fresh R session. Existing global packages are unchanged.
 
@@ -28,9 +37,6 @@ Maintainers can explicitly select a newly reviewed source archive with
 Then run `scripts/check-companion.R` and rebuild both formats. This maintenance
 step updates the SHA-256 manifest; normal course builds never update it.
 
-Older installation/migration notes below are retained as historical context;
-the commands above supersede instructions to use GitHub HEAD or AEC_SOURCE_DIR.
-
 ---
 
 # Econometrics and Statistics
@@ -39,22 +45,17 @@ Course notes by Jean-Paul Renne. Sources are in this bookdown project; generated
 
 ## Reproduce the course
 
-The tested environment uses R 4.5.1. `renv.lock` records the R packages, including the exact GitHub commit of `AEC`. Use an R session started in this folder:
+After the setup above, rebuild both HTML and PDF from the RStudio Console:
 
 ```r
-install.packages("renv")
-renv::restore(lockfile = "renv.lock", library = "renv/library", prompt = FALSE)
+source("scripts/build.R")
 ```
 
-The project library is local and ignored by Git. These instructions do not change the global R library or automatically load a saved workspace. HTML needs Pandoc; the build script discovers the standard macOS RStudio-bundled installation when necessary. PDF also needs XeLaTeX (for example via TinyTeX).
-
-From a terminal, in this folder:
-
-```sh
-Rscript --vanilla scripts/build.R all
-```
-
-Use `html` or `pdf` instead of `all` to build one edition. EPUB remains an optional `epub` mode, but is not offered for download: its current converter reports unsupported mathematical notation and theorem references. The script checks package versions and the AEC commit before building. Keep `R/`, `scripts/`, `renv.lock`, the chapter files, styles, images, and bibliographies together. The script builds local files; it does not publish or push to GitHub.
+HTML needs Pandoc, which is included with RStudio. PDF also needs XeLaTeX
+(for example through TinyTeX). The build script detects RStudio's bundled
+Pandoc on macOS. It checks the recorded package versions and uses the supplied
+AEC archive. Keep the project files together. Builds write to `docs/` and do
+not publish automatically.
 
 `R/setup.R` loads the shared table formatting and gives each named R chunk a stable random seed. Explicit `set.seed()` calls in a chunk override that default. Chunk errors stop the build rather than being silently printed in the course. Do not rename chunks casually, since their labels also control figures, references, and simulation seeds.
 

@@ -37,6 +37,46 @@
   \KOMAoptions{parskip=half}}
 \makeatother
 \usepackage{xcolor}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
 \usepackage{longtable,booktabs,array}
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
@@ -179,7 +219,7 @@
 
 \title{Econometrics and Statistics}
 \author{Jean-Paul Renne}
-\date{2026-11-26}
+\date{2026-11-30}
 
 \usepackage{amsthm}
 \newtheorem{theorem}{Theorem}[chapter]
@@ -215,13 +255,47 @@ The chapters are cumulative. The first three establish the probability and infer
 
 Definitions and propositions state the core results. Examples show how those results operate in data, while practice boxes point to exercises that reinforce the surrounding material. Readers who use the computational examples can inspect the R code in the HTML edition; the PDF can be rendered with or without that code.
 
-The computational examples use \textbf{AEC 0.2.0}. The checked source
-archive is supplied in this course's \texttt{packages/} directory. From the complete
-course source directory, first run \texttt{Rscript\ -\/-vanilla\ scripts/setup.R} to
-restore the recorded environment. The following R commands then select the
-course's private package installation. See the repository README for details.
-
 \textbf{Notation.} Bold letters denote vectors and matrices; a prime denotes transpose. The identity matrix is \(\mathbf{Id}_n\), the vector of ones is \(\mathbf{1}_n\), and \(\mathbb{I}_{A}\) is the indicator of event \(A\). Fisher information uses a different symbol: \(\mathcal{I}_Y(\boldsymbol\theta)\) is information per observation and \(\mathbf{I}(\boldsymbol\theta)\) is full-sample information. For i.i.d. observations, \(\mathbf{I}=n\mathcal{I}_Y\). The second argument of \(\mathcal{N}(\mu,\sigma^2)\) is a variance, or a covariance matrix in the multivariate case. We distinguish an exact distribution (\(\sim\)), a large-sample approximation (\(\overset{a}{\sim}\)), and a limiting distribution (\(\overset{d}{\rightarrow}\)). Dimensions and any local changes of notation are stated where introduced.
+
+\section*{Running the examples in RStudio}\label{running-examples}
+\addcontentsline{toc}{section}{Running the examples in RStudio}
+
+The R examples use \textbf{AEC}, a package that contains the course datasets and functions. Follow these steps to get started.
+
+\textbf{The first time}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Install \textbf{R} and \textbf{RStudio} if needed, using the links below.
+\item
+  \href{https://github.com/jrenne/EcoStat/archive/refs/heads/main.zip}{Download the course files} and extract the ZIP archive.
+\item
+  Open the file \texttt{EcoStat\_bookdown.Rproj} in RStudio.
+\item
+  Click the \textbf{Console} tab (the pane with the \texttt{\textgreater{}} prompt). Copy the following line into it and press \textbf{Enter}:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{source}\NormalTok{(}\StringTok{"scripts/setup.R"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+This installs the packages used in the course and loads AEC. Keep your internet connection on and wait for the message \textbf{AEC is ready}. You can then run the examples.
+
+\textbf{When you return to the course}
+
+Open \texttt{EcoStat\_bookdown.Rproj} in RStudio again. In the \textbf{Console}, run:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{source}\NormalTok{(}\StringTok{"scripts/start.R"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+You can now copy code from a chapter into a new R script in RStudio. To run a line, place the cursor on it and click \textbf{Run} at the top of the script editor. The results appear in the Console or the \textbf{Plots} tab.
 
 \textbf{Data and examples.} Appendix \ref{data-appendix} describes the packaged data and maps them to the applications. Simulated and hypothetical examples are identified as such. A recorded-data comparison, a probability experiment that samples from those records, and a model for a wider population are different objects; each example states which one it uses.
 

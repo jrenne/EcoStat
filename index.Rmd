@@ -57,19 +57,35 @@ The chapters are cumulative. The first three establish the probability and infer
 
 Definitions and propositions state the core results. Examples show how those results operate in data, while practice boxes point to exercises that reinforce the surrounding material. Readers who use the computational examples can inspect the R code in the HTML edition; the PDF can be rendered with or without that code.
 
-The computational examples use **AEC 0.2.0**. The checked source
-archive is supplied in this course's `packages/` directory. From the complete
-course source directory, first run `Rscript --vanilla scripts/setup.R` to
-restore the recorded environment. The following R commands then select the
-course's private package installation. See the repository README for details.
+**Notation.** Bold letters denote vectors and matrices; a prime denotes transpose. The identity matrix is $\mathbf{Id}_n$, the vector of ones is $\bv{1}_n$, and $\mathbb{I}_{A}$ is the indicator of event $A$. Fisher information uses a different symbol: $\mathcal{I}_Y(\boldsymbol\theta)$ is information per observation and $\bv{I}(\boldsymbol\theta)$ is full-sample information. For i.i.d. observations, $\bv{I}=n\mathcal{I}_Y$. The second argument of $\mathcal{N}(\mu,\sigma^2)$ is a variance, or a covariance matrix in the multivariate case. We distinguish an exact distribution ($\sim$), a large-sample approximation ($\overset{a}{\sim}$), and a limiting distribution ($\overset{d}{\rightarrow}$). Dimensions and any local changes of notation are stated where introduced.
 
-```{r installCompanion, eval=FALSE}
-source("R/companion-packages.R")
-use_companion_packages()
-library(AEC)
+## Running the examples in RStudio {#running-examples .unnumbered}
+
+The R examples use **AEC**, a package that contains the course datasets and functions. Follow these steps to get started.
+
+**The first time**
+
+1. Install **R** and **RStudio** if needed, using the links below.
+2. [Download the course files](https://github.com/jrenne/EcoStat/archive/refs/heads/main.zip) and extract the ZIP archive.
+3. Open the file `EcoStat_bookdown.Rproj` in RStudio.
+4. Click the **Console** tab (the pane with the `>` prompt). Copy the following line into it and press **Enter**:
+
+```{r setupCompanion, eval=FALSE, ecostat_hide_pdf_code=FALSE, class.source="fold-none"}
+source("scripts/setup.R")
 ```
 
-**Notation.** Bold letters denote vectors and matrices; a prime denotes transpose. The identity matrix is $\mathbf{Id}_n$, the vector of ones is $\bv{1}_n$, and $\mathbb{I}_{A}$ is the indicator of event $A$. Fisher information uses a different symbol: $\mathcal{I}_Y(\boldsymbol\theta)$ is information per observation and $\bv{I}(\boldsymbol\theta)$ is full-sample information. For i.i.d. observations, $\bv{I}=n\mathcal{I}_Y$. The second argument of $\mathcal{N}(\mu,\sigma^2)$ is a variance, or a covariance matrix in the multivariate case. We distinguish an exact distribution ($\sim$), a large-sample approximation ($\overset{a}{\sim}$), and a limiting distribution ($\overset{d}{\rightarrow}$). Dimensions and any local changes of notation are stated where introduced.
+This installs the packages used in the course and loads AEC. Keep your internet connection on and wait for the message **AEC is ready**. You can then run the examples.
+
+**When you return to the course**
+
+Open `EcoStat_bookdown.Rproj` in RStudio again. In the **Console**, run:
+
+```{r installCompanion, eval=FALSE, ecostat_hide_pdf_code=FALSE, class.source="fold-none"}
+source("scripts/start.R")
+```
+
+You can now copy code from a chapter into a new R script in RStudio. To run a line, place the cursor on it and click **Run** at the top of the script editor. The results appear in the Console or the **Plots** tab.
+
 
 **Data and examples.** Appendix \@ref(data-appendix) describes the packaged data and maps them to the applications. Simulated and hypothetical examples are identified as such. A recorded-data comparison, a probability experiment that samples from those records, and a model for a wider population are different objects; each example states which one it uses.
 

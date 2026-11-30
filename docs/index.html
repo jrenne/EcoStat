@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-26" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -356,7 +356,7 @@ div.csl-indent {
 <div id="header">
 <h1 class="title">Econometrics and Statistics</h1>
 <p class="author"><em>Jean-Paul Renne</em></p>
-<p class="date"><em>2026-11-26</em></p>
+<p class="date"><em>2026-11-30</em></p>
 </div>
 <div id="intro" class="section level1 unlisted unnumbered hasAnchor">
 <h1>Econometrics and statistics<a href="index.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -364,17 +364,23 @@ div.csl-indent {
 <p>This book develops the statistical foundations of econometrics and then uses them to study regression, panel data, parametric estimation, binary-choice models, and time series. Mathematical results are paired with simulations, empirical applications, and exercises. The material has been developed by <a href="https://www.jprenne.com">Jean-Paul Renne</a>.</p>
 <p>The chapters are cumulative. The first three establish the probability and inference tools used later. The linear-regression chapter develops the central econometric framework; the chapters on panel regressions, estimation methods, and binary-choice models build on it. The time-series chapter introduces time-indexed data and forecasting. The mathematical appendix collects supporting results and longer proofs; the data appendix documents the empirical material.</p>
 <p>Definitions and propositions state the core results. Examples show how those results operate in data, while practice boxes point to exercises that reinforce the surrounding material. Readers who use the computational examples can inspect the R code in the HTML edition; the PDF can be rendered with or without that code.</p>
-<p>The computational examples use <strong>AEC 0.2.0</strong>. The checked source
-archive is supplied in this course’s <code>packages/</code> directory. From the complete
-course source directory, first run <code>Rscript --vanilla scripts/setup.R</code> to
-restore the recorded environment. The following R commands then select the
-course’s private package installation. See the repository README for details.</p>
-<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;R/companion-packages.R&quot;</span>)</span>
-<span id="cb1-2"><a href="index.html#cb1-2" tabindex="-1"></a><span class="fu">use_companion_packages</span>()</span>
-<span id="cb1-3"><a href="index.html#cb1-3" tabindex="-1"></a><span class="fu">library</span>(AEC)</span></code></pre></div>
-</details>
 <p><strong>Notation.</strong> Bold letters denote vectors and matrices; a prime denotes transpose. The identity matrix is <span class="math inline">\(\mathbf{Id}_n\)</span>, the vector of ones is <span class="math inline">\(\mathbf{1}_n\)</span>, and <span class="math inline">\(\mathbb{I}_{A}\)</span> is the indicator of event <span class="math inline">\(A\)</span>. Fisher information uses a different symbol: <span class="math inline">\(\mathcal{I}_Y(\boldsymbol\theta)\)</span> is information per observation and <span class="math inline">\(\mathbf{I}(\boldsymbol\theta)\)</span> is full-sample information. For i.i.d. observations, <span class="math inline">\(\mathbf{I}=n\mathcal{I}_Y\)</span>. The second argument of <span class="math inline">\(\mathcal{N}(\mu,\sigma^2)\)</span> is a variance, or a covariance matrix in the multivariate case. We distinguish an exact distribution (<span class="math inline">\(\sim\)</span>), a large-sample approximation (<span class="math inline">\(\overset{a}{\sim}\)</span>), and a limiting distribution (<span class="math inline">\(\overset{d}{\rightarrow}\)</span>). Dimensions and any local changes of notation are stated where introduced.</p>
+<div id="running-examples" class="section level2 unnumbered hasAnchor">
+<h2>Running the examples in RStudio<a href="index.html#running-examples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The R examples use <strong>AEC</strong>, a package that contains the course datasets and functions. Follow these steps to get started.</p>
+<p><strong>The first time</strong></p>
+<ol style="list-style-type: decimal">
+<li>Install <strong>R</strong> and <strong>RStudio</strong> if needed, using the links below.</li>
+<li><a href="https://github.com/jrenne/EcoStat/archive/refs/heads/main.zip">Download the course files</a> and extract the ZIP archive.</li>
+<li>Open the file <code>EcoStat_bookdown.Rproj</code> in RStudio.</li>
+<li>Click the <strong>Console</strong> tab (the pane with the <code>&gt;</code> prompt). Copy the following line into it and press <strong>Enter</strong>:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/setup.R&quot;</span>)</span></code></pre></div>
+<p>This installs the packages used in the course and loads AEC. Keep your internet connection on and wait for the message <strong>AEC is ready</strong>. You can then run the examples.</p>
+<p><strong>When you return to the course</strong></p>
+<p>Open <code>EcoStat_bookdown.Rproj</code> in RStudio again. In the <strong>Console</strong>, run:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb2-1"><a href="index.html#cb2-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;scripts/start.R&quot;</span>)</span></code></pre></div>
+<p>You can now copy code from a chapter into a new R script in RStudio. To run a line, place the cursor on it and click <strong>Run</strong> at the top of the script editor. The results appear in the Console or the <strong>Plots</strong> tab.</p>
 <p><strong>Data and examples.</strong> Appendix <a href="data-appendix.html#data-appendix">10</a> describes the packaged data and maps them to the applications. Simulated and hypothetical examples are identified as such. A recorded-data comparison, a probability experiment that samples from those records, and a model for a wider population are different objects; each example states which one it uses.</p>
 <p><strong>Useful R links:</strong></p>
 <ul>
@@ -391,6 +397,7 @@ course’s private package installation. See the repository README for details.<
 </ul></li>
 </ul>
 
+</div>
 </div>
             </section>
 

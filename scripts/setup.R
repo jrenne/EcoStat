@@ -1,5 +1,5 @@
 # Restore CRAN dependencies first, then install the checked companion archive.
-if (!file.exists("renv.lock")) stop("Run from the course directory")
+if (!file.exists("renv.lock")) stop("Open EcoStat_bookdown.Rproj in RStudio, then run source(\"scripts/setup.R\") in the Console.")
 options(repos = c(CRAN = "https://cloud.r-project.org"))
 if (!requireNamespace("renv", quietly = TRUE)) utils::install.packages("renv")
 library <- file.path(getwd(), "renv", "library")
@@ -9,4 +9,5 @@ renv::restore(lockfile = "renv.lock", library = library, prompt = FALSE)
 source("R/companion-packages.R")
 use_companion_packages()
 check_course_environment()
-cat("Course environment and frozen companion package are ready.\n")
+library(AEC)
+cat("AEC is ready. You can now run the course examples.\n")
