@@ -16,12 +16,13 @@ instructor_records <- function(private_dir) {
   records <- lapply(paths, function(path) {
     meta <- rmarkdown::yaml_front_matter(path)
     text <- readLines(path, warn=FALSE)
-    hint <- which(text=="## Hint"); solution <- which(text=="## Solution")
-    if (is.null(meta$id) || length(hint)!=1 || length(solution)!=1 || hint>=solution || solution>=length(text) ||
+    hint <- which(text == "## Hint")
+    solution <- which(text == "## Solution")
+    if (is.null(meta$id) || length(solution)!=1 || length(hint)>1 || any(hint>=solution) || solution>=length(text) ||
         !nzchar(trimws(paste(text[seq.int(solution+1,length(text))],collapse="\n")))) {
       stop("Incomplete instructor record: ", basename(path))
     }
-    list(id=meta$id, content=text[seq.int(hint,length(text))])
+    list(id=meta$id, content=text[seq.int(solution+1L,length(text))])
   })
   ids <- vapply(records, `[[`, character(1), "id")
   if (anyDuplicated(ids)) stop("Duplicate instructor exercise IDs.")

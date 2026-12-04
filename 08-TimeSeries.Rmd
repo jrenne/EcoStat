@@ -658,8 +658,8 @@ Multiplying both sides by $y_{t-j}-\mu$ and taking expectations leads to the (Yu
 \begin{equation}
 \gamma_j = \left\{
 \begin{array}{l}
-\phi_1 \gamma_{j-1}+\phi_2 \gamma_{j-2}+ \dots + \phi_p \gamma_{j-p} \quad if \quad j>0\\
-\phi_1 \gamma_{1}+\phi_2 \gamma_{2}+ \dots + \phi_p \gamma_{p} + \sigma^2 \quad for \quad j=0.
+\phi_1 \gamma_{j-1}+\phi_2 \gamma_{j-2}+ \dots + \phi_p \gamma_{j-p} \quad \text{if}\quad j>0\\
+\phi_1 \gamma_{1}+\phi_2 \gamma_{2}+ \dots + \phi_p \gamma_{p} + \sigma^2 \quad \text{for}\quad j=0.
 \end{array}
 \right.(\#eq:gammas)
 \end{equation}
@@ -807,8 +807,8 @@ We have:^[The present reasoning relies on the assumption that the $\varepsilon_t
 &&\mathbb{E}(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots) =\\
 &&\left\{
 \begin{array}{lll}
-\mu + \theta_h \varepsilon_{t} + \dots + \theta_q \varepsilon_{t-q+h}  \quad &for& \quad h \in [1,q]\\
-\mu \quad &for& \quad h > q
+\mu + \theta_h \varepsilon_{t} + \dots + \theta_q \varepsilon_{t-q+h}  \quad &\text{for}& \quad h \in [1,q]\\
+\mu \quad &\text{for}& \quad h > q
 \end{array}
 \right.
 \end{eqnarray*}
@@ -817,8 +817,8 @@ and
 &&\mathbb{V}ar(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)= \mathbb{E}\left( [y_{t+h} - \mathbb{E}(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)]^2 \right) =\\
 &&\left\{
 \begin{array}{lll}
-\sigma^2(1+\theta_1^2+\dots+\theta_{h-1}^2) \quad &for& \quad h \in [1,q]\\
-\sigma^2(1+\theta_1^2+\dots+\theta_q^2) \quad &for& \quad h>q.
+\sigma^2(1+\theta_1^2+\dots+\theta_{h-1}^2) \quad &\text{for}& \quad h \in [1,q]\\
+\sigma^2(1+\theta_1^2+\dots+\theta_q^2) \quad &\text{for}& \quad h>q.
 \end{array}
 \right.
 \end{eqnarray*}
@@ -1048,7 +1048,7 @@ if (knitr::is_latex_output()) cat("\\Needspace{16\\baselineskip}\n")
 
 ## Exercises {#time-series-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 ```{r time-series-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

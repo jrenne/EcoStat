@@ -2227,7 +2227,7 @@ y_i = x_i + \varepsilon_i,\tag{4.39}
 \end{equation}\]</span>
 where the <span class="math inline">\(x_i\)</span>’s and the <span class="math inline">\(\varepsilon_i\)</span>’s are such that:
 <span class="math display" id="eq:simul22">\[\begin{equation}
-x_i = 0.8 x_{i-1} + u_i \quad and \quad \varepsilon_i = 0.8 \varepsilon_{i-1} + v_i, \tag{4.40}
+x_i = 0.8 x_{i-1} + u_i \qquad \text{and}\qquad \varepsilon_i = 0.8 \varepsilon_{i-1} + v_i, \tag{4.40}
 \end{equation}\]</span>
 where the <span class="math inline">\(u_i\)</span>’s and the <span class="math inline">\(v_i\)</span>’s are mutually independent i.i.d. <span class="math inline">\(\mathcal{N}(0,1)\)</span> innovations. Thus both <span class="math inline">\(x_i\)</span> and <span class="math inline">\(\varepsilon_i\)</span> are serially correlated, but they are independent of one another; this simulation is designed to illustrate autocorrelation rather than heteroskedasticity.</p>
 <p>We simulate 500 samples of the same model with <span class="math inline">\(n=200\)</span>. For each sample, we compute the OLS estimate of <span class="math inline">\(\beta\)</span> (=1). For each of the 500 OLS estimations, we employ (a) the standard OLS variance formula (<span class="math inline">\(s^2 (\mathbf{X}&#39;\mathbf{X})^{-1}\)</span>), (b) the White formula, and (c) the Newey-West formula to estimate the variance of <span class="math inline">\(b\)</span>. For each formula, we compute the average of the 500 resulting standard deviations and compare these with the standard deviation of the 500 OLS estimate of <span class="math inline">\(\beta\)</span>.</p>
@@ -3090,7 +3090,7 @@ Cubic lasso
 </div>
 <div id="regressions-exercises" class="section level2 hasAnchor" number="4.9">
 <h2><span class="header-section-number">4.9</span> Exercises<a href="ChapterLS.html#regressions-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.</p>
+<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.</p>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:regressions-ols-inference" class="exercise"><strong>Exercise 4.1  (OLS inference in a three-regressor model) </strong></span><strong>Standard | Analytical</strong><br />

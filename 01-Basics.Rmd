@@ -842,7 +842,7 @@ if (knitr::is_latex_output()) cat("\\Needspace{12\\baselineskip}\n")
 
 ## Exercises {#basics-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 ```{r basics-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

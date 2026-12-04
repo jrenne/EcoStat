@@ -105,7 +105,7 @@ level, type, and link to its prerequisite section. `R/exercises.R` generates the
 exercise section at the end of each chapter. Do not edit generated HTML or TeX
 to change an exercise.
 
-With `show_solutions: false`, answers and hints are absent from the generated
+With `show_solutions: false`, worked solutions are absent from the generated
 HTML and PDF. Private answer sources stay outside this repository in
 `../Instructor_materials/Basic_Statistical_Results/`.
 
@@ -194,7 +194,7 @@ params:
 ```
 
 - `false`: student book, exercises only (the default).
-- `true`: the same book with private hints and solutions following each exercise.
+- `true`: the same book with private worked solutions following each exercise.
 
 Run the complete-book build command shown above. `scripts/build.R` reads this
 setting from `index.Rmd` and uses `docs/` for students and the private `Textbook/`

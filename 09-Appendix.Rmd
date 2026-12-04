@@ -863,7 +863,7 @@ Let's show that the LR test is consistent. For this, note that:
 where $\boldsymbol\theta_\infty$, the pseudo true value, is such that $h(\boldsymbol\theta_\infty) \ne 0$ (by definition of $H_1$). From the Kullback inequality and the asymptotic identifiability of $\boldsymbol\theta_0$, it follows that $\mathbb{E}_0[\log f(Y;\boldsymbol\theta_0) - \log f(Y;\boldsymbol\theta_\infty)] >0$. Therefore $\xi_n^{LR} \rightarrow + \infty$ under $H_1$.
 
 
-Let us now demonstrate the equivalence of $\xi^{LM} and \xi^{W}$.
+Let us now demonstrate the equivalence of $\xi^{LM}$ and $\xi^{W}$.
 
 We have (using Eq. \@ref(eq:multiplier)):
 $$

@@ -236,13 +236,13 @@ When the number of entities $n$ grows while $T$ is fixed, the dimension of $\bol
 
 In practice, an estimator of the covariance matrix of $[\bv{b}',\bv{a}']'$ is:
 $$
-s^2 \left( \bv{Z}'\bv{Z}\right)^{-1} \quad with \quad s^2 = \frac{\bv{e}'\bv{e}}{nT - K - n},
+s^2 \left( \bv{Z}'\bv{Z}\right)^{-1} \qquad \text{with}\qquad s^2 = \frac{\bv{e}'\bv{e}}{nT - K - n},
 $$
 where $\bv{e}$ is the $(nT) \times 1$ vector of OLS residuals.
 
 There is an alternative way of expressing the LSDV estimators. It involves the residual-maker matrix $\bv{M_D}=\mathbf{Id} - \bv{D}(\bv{D}'\bv{D})^{-1}\bv{D}'$ (see Eq. \@ref(eq:Mres)), which acts as an operator that removes entity-specific means, i.e.:
 $$
-\tilde{\bv{y}} = \bv{M_D}\bv{y}, \quad \tilde{\bv{X}} = \bv{M_D}\bv{X} \quad and \quad \tilde{\boldsymbol\varepsilon} = \bv{M_D}\boldsymbol\varepsilon.
+\tilde{\bv{y}} = \bv{M_D}\bv{y}, \quad \tilde{\bv{X}} = \bv{M_D}\bv{X} \qquad \text{and}\qquad \tilde{\boldsymbol\varepsilon} = \bv{M_D}\boldsymbol\varepsilon.
 $$
 
 With these notations, using the Frisch-Waugh theorem (Theorem \@ref(thm:FW)), we get another expression for the estimator $\bv{b}$ appearing in Eq. \@ref(eq:bfixedeffects11):
@@ -917,7 +917,7 @@ if (knitr::is_latex_output()) cat("\\Needspace{15\\baselineskip}\n")
 
 ## Exercises {#panel-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 ```{r panel-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

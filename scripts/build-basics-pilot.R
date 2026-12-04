@@ -34,7 +34,7 @@ writeLines(c('---', 'title: "Econometrics and Statistics"',
              'source("R/setup.R")', 'configure_code_display(params$show_code_in_pdf)',
              '```', '', '\\newcommand{\\bv}[1]{\\mathbf{#1}}', '',
              '# About this pilot {-}', '',
-             if (show_solutions) 'Private instructor edition: includes hints and solutions after each exercise.' else 'This preview combines the opening textbook chapter with seven end-of-chapter exercises. Solutions and exercise-specific hints are reserved for teaching sessions.', '',
+             if (show_solutions) 'Private instructor edition: includes worked solutions after each exercise.' else 'This preview combines the opening textbook chapter with seven end-of-chapter exercises. Worked solutions are reserved for teaching sessions.', '',
              'The reference notes reproduce the definitions and theorem from elsewhere in the textbook that this chapter cites.'),
            file.path(stage,"index.Rmd"))
 # Reuse exact source blocks instead of maintaining duplicate mathematical definitions.

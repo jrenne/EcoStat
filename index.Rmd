@@ -3,8 +3,8 @@ title: "Econometrics and Statistics"
 
 # ======================================================================
 # SHOW EXERCISE SOLUTIONS? Change only false / true below.
-# false = STUDENT VERSION: exercises only; no hints or solutions.
-# true  = PRIVATE INSTRUCTOR VERSION: hints and solutions after exercises.
+# false = STUDENT VERSION: exercises only.
+# true  = PRIVATE INSTRUCTOR VERSION: worked solutions after exercises.
 # Applies to BOTH PDF and HTML. Use the usual scripts/build*.R command.
 # Instructor output is saved outside this repository in Instructor_materials.
 # Set back to false before building/publishing the student version.

@@ -34,6 +34,6 @@ render_exercises <- function(topic) {
     "::: {.exercise #", x$id, " name=\"", x$title, "\"}\n\n",
     "**", x$difficulty, " | ", x$type, "**  \n",
     "Review Section \\@ref(", x$related, ").\n\n", x$statement, "\n\n:::\n\n::::\n",
-    if (!is.null(answers)) paste0("\n",paste(sub("^## (Hint|Solution)$", "\n**\\1**\n",answers[[x$id]]$content),collapse="\n"),"\n") else ""), character(1))
+    if (!is.null(answers)) paste0("\n**Solution**\n\n", paste(answers[[x$id]]$content, collapse="\n"), "\n") else ""), character(1))
   knitr::asis_output(paste(output, collapse="\n"))
 }

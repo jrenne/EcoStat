@@ -56,7 +56,7 @@ i.e. $\forall \varepsilon>0$, $\lim_{n \rightarrow \infty} \mathbb{P}(\|\hat{\bo
 
 Definition \@ref(def:GMM) involves a positive definite matrix $W_n$. Under the required identification and regularity conditions, any sequence of positive definite weighting matrices converging to a positive definite limit yields consistency. The GMM estimator achieves the minimum asymptotic variance when $W_n$ converges to the inverse of matrix $S$, defined by:
 $$
-S = Asy.\mathbb{V}ar\left(\sqrt{n}g(\underline{y_n};\boldsymbol\theta_0)\right).
+S = \mathrm{Asy.}\,\mathbb{V}ar\left(\sqrt{n}g(\underline{y_n};\boldsymbol\theta_0)\right).
 $$
 In this case, $W_n$ is said to be the *optimal weighting matrix*.
 
@@ -911,7 +911,7 @@ if (knitr::is_latex_output()) cat("\\Needspace{15\\baselineskip}\n")
 
 ## Exercises {#estimation-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 ```{r estimation-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

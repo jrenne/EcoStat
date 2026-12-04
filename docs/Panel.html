@@ -572,12 +572,12 @@ with:
 <p>When the number of entities <span class="math inline">\(n\)</span> grows while <span class="math inline">\(T\)</span> is fixed, the dimension of <span class="math inline">\(\boldsymbol\alpha\)</span> also grows. Consequently, the usual fixed-dimensional OLS limit theorem cannot be applied to the full vector <span class="math inline">\([\mathbf{b}&#39;,\mathbf{a}&#39;]&#39;\)</span>. Under strict exogeneity, cross-sectional independence, and standard moment and rank conditions, the within estimator <span class="math inline">\(\mathbf{b}\)</span> of the common slope vector <span class="math inline">\(\boldsymbol\beta\)</span> is consistent and asymptotically normal as <span class="math inline">\(n\rightarrow\infty\)</span> with fixed <span class="math inline">\(T\)</span>. By contrast, each individual effect <span class="math inline">\(\alpha_i\)</span> is estimated from only <span class="math inline">\(T\)</span> observations and is generally not consistent when <span class="math inline">\(T\)</span> remains fixed.</p>
 <p>In practice, an estimator of the covariance matrix of <span class="math inline">\([\mathbf{b}&#39;,\mathbf{a}&#39;]&#39;\)</span> is:
 <span class="math display">\[
-s^2 \left( \mathbf{Z}&#39;\mathbf{Z}\right)^{-1} \quad with \quad s^2 = \frac{\mathbf{e}&#39;\mathbf{e}}{nT - K - n},
+s^2 \left( \mathbf{Z}&#39;\mathbf{Z}\right)^{-1} \qquad \text{with}\qquad s^2 = \frac{\mathbf{e}&#39;\mathbf{e}}{nT - K - n},
 \]</span>
 where <span class="math inline">\(\mathbf{e}\)</span> is the <span class="math inline">\((nT) \times 1\)</span> vector of OLS residuals.</p>
 <p>There is an alternative way of expressing the LSDV estimators. It involves the residual-maker matrix <span class="math inline">\(\mathbf{M_D}=\mathbf{Id} - \mathbf{D}(\mathbf{D}&#39;\mathbf{D})^{-1}\mathbf{D}&#39;\)</span> (see Eq. <a href="ChapterLS.html#eq:Mres">(4.3)</a>), which acts as an operator that removes entity-specific means, i.e.:
 <span class="math display">\[
-\tilde{\mathbf{y}} = \mathbf{M_D}\mathbf{y}, \quad \tilde{\mathbf{X}} = \mathbf{M_D}\mathbf{X} \quad and \quad \tilde{\boldsymbol\varepsilon} = \mathbf{M_D}\boldsymbol\varepsilon.
+\tilde{\mathbf{y}} = \mathbf{M_D}\mathbf{y}, \quad \tilde{\mathbf{X}} = \mathbf{M_D}\mathbf{X} \qquad \text{and}\qquad \tilde{\boldsymbol\varepsilon} = \mathbf{M_D}\boldsymbol\varepsilon.
 \]</span></p>
 <p>With these notations, using the Frisch-Waugh theorem (Theorem <a href="ChapterLS.html#thm:FW">4.2</a>), we get another expression for the estimator <span class="math inline">\(\mathbf{b}\)</span> appearing in Eq. <a href="Panel.html#eq:bfixedeffects11">(5.3)</a>:
 <span class="math display" id="eq:bfixedeffects">\[\begin{equation}
@@ -1543,7 +1543,7 @@ Before vs earlier year
 </div>
 <div id="panel-exercises" class="section level2 hasAnchor" number="5.8">
 <h2><span class="header-section-number">5.8</span> Exercises<a href="Panel.html#panel-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.</p>
+<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.</p>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:panel-fixed-effects" class="exercise"><strong>Exercise 5.1  (Fixed effects in a panel model) </strong></span><strong>Advanced | Analytical</strong><br />

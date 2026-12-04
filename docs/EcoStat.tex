@@ -925,7 +925,7 @@ The realization below is especially deceptive. For several thousand observations
 
 \section{Exercises}\label{basics-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 \Needspace{10\baselineskip}
 
@@ -1429,7 +1429,7 @@ The standardized difference is \(z=\) 3.39, with a two-sided p-value of 0.00071.
 
 \section{Exercises}\label{clt-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 \Needspace{10\baselineskip}
 
@@ -2131,7 +2131,7 @@ We next draw the \(y_i\)'s from a uniform distribution, so \(H_0\) is not satisf
 
 \section{Exercises}\label{tests-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 \Needspace{10\baselineskip}
 
@@ -3826,7 +3826,7 @@ y_i = x_i + \varepsilon_i,\label{eq:simul11}
 \end{equation}
 where the \(x_i\)'s and the \(\varepsilon_i\)'s are such that:
 \begin{equation}
-x_i = 0.8 x_{i-1} + u_i \quad and \quad \varepsilon_i = 0.8 \varepsilon_{i-1} + v_i, \label{eq:simul22}
+x_i = 0.8 x_{i-1} + u_i \qquad \text{and}\qquad \varepsilon_i = 0.8 \varepsilon_{i-1} + v_i, \label{eq:simul22}
 \end{equation}
 where the \(u_i\)'s and the \(v_i\)'s are mutually independent i.i.d. \(\mathcal{N}(0,1)\) innovations. Thus both \(x_i\) and \(\varepsilon_i\) are serially correlated, but they are independent of one another; this simulation is designed to illustrate autocorrelation rather than heteroskedasticity.
 
@@ -4251,7 +4251,7 @@ The smaller quadratic OLS model remains competitive and slightly outperforms the
 
 \section{Exercises}\label{regressions-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 \Needspace{10\baselineskip}
 
@@ -4951,13 +4951,13 @@ When the number of entities \(n\) grows while \(T\) is fixed, the dimension of \
 
 In practice, an estimator of the covariance matrix of \([\mathbf{b}',\mathbf{a}']'\) is:
 \[
-s^2 \left( \mathbf{Z}'\mathbf{Z}\right)^{-1} \quad with \quad s^2 = \frac{\mathbf{e}'\mathbf{e}}{nT - K - n},
+s^2 \left( \mathbf{Z}'\mathbf{Z}\right)^{-1} \qquad \text{with}\qquad s^2 = \frac{\mathbf{e}'\mathbf{e}}{nT - K - n},
 \]
 where \(\mathbf{e}\) is the \((nT) \times 1\) vector of OLS residuals.
 
 There is an alternative way of expressing the LSDV estimators. It involves the residual-maker matrix \(\mathbf{M_D}=\mathbf{Id} - \mathbf{D}(\mathbf{D}'\mathbf{D})^{-1}\mathbf{D}'\) (see Eq. \eqref{eq:Mres}), which acts as an operator that removes entity-specific means, i.e.:
 \[
-\tilde{\mathbf{y}} = \mathbf{M_D}\mathbf{y}, \quad \tilde{\mathbf{X}} = \mathbf{M_D}\mathbf{X} \quad and \quad \tilde{\boldsymbol\varepsilon} = \mathbf{M_D}\boldsymbol\varepsilon.
+\tilde{\mathbf{y}} = \mathbf{M_D}\mathbf{y}, \quad \tilde{\mathbf{X}} = \mathbf{M_D}\mathbf{X} \qquad \text{and}\qquad \tilde{\boldsymbol\varepsilon} = \mathbf{M_D}\boldsymbol\varepsilon.
 \]
 
 With these notations, using the Frisch-Waugh theorem (Theorem \ref{thm:FW}), we get another expression for the estimator \(\mathbf{b}\) appearing in Eq. \eqref{eq:bfixedeffects11}:
@@ -5526,7 +5526,7 @@ The result concerns local injury-crash counts at these retained camera sites dur
 
 \section{Exercises}\label{panel-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 \Needspace{10\baselineskip}
 
@@ -5768,7 +5768,7 @@ i.e.~\(\forall \varepsilon>0\), \(\lim_{n \rightarrow \infty} \mathbb{P}(\|\hat{
 
 Definition \ref{def:GMM} involves a positive definite matrix \(W_n\). Under the required identification and regularity conditions, any sequence of positive definite weighting matrices converging to a positive definite limit yields consistency. The GMM estimator achieves the minimum asymptotic variance when \(W_n\) converges to the inverse of matrix \(S\), defined by:
 \[
-S = Asy.\mathbb{V}ar\left(\sqrt{n}g(\underline{y_n};\boldsymbol\theta_0)\right).
+S = \mathrm{Asy.}\,\mathbb{V}ar\left(\sqrt{n}g(\underline{y_n};\boldsymbol\theta_0)\right).
 \]
 In this case, \(W_n\) is said to be the \emph{optimal weighting matrix}.
 
@@ -6540,7 +6540,7 @@ Agreement with the exact posterior checks the implementation. Without an analyti
 
 \section{Exercises}\label{estimation-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 \Needspace{10\baselineskip}
 
@@ -7268,7 +7268,7 @@ Lowering the threshold detects more defaults and flags more clients who do not d
 
 \section{Exercises}\label{binary-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 \Needspace{10\baselineskip}
 
@@ -8083,8 +8083,8 @@ Multiplying both sides by \(y_{t-j}-\mu\) and taking expectations leads to the (
 \begin{equation}
 \gamma_j = \left\{
 \begin{array}{l}
-\phi_1 \gamma_{j-1}+\phi_2 \gamma_{j-2}+ \dots + \phi_p \gamma_{j-p} \quad if \quad j>0\\
-\phi_1 \gamma_{1}+\phi_2 \gamma_{2}+ \dots + \phi_p \gamma_{p} + \sigma^2 \quad for \quad j=0.
+\phi_1 \gamma_{j-1}+\phi_2 \gamma_{j-2}+ \dots + \phi_p \gamma_{j-p} \quad \text{if}\quad j>0\\
+\phi_1 \gamma_{1}+\phi_2 \gamma_{2}+ \dots + \phi_p \gamma_{p} + \sigma^2 \quad \text{for}\quad j=0.
 \end{array}
 \right.\label{eq:gammas}
 \end{equation}
@@ -8215,8 +8215,8 @@ We have:\footnote{The present reasoning relies on the assumption that the \(\var
 &&\mathbb{E}(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots) =\\
 &&\left\{
 \begin{array}{lll}
-\mu + \theta_h \varepsilon_{t} + \dots + \theta_q \varepsilon_{t-q+h}  \quad &for& \quad h \in [1,q]\\
-\mu \quad &for& \quad h > q
+\mu + \theta_h \varepsilon_{t} + \dots + \theta_q \varepsilon_{t-q+h}  \quad &\text{for}& \quad h \in [1,q]\\
+\mu \quad &\text{for}& \quad h > q
 \end{array}
 \right.
 \end{eqnarray*}
@@ -8225,8 +8225,8 @@ and
 &&\mathbb{V}ar(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)= \mathbb{E}\left( [y_{t+h} - \mathbb{E}(y_{t+h}|\varepsilon_{t},\varepsilon_{t-1},\dots)]^2 \right) =\\
 &&\left\{
 \begin{array}{lll}
-\sigma^2(1+\theta_1^2+\dots+\theta_{h-1}^2) \quad &for& \quad h \in [1,q]\\
-\sigma^2(1+\theta_1^2+\dots+\theta_q^2) \quad &for& \quad h>q.
+\sigma^2(1+\theta_1^2+\dots+\theta_{h-1}^2) \quad &\text{for}& \quad h \in [1,q]\\
+\sigma^2(1+\theta_1^2+\dots+\theta_q^2) \quad &\text{for}& \quad h>q.
 \end{array}
 \right.
 \end{eqnarray*}
@@ -8450,7 +8450,7 @@ A positive statistic favours the seasonal mean. With only 36 forecasts, the norm
 
 \section{Exercises}\label{time-series-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. \textbf{Foundation} exercises apply a result directly; \textbf{Standard} exercises require several steps or a short proof; \textbf{Advanced} exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 \Needspace{10\baselineskip}
 
@@ -9460,7 +9460,7 @@ Let's show that the LR test is consistent. For this, note that:
 \end{eqnarray*}
 where \(\boldsymbol\theta_\infty\), the pseudo true value, is such that \(h(\boldsymbol\theta_\infty) \ne 0\) (by definition of \(H_1\)). From the Kullback inequality and the asymptotic identifiability of \(\boldsymbol\theta_0\), it follows that \(\mathbb{E}_0[\log f(Y;\boldsymbol\theta_0) - \log f(Y;\boldsymbol\theta_\infty)] >0\). Therefore \(\xi_n^{LR} \rightarrow + \infty\) under \(H_1\).
 
-Let us now demonstrate the equivalence of \(\xi^{LM} and \xi^{W}\).
+Let us now demonstrate the equivalence of \(\xi^{LM}\) and \(\xi^{W}\).
 
 We have (using Eq. \eqref{eq:multiplier}):
 \[

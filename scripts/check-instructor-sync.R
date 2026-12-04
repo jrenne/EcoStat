@@ -24,8 +24,11 @@ tryCatch({
   file.copy(file.path(book,"exercises"),stage,recursive=TRUE)
   setwd(stage); configure_edition(TRUE)
   instructor <- as.character(render_exercises("basics"))
-  stopifnot(grepl("PRIVATE_HINT",instructor),grepl("PRIVATE_ANSWER",instructor),
+  stopifnot(!grepl("PRIVATE_HINT",instructor),grepl("PRIVATE_ANSWER",instructor),
     grepl("**Solution**",instructor,fixed=TRUE),grepl("Find the mean",instructor))
+  writeLines(c("---","id: example","---","## Solution","PRIVATE_ANSWER"),
+    file.path(private,"07-answer.md"))
+  stopifnot(identical(instructor, as.character(render_exercises("basics"))))
   configure_edition(FALSE)
   stopifnot(!grepl("PRIVATE_",as.character(render_exercises("basics"))))
   unlink(private,recursive=TRUE)

@@ -1718,7 +1718,7 @@ y_i = x_i + \varepsilon_i,(\#eq:simul11)
 \end{equation}
 where the $x_i$'s and the $\varepsilon_i$'s are such that:
 \begin{equation}
-x_i = 0.8 x_{i-1} + u_i \quad and \quad \varepsilon_i = 0.8 \varepsilon_{i-1} + v_i, (\#eq:simul22)
+x_i = 0.8 x_{i-1} + u_i \qquad \text{and}\qquad \varepsilon_i = 0.8 \varepsilon_{i-1} + v_i, (\#eq:simul22)
 \end{equation}
 where the $u_i$'s and the $v_i$'s are mutually independent i.i.d. $\mathcal{N}(0,1)$ innovations. Thus both $x_i$ and $\varepsilon_i$ are serially correlated, but they are independent of one another; this simulation is designed to illustrate autocorrelation rather than heteroskedasticity.
 
@@ -2225,7 +2225,7 @@ if (knitr::is_latex_output()) cat("\\Needspace{16\\baselineskip}\n")
 
 ## Exercises {#regressions-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions are reserved for teaching sessions.
 
 ```{r regressions-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")
