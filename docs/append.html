@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-04" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -447,17 +447,16 @@ where <span class="math inline">\(| \bullet |\)</span> is the determinant operat
 <ol style="list-style-type: lower-roman">
 <li><span class="math inline">\(M M^* M = M\)</span></li>
 <li><span class="math inline">\(M^* M M^* = M^*\)</span></li>
-<li><span class="math inline">\((M M^*)&#39;=M M^*\)</span>
-.iv <span class="math inline">\((M^* M)&#39;=M^* M\)</span>.</li>
+<li><span class="math inline">\((M M^*)&#39;=M M^*\)</span></li>
+<li><span class="math inline">\((M^* M)&#39;=M^* M\)</span>.</li>
 </ol>
 </div>
 <div class="proposition">
 <p><span id="prp:MoorPenrose-properties" class="proposition"><strong>Proposition 9.2  (Properties of the Moore-Penrose inverse) </strong></span></p>
 <ul>
 <li>If <span class="math inline">\(M\)</span> is invertible then <span class="math inline">\(M^* = M^{-1}\)</span>.</li>
-<li>The pseudo-inverse of a zero matrix is its transpose.
-*
-The pseudo-inverse of the pseudo-inverse is the original matrix.</li>
+<li>The pseudo-inverse of a zero matrix is its transpose.</li>
+<li>The pseudo-inverse of the pseudo-inverse is the original matrix.</li>
 </ul>
 </div>
 <div class="definition">
@@ -482,7 +481,7 @@ The pseudo-inverse of the pseudo-inverse is the original matrix.</li>
 \underset{\boldsymbol\beta}{\min} &amp;&amp; || \mathbf{y} - \mathbf{X}\boldsymbol\beta ||^2 \\
 &amp;&amp; \mbox{subject to } \mathbf{R}\boldsymbol\beta = \mathbf{q}
 \end{eqnarray*}\]</span>
-is given by:
+is given, when <span class="math inline">\(\mathbf{X}\)</span> has full column rank and <span class="math inline">\(\mathbf{R}\)</span> has full row rank, by:
 <span class="math display">\[
 \boxed{\boldsymbol\beta^r = \boldsymbol\beta_0 - (\mathbf{X}&#39;\mathbf{X})^{-1} \mathbf{R}&#39;\{\mathbf{R}(\mathbf{X}&#39;\mathbf{X})^{-1}\mathbf{R}&#39;\}^{-1}(\mathbf{R}\boldsymbol\beta_0 - \mathbf{q}),}
 \]</span>
@@ -492,7 +491,7 @@ where <span class="math inline">\(\boldsymbol\beta_0=(\mathbf{X}&#39;\mathbf{X})
 <p><span id="unlabeled-div-44" class="proof"><em>Proof</em>. </span>See for instance <a href="http://jackman.stanford.edu/classes/350B/07/ftestforWeb.pdf">Jackman, 2007</a>.</p>
 </div>
 <div class="proposition">
-<p><span id="prp:inversepartitioned" class="proposition"><strong>Proposition 9.6  (Inverse of a partitioned matrix) </strong></span>We have:
+<p><span id="prp:inversepartitioned" class="proposition"><strong>Proposition 9.6  (Inverse of a partitioned matrix) </strong></span>When the full matrix and both diagonal blocks are invertible,
 <span class="math display">\[\begin{eqnarray*}
 &amp;&amp;\left[ \begin{array}{cc} \mathbf{A}_{11} &amp; \mathbf{A}_{12} \\ \mathbf{A}_{21} &amp; \mathbf{A}_{22} \end{array}\right]^{-1} = \\
 &amp;&amp;\left[ \begin{array}{cc} (\mathbf{A}_{11} - \mathbf{A}_{12}\mathbf{A}_{22}^{-1}\mathbf{A}_{21})^{-1} &amp; - \mathbf{A}_{11}^{-1}\mathbf{A}_{12}(\mathbf{A}_{22} - \mathbf{A}_{21}\mathbf{A}_{11}^{-1}\mathbf{A}_{12})^{-1} \\
@@ -538,7 +537,7 @@ We use the notation:
 <div id="moments-and-statistics" class="section level3 hasAnchor" number="9.3.1">
 <h3><span class="header-section-number">9.3.1</span> Moments and statistics<a href="append.html#moments-and-statistics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="definition">
-<p><span id="def:partialcorrel" class="definition"><strong>Definition 9.5  (Partial correlation) </strong></span>The <strong>partial correlation</strong> between <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span>, controlling for some variables <span class="math inline">\(\mathbf{X}\)</span> is the sample correlation between <span class="math inline">\(y^*\)</span> and <span class="math inline">\(z^*\)</span>, where the latter two variables are the residuals in regressions of <span class="math inline">\(y\)</span> on <span class="math inline">\(\mathbf{X}\)</span> and of <span class="math inline">\(z\)</span> on <span class="math inline">\(\mathbf{X}\)</span>, respectively.</p>
+<p><span id="def:partialcorrel" class="definition"><strong>Definition 9.5  (Partial correlation) </strong></span>The <strong>partial correlation</strong> between <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span>, controlling for some variables <span class="math inline">\(\mathbf{X}\)</span> is the sample correlation between <span class="math inline">\(y^*\)</span> and <span class="math inline">\(z^*\)</span>, where the latter two variables are the residuals in regressions of <span class="math inline">\(y\)</span> on <span class="math inline">\(\mathbf{X}\)</span> and of <span class="math inline">\(z\)</span> on <span class="math inline">\(\mathbf{X}\)</span>, respectively. The controls include an intercept, and both residual vectors are assumed to have positive variance.</p>
 <p>This correlation is denoted by <span class="math inline">\(r_{yz}^\mathbf{X}\)</span>. By definition, we have:
 <span class="math display" id="eq:pc">\[\begin{equation}
 r_{yz}^\mathbf{X} = \frac{\mathbf{z^*}&#39;\mathbf{y^*}}{\sqrt{(\mathbf{z^*}&#39;\mathbf{z^*})(\mathbf{y^*}&#39;\mathbf{y^*})}}.\tag{9.2}
@@ -599,7 +598,7 @@ I(f,f^*) = \mathbb{E}^* \left( \log \frac{f^*(Y)}{f(Y)} \right) = \int \log \fra
 </ol>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-47" class="proof"><em>Proof</em>. </span><span class="math inline">\(x \rightarrow -\log(x)\)</span> is a convex function. Therefore <span class="math inline">\(\mathbb{E}^*(-\log f(Y)/f^*(Y)) \ge -\log \mathbb{E}^*(f(Y)/f^*(Y)) = 0\)</span> (proves (i)). Since <span class="math inline">\(x \rightarrow -\log(x)\)</span> is strictly convex, equality in (i) holds if and only if <span class="math inline">\(f(Y)/f^*(Y)\)</span> is constant (proves (ii)).</p>
+<p><span id="unlabeled-div-47" class="proof"><em>Proof</em>. </span><span class="math inline">\(x \rightarrow -\log(x)\)</span> is a convex function. Over <span class="math inline">\(A=\{y:f^*(y)&gt;0\}\)</span>, Jensen’s inequality gives <span class="math inline">\(I(f,f^*)\ge -\log\int_A f(y)\,dy\ge0\)</span>. If <span class="math inline">\(f\)</span> vanishes with positive <span class="math inline">\(f^*\)</span>-probability, the discrepancy is infinite. Equality requires both that <span class="math inline">\(f/f^*\)</span> be constant almost surely under <span class="math inline">\(f^*\)</span> and that <span class="math inline">\(\int_A f(y)\,dy=1\)</span>. The constant is then one, so the two densities coincide almost everywhere.</p>
 </div>
 <div class="definition">
 <p><span id="def:characteristic" class="definition"><strong>Definition 9.10  (Characteristic function) </strong></span>For any real-valued random variable <span class="math inline">\(X\)</span>, the characteristic function is defined by:
@@ -655,7 +654,7 @@ X&#39; \Sigma^{-1}X \sim \chi^2(n).
 <div class="definition">
 <p><span id="def:GEVdistri" class="definition"><strong>Definition 9.15  (Generalized Extreme Value (GEV) distribution) </strong></span>The vector of disturbances <span class="math inline">\(\boldsymbol\varepsilon=[\varepsilon_{1,1},\dots,\varepsilon_{1,K_1},\dots,\varepsilon_{J,1},\dots,\varepsilon_{J,K_J}]&#39;\)</span> follows the Generalized Extreme Value (GEV) distribution if its c.d.f. is:
 <span class="math display">\[
-F(\boldsymbol\varepsilon,\boldsymbol\rho) = \exp(-G(e^{-\varepsilon_{1,1}},\dots,e^{-\varepsilon_{J,K_J}};\boldsymbol\rho))
+F(\boldsymbol\varepsilon,\boldsymbol\rho) = \exp(-G(e^{-\varepsilon_{1,1}},\dots,e^{-\varepsilon_{J,K_J}};\boldsymbol\rho)),\qquad 0&lt;\rho_j\le1.
 \]</span>
 with
 <span class="math display">\[\begin{eqnarray*}
@@ -794,10 +793,10 @@ The properties of the characteristic function (see Def. <a href="append.html#def
 <span class="math display">\[
 \phi_{\frac{1}{n}(X_1+\dots+X_n)}(u) = \prod_{i=1}^{n} \left(1 + i\frac{u}{n}\mu + o\left(\frac{u}{n}\right) \right) \rightarrow e^{iu\mu}.
 \]</span>
-The facts that (a) <span class="math inline">\(e^{iu\mu}\)</span> is the characteristic function of the constant <span class="math inline">\(\mu\)</span> and (b) that a characteristic function uniquely characterises a distribution imply that the sample mean converges in distribution to the constant <span class="math inline">\(\mu\)</span>, which further implies that it converges in probability to <span class="math inline">\(\mu\)</span>.</p>
+The limit <span class="math inline">\(e^{iu\mu}\)</span> is the characteristic function of the constant <span class="math inline">\(\mu\)</span>. Lévy’s continuity theorem gives convergence in distribution to <span class="math inline">\(\mu\)</span>. Convergence in distribution to a constant implies convergence in probability.</p>
 </div>
 <div class="theorem">
-<p><span id="thm:LindbergLevyCLTAppendix" class="theorem"><strong>Theorem 9.5  (Lindeberg–Lévy central limit theorem, CLT) </strong></span>If <span class="math inline">\(x_n\)</span> is an i.i.d. sequence of random variables with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span> (<span class="math inline">\(\in ]0,+\infty[\)</span>), then:
+<p><span id="thm:LindbergLevyCLTAppendix" class="theorem"><strong>Theorem 9.5  (Lindeberg–Lévy central limit theorem, CLT) </strong></span>If the <span class="math inline">\(x_i\)</span> form an i.i.d. sequence with mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2&gt;0\)</span>, then:
 <span class="math display">\[
 \boxed{\sqrt{n} (\bar{x}_n - \mu) \overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2), \quad \mbox{where} \quad \bar{x}_n = \frac{1}{n} \sum_{i=1}^{n} x_i.}
 \]</span></p>
@@ -814,7 +813,7 @@ Independence then implies, for every fixed <span class="math inline">\(u\)</span
 =\left[1-\frac{\sigma^2u^2}{2n}+o(n^{-1})\right]^n
 \longrightarrow \exp(-\sigma^2u^2/2).
 \]</span>
-The limit is the characteristic function of <span class="math inline">\(\mathcal N(0,\sigma^2)\)</span>, proving convergence in distribution.</p>
+The limit is the characteristic function of <span class="math inline">\(\mathcal N(0,\sigma^2)\)</span>. Lévy’s continuity theorem gives the stated convergence.</p>
 </div>
 </div>
 </div>
@@ -844,7 +843,7 @@ Y_2
 \end{array}\right]
 \right),
 \]</span>
-then
+with positive definite joint covariance, then
 <span class="math display">\[
 Y_{2}|Y_{1} \sim \mathcal{N}
 \left(
@@ -859,11 +858,11 @@ Y_{1}|Y_{2} \sim \mathcal{N}
 \]</span></p>
 </div>
 <div class="proposition">
-<p><span id="prp:truncated" class="proposition"><strong>Proposition 9.17  (Truncated distributions) </strong></span>If <span class="math inline">\(X\)</span> is a random variable distributed according to some p.d.f. <span class="math inline">\(f\)</span>, with c.d.f. <span class="math inline">\(F\)</span>, with infinite support. Then the p.d.f. of <span class="math inline">\(X|a \le X &lt; b\)</span> is
+<p><span id="prp:truncated" class="proposition"><strong>Proposition 9.17  (Truncated distributions) </strong></span>If <span class="math inline">\(X\)</span> has density <span class="math inline">\(f\)</span> and c.d.f. <span class="math inline">\(F\)</span>, the density conditional on <span class="math inline">\(a\le X&lt;b\)</span> is
 <span class="math display">\[
 g(x) = \frac{f(x)}{F(b)-F(a)}\mathbb{I}_{\{a \le x &lt; b\}},
 \]</span>
-for any <span class="math inline">\(a&lt;b\)</span>.</p>
+for any <span class="math inline">\(a&lt;b\)</span> with <span class="math inline">\(F(b)&gt;F(a)\)</span>.</p>
 <p>In particular, for a Gaussian variable <span class="math inline">\(X \sim \mathcal{N}(\mu,\sigma^2)\)</span>, we have
 <span class="math display">\[
 g(x) = \frac{1}{\sigma Z}\phi\left(\frac{x-\mu}{\sigma}\right)\mathbb I_{\{a\le x&lt;b\}}.
@@ -911,27 +910,15 @@ Figure 9.3: The conditional mean of a standard normal variable given that it is 
 \mbox{argmax}_\theta \mathbb{E}_{\boldsymbol\theta_0}(\log f(Y;\boldsymbol\theta)) = \mbox{argmax}_\theta \int_{\mathcal{Y}} \log f(y;\boldsymbol\theta)f(y;\boldsymbol\theta_0) dy.
 \]</span></p>
 <p>The properties of the Kullback information measure (see Prop. <a href="append.html#prp:Kullback-properties">9.9</a>), together with the identifiability assumption (ii), imply that the solution to the limit problem is unique and equal to <span class="math inline">\(\boldsymbol\theta_0\)</span>.</p>
-<p>Consider a random-vector sequence <span class="math inline">\(\boldsymbol\theta\)</span> that converges to <span class="math inline">\(\boldsymbol\theta_0\)</span>. A Taylor expansion of the score around <span class="math inline">\(\boldsymbol\theta_0\)</span> gives
+<p>Write <span class="math inline">\(\ell_n\)</span> for the sample log-likelihood and let <span class="math inline">\(\hat{\boldsymbol\theta}\)</span> denote the MLE. With probability tending to one the maximizer is interior and the line segment from <span class="math inline">\(\boldsymbol\theta_0\)</span> to <span class="math inline">\(\hat{\boldsymbol\theta}\)</span> lies in the differentiability neighborhood. The integral expansion of the score gives
 <span class="math display">\[
-\frac{\partial \log \mathcal{L}(\boldsymbol\theta;\mathbf{y})}{\partial \boldsymbol\theta} = \frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\mathbf{y})}{\partial \boldsymbol\theta} + \frac{\partial^2 \log \mathcal{L}(\boldsymbol\theta_0;\mathbf{y})}{\partial \boldsymbol\theta \partial \boldsymbol\theta&#39;}(\boldsymbol\theta - \boldsymbol\theta_0) + o_p(\boldsymbol\theta - \boldsymbol\theta_0)
-\]</span></p>
-<p><span class="math inline">\(\boldsymbol\theta_{MLE}\)</span> converges to <span class="math inline">\(\boldsymbol\theta_0\)</span> and satisfies the likelihood equation <span class="math inline">\(\frac{\partial \log \mathcal{L}(\boldsymbol\theta;\mathbf{y})}{\partial \boldsymbol\theta} = \mathbf{0}\)</span>. Therefore:
-<span class="math display">\[
-\frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\mathbf{y})}{\partial \boldsymbol\theta} \approx - \frac{\partial^2 \log \mathcal{L}(\boldsymbol\theta_0;\mathbf{y})}{\partial \boldsymbol\theta \partial \boldsymbol\theta&#39;}(\boldsymbol\theta_{MLE} - \boldsymbol\theta_0),
+\begin{aligned}
+0&amp;=n^{-1/2}\nabla\ell_n(\boldsymbol\theta_0)+B_n\sqrt n(\hat{\boldsymbol\theta}-\boldsymbol\theta_0),\\
+B_n&amp;=\int_0^1 n^{-1}\nabla^2\ell_n\!\left(\boldsymbol\theta_0+u(\hat{\boldsymbol\theta}-\boldsymbol\theta_0)\right)\,du.
+\end{aligned}
 \]</span>
-or equivalently:
-<span class="math display">\[
-\frac{1}{\sqrt{n}} \frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\mathbf{y})}{\partial \boldsymbol\theta} \approx
-\left(- \frac{1}{n} \sum_{i=1}^n \frac{\partial^2 \log f(y_i;\boldsymbol\theta_0)}{\partial \boldsymbol\theta \partial \boldsymbol\theta&#39;} \right)\sqrt{n}(\boldsymbol\theta_{MLE} - \boldsymbol\theta_0),
-\]</span></p>
-<p>By the law of large numbers, we have: <span class="math inline">\(\left(- \frac{1}{n} \sum_{i=1}^n \frac{\partial^2 \log f(y_i;\boldsymbol\theta_0)}{\partial \boldsymbol\theta \partial \boldsymbol\theta&#39;} \right) \overset{}\rightarrow \frac{1}{n} \mathbf{I}(\boldsymbol\theta_0) = \mathcal{I}_Y(\boldsymbol\theta_0)\)</span>.</p>
-<p>Besides, we have:
-<span class="math display">\[\begin{eqnarray*}
-\frac{1}{\sqrt{n}} \frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\mathbf{y})}{\partial \boldsymbol\theta} &amp;=&amp; \sqrt{n} \left( \frac{1}{n} \sum_i \frac{\partial \log f(y_i;\boldsymbol\theta_0)}{\partial \boldsymbol\theta} \right) \\
-&amp;=&amp; \sqrt{n} \left( \frac{1}{n} \sum_i \left\{ \frac{\partial \log f(y_i;\boldsymbol\theta_0)}{\partial \boldsymbol\theta} - \mathbb{E}_{\boldsymbol\theta_0} \frac{\partial \log f(Y_i;\boldsymbol\theta_0)}{\partial \boldsymbol\theta} \right\} \right)
-\end{eqnarray*}\]</span>
-which converges to <span class="math inline">\(\mathcal{N}(0,\mathcal{I}_Y(\boldsymbol\theta_0))\)</span> by the CLT.</p>
-<p>Collecting the preceding results leads to (b). The fact that <span class="math inline">\(\boldsymbol\theta_{MLE}\)</span> achieves the FDCR bound proves (c).</p>
+By consistency and the local uniform Hessian law of large numbers, <span class="math inline">\(B_n\overset p\longrightarrow-\mathcal I_Y(\boldsymbol\theta_0)\)</span>. The score at the true parameter has mean zero and covariance <span class="math inline">\(\mathcal I_Y(\boldsymbol\theta_0)\)</span> per observation. The multivariate CLT therefore gives <span class="math inline">\(n^{-1/2}\nabla\ell_n(\boldsymbol\theta_0)\overset d\longrightarrow\mathcal N(\mathbf{0},\mathcal I_Y(\boldsymbol\theta_0))\)</span>. Slutsky’s theorem yields (b) and the limiting variance attains the regular information bound in (c).</p>
+<p>For (d), the supremum of the likelihood over all parameter values with <span class="math inline">\(g(\boldsymbol\theta)=g(\hat{\boldsymbol\theta})\)</span> includes the global maximizer. Hence that value of <span class="math inline">\(g\)</span> maximizes the induced likelihood.</p>
 </div>
 <p><strong>Proof of Proposition <a href="estimation-methods.html#prp:Walddistri">6.5</a></strong></p>
 <div class="proof">
@@ -1083,47 +1070,18 @@ which gives the result.</p>
 </div>
 <p><strong>Proof of Eq. <a href="TS.html#eq:TCL2">(8.3)</a></strong></p>
 <div class="proof">
-<p><span id="unlabeled-div-59" class="proof"><em>Proof</em>. </span>We have:
-<span class="math display">\[\begin{eqnarray*}
-&amp;&amp;T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right]\\
-&amp;=&amp; T\mathbb{E}\left[\left(\frac{1}{T}\sum_{t=1}^T(y_t - \mu)\right)^2\right] = \frac{1}{T} \mathbb{E}\left[\sum_{t=1}^T(y_t - \mu)^2+2\sum_{s&lt;t\le T}(y_t - \mu)(y_s - \mu)\right]\\
-&amp;=&amp; \gamma_0 +\frac{2}{T}\left(\sum_{t=2}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-1} - \mu)\right]\right) +\frac{2}{T}\left(\sum_{t=3}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-2} - \mu)\right]\right) + \dots \\
-&amp;&amp;+ \frac{2}{T}\left(\sum_{t=T-1}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-2)} - \mu)\right]\right) + \frac{2}{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-1)} - \mu)\right]\\
-&amp;=&amp;  \gamma_0 + 2 \frac{T-1}{T}\gamma_1 + \dots + 2 \frac{1}{T}\gamma_{T-1} .
-\end{eqnarray*}\]</span>
-Therefore:
-<span class="math display">\[\begin{eqnarray*}
-&amp;&amp; T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j \\
-&amp;=&amp; - 2\frac{1}{T}\gamma_1 - 2\frac{2}{T}\gamma_2 - \dots - 2\frac{T-1}{T}\gamma_{T-1} - 2\gamma_T - 2 \gamma_{T+1} + \dots
-\end{eqnarray*}\]</span>
-And then:
-<span class="math display">\[\begin{eqnarray*}
-&amp;&amp; \left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\\
-&amp;\le&amp; 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
-\end{eqnarray*}\]</span></p>
-<p>For any <span class="math inline">\(q \le T\)</span>, we have:
-<span class="math display">\[\begin{eqnarray*}
-\left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right| &amp;\le&amp; 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{q-1}{T}|\gamma_{q-1}| +2\frac{q}{T}|\gamma_q| +\\
-&amp;&amp;2\frac{q+1}{T}|\gamma_{q+1}| + \dots  + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots\\
-&amp;\le&amp; \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q-1)|\gamma_{q-1}| +q|\gamma_q|\right) +\\
-&amp;&amp;2|\gamma_{q+1}| + \dots  + 2|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
-\end{eqnarray*}\]</span></p>
-<p>Consider <span class="math inline">\(\varepsilon &gt; 0\)</span>. The fact that the autocovariances are absolutely summable implies that there exists <span class="math inline">\(q_0\)</span> such that (Cauchy criterion, Theorem <a href="append.html#thm:cauchycritstatic">9.2</a>):
+<p><span id="unlabeled-div-59" class="proof"><em>Proof</em>. </span>By covariance stationarity, there are <span class="math inline">\(T\)</span> diagonal terms equal to <span class="math inline">\(\gamma_0\)</span> and <span class="math inline">\(2(T-j)\)</span> terms equal to <span class="math inline">\(\gamma_j\)</span> for each lag <span class="math inline">\(1\le j&lt;T\)</span>. Thus
 <span class="math display">\[
-2|\gamma_{q_0+1}|+2|\gamma_{q_0+2}|+2|\gamma_{q_0+3}|+\dots &lt; \varepsilon/2.
+T\mathbb E[(\bar y_T-\mu)^2]
+=\frac{1}{T}\sum_{s,t=1}^T\gamma_{t-s}
+=\gamma_0+2\sum_{j=1}^{T-1}(1-j/T)\gamma_j.
 \]</span>
-Then, if <span class="math inline">\(T &gt; q_0\)</span>, it comes that:
+Fix an integer <span class="math inline">\(q&lt;T\)</span>. Subtracting <span class="math inline">\(\gamma_0+2\sum_{j\ge1}\gamma_j\)</span> and bounding the absolute difference gives
 <span class="math display">\[
-\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) + \varepsilon/2.
+\left|T\mathbb E[(\bar y_T-\mu)^2]-\sum_{j=-\infty}^{\infty}\gamma_j\right|
+\le \frac{2}{T}\sum_{j=1}^q j|\gamma_j|+2\sum_{j&gt;q}|\gamma_j|.
 \]</span>
-If <span class="math inline">\(T \ge 2\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right)/(\varepsilon/2)\)</span> (<span class="math inline">\(= f(q_0)\)</span>, say) then
-<span class="math display">\[
-\frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) \le \varepsilon/2.
-\]</span>
-Then, if <span class="math inline">\(T&gt;f(q_0)\)</span> and <span class="math inline">\(T&gt;q_0\)</span>, i.e. if <span class="math inline">\(T&gt;\max(f(q_0),q_0)\)</span>, we have:
-<span class="math display">\[
-\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \varepsilon.
-\]</span></p>
+By absolute summability, choose <span class="math inline">\(q\)</span> so that the tail term is below <span class="math inline">\(\varepsilon/2\)</span>. For this fixed <span class="math inline">\(q\)</span>, the first term is also below <span class="math inline">\(\varepsilon/2\)</span> for all sufficiently large <span class="math inline">\(T\)</span>. This proves the claimed limit.</p>
 </div>
 <p><strong>Proof of Proposition <a href="TS.html#prp:smallestMSE">8.7</a></strong></p>
 <div class="proof">
@@ -1148,9 +1106,9 @@ Let us focus on the last term. We have:
 This implies that <span class="math inline">\(\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)\)</span> is always larger than <span class="math inline">\(\color{blue}{\mathbb{E}([y_{t+1} - \mathbb{E}(y_{t+1}|x_t)]^2)}\)</span>, and is therefore minimized if the second term is equal to zero, that is if <span class="math inline">\(\mathbb{E}(y_{t+1}|x_t) = y^*_{t+1}\)</span>.</p>
 </div>
 <p><strong>Gaussian multivariate regression: likelihood derivation</strong></p>
-<p>For <span class="math inline">\(y_t=\Pi&#39;x_t+\varepsilon_t\)</span> with independent Gaussian errors of positive definite covariance <span class="math inline">\(\Omega\)</span> and a full-rank regressor matrix, the conditional maximum-likelihood estimator of <span class="math inline">\(\Pi\)</span> equals equation-by-equation OLS. The covariance estimator is the residual cross-product matrix divided by the number of observations. The derivation follows.</p>
+<p>For <span class="math inline">\(y_t=\Pi&#39;x_t+\varepsilon_t\)</span>, suppose the errors are independent Gaussian with positive definite covariance <span class="math inline">\(\Omega\)</span> conditional on the full regressor matrix. With full column rank, the conditional maximum-likelihood estimate of <span class="math inline">\(\Pi\)</span> is obtained by equation-by-equation OLS. An interior covariance estimate exists when the OLS residual cross-product matrix is positive definite. It is that matrix divided by the number of observations.</p>
 <div class="proof">
-<p><span id="unlabeled-div-61" class="proof"><em>Proof</em>. </span>Using Proposition <a href="append.html#prp:pdfMultivarGaussian">9.18</a>, we obtain that, conditionally on <span class="math inline">\(x_1\)</span>, the log-likelihood is given by
+<p><span id="unlabeled-div-61" class="proof"><em>Proof</em>. </span>Using Proposition <a href="append.html#prp:pdfMultivarGaussian">9.18</a>, we obtain that, conditional on all regressors, the log-likelihood is given by
 <span class="math display">\[\begin{eqnarray*}
 \log\mathcal{L}(Y_{T};\theta) &amp; = &amp; -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right|\\
 &amp;  &amp; -\frac{1}{2}\sum_{t=1}^{T}\left[\left(y_{t}-\Pi&#39;x_{t}\right)&#39;\Omega^{-1}\left(y_{t}-\Pi&#39;x_{t}\right)\right].

@@ -12,9 +12,9 @@ We denote by $y_t$ the GDP growth rate of year $t$. This growth rate is given by
 
 $$y_t = \varepsilon_t - \gamma d_t,$$
 
-where the variables $d_t$ and $\varepsilon_t$ are independent. More precisely: (i) for $s \neq t$, $d_t$ and $d_s$ are independent, as well as $\varepsilon_t$ and $\varepsilon_s$, and (ii) for any $t$ and $s$, $d_t$ and $\varepsilon_s$ are independent. The variable $d_t$ is a crisis indicator (with $\gamma > 0$).
+where the pairs $(d_t,\varepsilon_t)$ are i.i.d. across $t$ and $d_t$ and $\varepsilon_t$ are independent within each pair. The variable $d_t$ is a crisis indicator, with $\gamma>0$ and $0<p<1$.
 
-We assume that $d_t \sim i.i.d.\mathcal{B}(p)$, where $\mathcal{B}(p)$ denotes a Bernoulli distribution with parameter $p$ and $\varepsilon_t \sim i.i.d.\mathcal{N}(\mu,\sigma^2)$.
+We assume that $d_t \sim i.i.d.\mathcal{B}(p)$, where $\mathcal{B}(p)$ denotes a Bernoulli distribution with parameter $p$ and $\varepsilon_t \sim i.i.d.\mathcal{N}(\mu,\sigma^2)$ with $\sigma^2>0$.
 
 Our estimation sample is of length $T$. We want to estimate $\theta = [p, \gamma, \mu, \sigma^2]'$. Crucially, we assume that the crisis variables $d_t$ are not observed; that is, we observe $y_t$ only.
 

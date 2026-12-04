@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-04" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -585,10 +585,13 @@ Figure 3.2: Historical detection versus false-positive rates as the warning thre
 </div>
 <p>These rates are conditional frequencies computed from the historical data. Adjacent months are dependent, and the 36 recession months belong to four recession episodes. We will return to estimating binary-outcome models and evaluating time-series forecasts in Chapters <a href="binary-choice-models.html#binary-choice-models">7</a> and <a href="TS.html#TS">8</a>.</p>
 </div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="Tests.html#exr:tests-power-normal-mean">3.4</a> asks you to choose a cutoff, compute power, and determine the sample size needed for a target power.</p>
+</div>
 </div>
 <div id="critical-regions" class="section level2 hasAnchor" number="3.2">
 <h2><span class="header-section-number">3.2</span> Critical regions and p-values<a href="Tests.html#critical-regions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>The shape of the critical region depends on which values of <span class="math inline">\(S\)</span> contradict the null. Its boundary is calibrated so that <span class="math inline">\(\mathbb{P}_\theta(S\in\Omega)\le\alpha\)</span> for every <span class="math inline">\(\theta\in\Theta_0\)</span>, with equality at a least-favourable null value when the test has size exactly <span class="math inline">\(\alpha\)</span>. A smaller significance level therefore reserves rejection for more unusual outcomes under <span class="math inline">\(H_0\)</span>.</p>
+<p>The shape of the critical region depends on which values of <span class="math inline">\(S\)</span> contradict the null. Its boundary is calibrated so that <span class="math inline">\(\mathbb{P}_\theta(S\in\Omega)\le\alpha\)</span> for every <span class="math inline">\(\theta\in\Theta_0\)</span>, with equality at a least-favourable null value if the supremum is attained and the test has size exactly <span class="math inline">\(\alpha\)</span>. A smaller significance level therefore reserves rejection for more unusual outcomes under <span class="math inline">\(H_0\)</span>.</p>
 <p>In this book, the terms <em>one-sided</em> and <em>two-sided</em> describe the shape of the rejection region for the chosen test statistic. A two-sided (or two-tailed) test rejects in both tails. This is common when large positive and large negative values of a symmetric statistic both count against <span class="math inline">\(H_0\)</span>, as in Figures <a href="Tests.html#fig:Illusttest1">3.3</a> and <a href="Tests.html#fig:Illusttest2">3.4</a>. This <a href="https://jrenne.shinyapps.io/tests/">web interface</a> illustrates alternative situations.</p>
 <p>In much of the statistical literature, however, <em>one-sided</em> and <em>two-sided</em> primarily describe the direction of the alternative hypothesis (for example, <span class="math inline">\(\mu&gt;\mu_0\)</span> versus <span class="math inline">\(\mu\ne\mu_0\)</span>). The two usages often agree, but they are not identical. In particular, an upper-tail chi-square or <span class="math inline">\(F\)</span> test has a one-tail rejection region even though the underlying departure from the null need not have a single direction.</p>
 <p>Figure <a href="Tests.html#fig:Illusttest2">3.4</a> also illustrates the notion of <em>p-value</em> for a two-sided test. The p-value is the smallest significance level at which the observed statistic would be rejected by the specified family of rejection regions. Thus, if the p-value is at most <span class="math inline">\(\alpha\)</span>, we reject <span class="math inline">\(H_0\)</span> at significance level <span class="math inline">\(\alpha\)</span>; otherwise, we do not reject it.</p>
@@ -727,6 +730,9 @@ p=\sup_{\theta\leq0.10}\mathbb{P}_\theta(X_n\geq x_{\mathrm{obs}})
 For example, 16 defects out of 100 give <span class="math inline">\(p=\)</span> 0.0399, so the 5% rule rejects. With 15 defects, <span class="math inline">\(p=\)</span> 0.0726, so it does not reject.</p>
 <p>Further parameter choices can be explored with this <a href="https://jrenne.shinyapps.io/Factory/">web interface</a>.</p>
 </div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercises <a href="Tests.html#exr:tests-normal-test-true-false">3.2</a> and <a href="Tests.html#exr:tests-chi-square-true-false">3.3</a> test your reasoning about two-sided and upper-tail rejection regions, respectively.</p>
+</div>
 </div>
 <div id="asymptotic-properties-of-statistical-tests" class="section level2 hasAnchor" number="3.3">
 <h2><span class="header-section-number">3.3</span> Asymptotic properties of statistical tests<a href="Tests.html#asymptotic-properties-of-statistical-tests" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -820,7 +826,7 @@ g_k = \frac{m_k}{m_2^{k/2}}.
 <p><span id="prp:Asymptg4Normal" class="proposition"><strong>Proposition 3.4  (Asymptotic distribution of sample kurtosis under normality) </strong></span>If <span class="math inline">\(y_i\sim\,i.i.d.\,\mathcal{N}(\mu,\sigma^2)\)</span>, then <span class="math inline">\(\sqrt{n}(g_4-3) \overset{d}{\rightarrow} \mathcal{N}(0,24)\)</span>.</p>
 </div>
 <div class="proposition">
-<p><span id="prp:Asymptg3g4Normal" class="proposition"><strong>Proposition 3.5  (Joint asymptotic distribution of skewness and kurtosis under normality) </strong></span>If <span class="math inline">\(y_i\sim\,i.i.d.\,\mathcal{N}(\mu,\sigma^2)\)</span>, then the vector <span class="math inline">\((\sqrt{n}g_3,\sqrt{n}(g_4-3))\)</span> is asymptotically bivariate Gaussian. Further its elements are uncorrelated (and therefore independent, because Gaussian).</p>
+<p><span id="prp:Asymptg3g4Normal" class="proposition"><strong>Proposition 3.5  (Joint asymptotic distribution of skewness and kurtosis under normality) </strong></span>If <span class="math inline">\(y_i\sim\,i.i.d.\,\mathcal{N}(\mu,\sigma^2)\)</span>, then the vector <span class="math inline">\((\sqrt{n}g_3,\sqrt{n}(g_4-3))\)</span> is asymptotically bivariate Gaussian. The two components of the limiting Gaussian vector are uncorrelated and therefore independent.</p>
 </div>
 <p>The Jarque-Bera statistic is defined by:
 <span class="math display">\[
@@ -864,6 +870,9 @@ Figure 3.10: Sampling distributions of the Jarque-Bera statistic under a uniform
 </p>
 </div>
 </div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="Tests.html#exr:tests-kurtosis-mixture">3.1</a> uses conditional moments to compute the kurtosis of a Gaussian scale mixture.</p>
+</div>
 </div>
 <div id="tests-recap" class="section level2 hasAnchor" number="3.5">
 <h2><span class="header-section-number">3.5</span> Chapter recap<a href="Tests.html#tests-recap" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -880,12 +889,12 @@ Figure 3.10: Sampling distributions of the Jarque-Bera statistic under a uniform
 </div>
 <div id="tests-exercises" class="section level2 hasAnchor" number="3.6">
 <h2><span class="header-section-number">3.6</span> Exercises<a href="Tests.html#tests-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.</p>
+<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.</p>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:tests-kurtosis-mixture" class="exercise"><strong>Exercise 3.1  (Kurtosis of a Gaussian scale mixture) </strong></span><strong>Advanced | Analytical</strong><br />
 Review Section <a href="Tests.html#Tests">3</a>.</p>
-<p>Assume that <span class="math inline">\(Z|Y \sim \mathcal{N}(0, Y^2)\)</span> and that <span class="math inline">\(Y \sim \mathcal{N}(0, \sigma^2)\)</span>.</p>
+<p>Assume that <span class="math inline">\(Z|Y \sim \mathcal{N}(0, Y^2)\)</span> and that <span class="math inline">\(Y \sim \mathcal{N}(0, \sigma^2)\)</span> with <span class="math inline">\(\sigma^2&gt;0\)</span>.</p>
 <ol style="list-style-type: decimal">
 <li><p>Compute <span class="math inline">\(\mathbb{V}ar(Z)\)</span>.</p></li>
 <li><p>Recalling that the kurtosis of a normal variable is equal to 3, compute <span class="math inline">\(\mathbb{E}(Y^4)\)</span>.</p></li>
@@ -900,13 +909,13 @@ Review Section <a href="Tests.html#Tests">3</a>.</p>
 <p><span id="exr:tests-normal-test-true-false" class="exercise"><strong>Exercise 3.2  (Testing with a normal statistic: true or false?) </strong></span><strong>Foundation | True or false</strong><br />
 Review Section <a href="Tests.html#Tests">3</a>.</p>
 <p>For each statement, decide whether it is true or false and justify your answer.</p>
-<p>Consider a null hypothesis <span class="math inline">\(H_0\)</span>. Under that null hypothesis, the test statistic <span class="math inline">\(z\)</span> is <span class="math inline">\(\mathcal{N}(0, 1)\)</span>. We use a two-tail rejection region (a <em>two-sided test</em> in the terminology of this course) and set its size <span class="math inline">\(\alpha\)</span> at 5%.</p>
+<p>Consider a null hypothesis <span class="math inline">\(H_0\)</span>. Under that null hypothesis, the test statistic <span class="math inline">\(z\)</span> is <span class="math inline">\(\mathcal{N}(0, 1)\)</span>. We use an equal-tail rejection region with two tails (a <em>two-sided test</em> in the terminology of this course) and set its size <span class="math inline">\(\alpha\)</span> at 5%.</p>
 <ol style="list-style-type: decimal">
 <li><p>Using our data we get <span class="math inline">\(z = -3.2\)</span>. We reject the null hypothesis.</p></li>
 <li><p>Under <span class="math inline">\(H_0\)</span>, the probability of making type-I errors is 5%.</p></li>
 <li><p>The probability of making Type-II error is smaller than 5%.</p></li>
 <li><p>The size (or level) of the test is the probability to make Type-II errors.</p></li>
-<li><p>If I am very averse to Type-I error, I choose a low value for the size of the level.</p></li>
+<li><p>If I am very averse to Type-I error, I choose a low value for the significance level.</p></li>
 </ol>
 </div>
 </div>
@@ -914,7 +923,7 @@ Review Section <a href="Tests.html#Tests">3</a>.</p>
 <div class="exercise">
 <p><span id="exr:tests-chi-square-true-false" class="exercise"><strong>Exercise 3.3  (Testing with a chi-squared statistic: true or false?) </strong></span><strong>Foundation | True or false</strong><br />
 Review Section <a href="Tests.html#Tests">3</a>.</p>
-<p>Consider a test with statistic <span class="math inline">\(z\)</span>. Under the null hypothesis (<span class="math inline">\(H_0\)</span>), <span class="math inline">\(z\)</span> follows a <span class="math inline">\(\chi^2(7)\)</span> distribution (chi-squared with 7 degrees of freedom; see table below). The rejection region is in the upper tail (a <em>one-sided test</em> in the terminology of this course).</p>
+<p>Consider a test with statistic <span class="math inline">\(z\)</span>. Under the null hypothesis (<span class="math inline">\(H_0\)</span>), <span class="math inline">\(z\)</span> follows a <span class="math inline">\(\chi^2(7)\)</span> distribution (chi-squared with 7 degrees of freedom; see the Appendix tables). The rejection region is in the upper tail (a <em>one-sided test</em> in the terminology of this course).</p>
 <p>For each statement, decide whether it is true or false and justify your answer.</p>
 <ol style="list-style-type: decimal">
 <li><p>If <span class="math inline">\(z \ge 10\)</span>, we always reject the null hypothesis at the 5% significance level (test size <span class="math inline">\(\alpha=5\%\)</span>).</p></li>

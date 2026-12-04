@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-04" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -542,13 +542,16 @@ where <span class="math inline">\(\hat\gamma_\nu = \frac{1}{T}\sum_{t=\nu+1}^{T}
 S^{NW}=\hat\gamma_0 + 2 \sum_{\nu=1}^{q}\left(1-\frac{\nu}{q+1}\right) \hat\gamma_\nu.\tag{8.6}
 \end{equation}\]</span>
 For consistency, the bandwidth <span class="math inline">\(q=q_T\)</span> must be chosen together with the sample size; standard sufficient conditions include <span class="math inline">\(q_T\rightarrow\infty\)</span> and <span class="math inline">\(q_T/T\rightarrow0\)</span>, along with moment and weak-dependence conditions.</p>
-<p>Theorem <a href="TS.html#thm:CLTcovstat">8.1</a> implies that positive serial correlation reduces the precision of a sample mean for a given sample size. Figure <a href="TS.html#fig:TVTCL">8.5</a> illustrates this point with three processes that have the same marginal variance but autocorrelations of 0%, 70%, and 99.9%. As persistence rises, the sample mean (dashed orange line) can remain farther from the population mean (solid orange line).</p>
+<p>Theorem <a href="TS.html#thm:CLTcovstat">8.1</a> implies that a positive sum of autocovariances at nonzero lags increases the asymptotic variance of the sample mean relative to uncorrelated observations with the same marginal variance. Figure <a href="TS.html#fig:TVTCL">8.5</a> illustrates this point with three processes that have the same marginal variance but autocorrelations of 0%, 70%, and 99.9%. As persistence rises, the sample mean (dashed orange line) can remain farther from the population mean (solid orange line).</p>
 <p>For a stationary AR(1) with marginal variance one, the long-run variance is <span class="math inline">\((1+\rho)/(1-\rho)\)</span>. With <span class="math inline">\(\rho=0.7\)</span>, it is about 5.67: asymptotically, the variance of the sample mean is about 5.67 times the independent-observation value.</p>
 <div class="figure"><span style="display:block;" id="fig:TVTCL"></span>
 <img src="EcoStat_files/figure-html/TVTCL-1.png" alt="Persistence and sample means. Each stationary AR(1) has mean two and variance one, with its first observation drawn from the stationary distribution. Solid orange lines mark the population mean; dashed orange lines mark each sample mean. At very high persistence, 200 observations can cover little of the stationary distribution." width="95%" />
 <p class="caption">
 Figure 8.5: Persistence and sample means. Each stationary AR(1) has mean two and variance one, with its first observation drawn from the stationary distribution. Solid orange lines mark the population mean; dashed orange lines mark each sample mean. At very high persistence, 200 observations can cover little of the stationary distribution.
 </p>
+</div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="TS.html#exr:time-series-sample-mean-true-false">8.5</a> checks how autocovariances affect the precision of the sample mean.</p>
 </div>
 </div>
 <div id="univariate-processes" class="section level2 hasAnchor" number="8.2">
@@ -940,6 +943,9 @@ Multiplying both sides by <span class="math inline">\(y_{t-j}-\mu\)</span> and t
 \right.\tag{8.14}
 \end{equation}\]</span>
 Using <span class="math inline">\(\gamma_j = \gamma_{-j}\)</span> (Prop. <a href="TS.html#prp:gammaMinus">8.1</a>), one can express <span class="math inline">\((\gamma_0,\gamma_1,\dots,\gamma_{p})\)</span> as functions of <span class="math inline">\((\sigma^2,\phi_1,\dots,\phi_p)\)</span>.</p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercises <a href="TS.html#exr:time-series-stationarity">8.1</a> and <a href="TS.html#exr:time-series-yule-walker">8.2</a> ask you to check whether autoregressions admit causal stationary solutions and derive the autocovariances of an AR(2) process.</p>
+</div>
 </div>
 <div id="PACFapproach" class="section level3 hasAnchor" number="8.2.3">
 <h3><span class="header-section-number">8.2.3</span> PACF approach to identify AR/MA processes<a href="TS.html#PACFapproach" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1241,6 +1247,9 @@ Forecast SD
 </div>
 <p>The deviation forecast approaches its fitted long-run mean, while count forecasts retain the calendar pattern. Uncertainty grows towards a finite limit because <span class="math inline">\(|\widehat\phi|&lt;1\)</span>. These plug-in calculations condition on the estimated seasonal profile and coefficients; they omit estimation uncertainty. Fractional count forecasts are legitimate conditional-mean predictions.</p>
 </div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercises <a href="TS.html#exr:time-series-forecasting">8.3</a> and <a href="TS.html#exr:time-series-ar2-true-false">8.4</a> develop two-step forecasts and distinguish conditional forecast uncertainty from unconditional variance.</p>
+</div>
 <div id="forecast-evaluation" class="section level3 hasAnchor" number="8.3.1">
 <h3><span class="header-section-number">8.3.1</span> Evaluating forecasts<a href="TS.html#forecast-evaluation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Once one has fitted a model on a given dataset (of length <span class="math inline">\(T\)</span>, say), one can compute its mean squared error (MSE). This is an <strong>in-sample</strong> measure. If the model is estimated by OLS, adding covariates cannot increase the in-sample residual sum of squares (see Props. <a href="ChapterLS.html#prp:chgeR2">4.4</a> and <a href="ChapterLS.html#prp:chgeInR2">4.5</a>). Irrelevant regressors generally increase estimation variance and can worsen <strong>out-of-sample</strong> MSE, although this is not a deterministic result in every realized sample.</p>
@@ -1264,7 +1273,7 @@ Forecast SD
 \sqrt{T} \bar{d}_T \overset{d}{\rightarrow} \mathcal{N}\left(0,\sum_{j=-\infty}^{+\infty} \gamma_j \right),
 \]</span><br />
 where the <span class="math inline">\(\gamma_j\)</span>s are the autocovariances of <span class="math inline">\(d_t\)</span>.</p>
-<p>Hence, assuming that <span class="math inline">\(\hat{\sigma}^2\)</span> is a consistent estimate of <span class="math inline">\(\sum_{j=-\infty}^{+\infty} \gamma_j\)</span> (for instance the one given by <span class="citation">Newey and West (<a href="#ref-Newey_West_1987">1987</a>)</span>), we have, under <span class="math inline">\(H_0\)</span>:
+<p>Assume that the long-run variance <span class="math inline">\(\sum_{j=-\infty}^{+\infty}\gamma_j\)</span> is strictly positive and that <span class="math inline">\(\hat{\sigma}^2\)</span> estimates it consistently, for example by <span class="citation">Newey and West (<a href="#ref-Newey_West_1987">1987</a>)</span> with an appropriate bandwidth. Then, we have, under <span class="math inline">\(H_0\)</span>:
 <span class="math display">\[
 DM_T := \sqrt{T}\frac{\bar{d}_T}{\sqrt{\hat{\sigma}^2}} \overset{d}{\rightarrow}  \mathcal{N}(0,1).
 \]</span>
@@ -1436,12 +1445,12 @@ p-value
 </div>
 <div id="time-series-exercises" class="section level2 hasAnchor" number="8.5">
 <h2><span class="header-section-number">8.5</span> Exercises<a href="TS.html#time-series-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.</p>
+<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.</p>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:time-series-stationarity" class="exercise"><strong>Exercise 8.1  (Stationarity of autoregressive processes) </strong></span><strong>Standard | Analytical</strong><br />
-Review Section <a href="TS.html#TS">8</a>.</p>
-<p>Among the processes defined by the following difference equations, which ones admit a causal covariance-stationary solution? (We assume that <span class="math inline">\(\varepsilon_t \sim i.i.d.\,\mathcal{N}(0, \sigma^2)\)</span>.)</p>
+Review Section <a href="TS.html#ARsection">8.2.2</a>.</p>
+<p>Among the processes defined by the following difference equations, which ones admit a causal covariance-stationary solution? (We assume that <span class="math inline">\(\varepsilon_t \sim i.i.d.\,\mathcal{N}(0, \sigma^2)\)</span> with <span class="math inline">\(\sigma^2&gt;0\)</span>.)</p>
 <ol style="list-style-type: decimal">
 <li><p><span class="math inline">\(y_t = 1.1 y_{t-1} + \varepsilon_t\)</span></p></li>
 <li><p><span class="math inline">\(y_t = 1.7 y_{t-1} - 0.3 y_{t-2} + \varepsilon_t\)</span></p></li>
@@ -1452,7 +1461,7 @@ Review Section <a href="TS.html#TS">8</a>.</p>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:time-series-yule-walker" class="exercise"><strong>Exercise 8.2  (Yule-Walker equations for an AR(2)) </strong></span><strong>Advanced | Proof</strong><br />
-Review Section <a href="TS.html#TS">8</a>.</p>
+Review Section <a href="TS.html#ARsection">8.2.2</a>.</p>
 <p>Consider the following process (assume its solution is causal and covariance-stationary):</p>
 <p><span class="math display">\[y_t = c + \phi_1 y_{t-1} + \phi_2 y_{t-2} + \varepsilon_t,\]</span></p>
 <p>where <span class="math inline">\(\varepsilon_t \sim i.i.d. \mathcal{N}(0, \sigma^2)\)</span>.</p>
@@ -1462,7 +1471,7 @@ Review Section <a href="TS.html#TS">8</a>.</p>
 <li><p>Multiply both sides of the <span class="math inline">\(x_t\)</span>’s difference equation by <span class="math inline">\(x_t\)</span> and deduce a relationship between the autocovariances <span class="math inline">\(\gamma_0\)</span>, <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span> of <span class="math inline">\(y_t\)</span>.</p></li>
 <li><p>Multiply both sides of the <span class="math inline">\(x_t\)</span>’s difference equation by <span class="math inline">\(x_{t-1}\)</span> and deduce a relationship between the autocovariances <span class="math inline">\(\gamma_0\)</span> and <span class="math inline">\(\gamma_1\)</span>.</p></li>
 <li><p>Multiply both sides of the <span class="math inline">\(x_t\)</span>’s difference equation by <span class="math inline">\(x_{t-2}\)</span> and deduce a relationship between the autocovariances <span class="math inline">\(\gamma_0\)</span>, <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>.</p></li>
-<li><p>From (c), (d), and (e) deduce a way to compute <span class="math inline">\(\gamma_0\)</span>, <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>.</p></li>
+<li><p>From (3), (4), and (5) deduce a way to compute <span class="math inline">\(\gamma_0\)</span>, <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>.</p></li>
 <li><p>Given <span class="math inline">\(\gamma_0\)</span>, <span class="math inline">\(\gamma_1\)</span>, and <span class="math inline">\(\gamma_2\)</span>, explain how to compute <span class="math inline">\(\gamma_3\)</span>.</p></li>
 <li><p>Explain how to compute <span class="math inline">\(\gamma_j\)</span> for any <span class="math inline">\(j&gt;2\)</span>.</p></li>
 </ol>
@@ -1475,8 +1484,8 @@ Review Section <a href="TS.html#forecasting">8.3</a>.</p>
 <p>Assume that each process is generated recursively, so future shocks are independent of past observations.</p>
 <p>We denote: <span class="math inline">\(\mathbb{E}_t(\cdot) = \mathbb{E}(\cdot | y_t, y_{t-1}, \dots)\)</span> and <span class="math inline">\(\mathbb{V}ar_t(\cdot) = \mathbb{V}ar(\cdot | y_t, y_{t-1}, \dots)\)</span>.</p>
 <ol style="list-style-type: decimal">
-<li><p>Consider the processes introduced in the stationarity exercise. For the processes (a) and (b), compute <span class="math inline">\(\mathbb{E}_t(y_{t+2})\)</span> and <span class="math inline">\(\mathbb{V}ar_t(y_{t+2})\)</span>.</p></li>
-<li><p>Using the fact that <span class="math inline">\(\mathbb{P}(X &lt; 2.58) = 0.995\)</span> if <span class="math inline">\(X \sim \mathcal{N}(0,1)\)</span>, compute a 99% prediction interval for <span class="math inline">\(y_{t+2}\)</span>, conditional on <span class="math inline">\(y_t,y_{t-1},\dots\)</span>, for processes (a) and (b) from the stationarity exercise.</p></li>
+<li><p>Consider the processes introduced in Exercise <a href="TS.html#exr:time-series-stationarity">8.1</a>. For processes (1) and (2), compute <span class="math inline">\(\mathbb{E}_t(y_{t+2})\)</span> and <span class="math inline">\(\mathbb{V}ar_t(y_{t+2})\)</span>.</p></li>
+<li><p>Using the approximation <span class="math inline">\(\mathbb{P}(X &lt; 2.58) \simeq 0.995\)</span> if <span class="math inline">\(X \sim \mathcal{N}(0,1)\)</span>, compute a 99% prediction interval for <span class="math inline">\(y_{t+2}\)</span>, conditional on <span class="math inline">\(y_t,y_{t-1},\dots\)</span>, for processes (1) and (2) from Exercise <a href="TS.html#exr:time-series-stationarity">8.1</a>.</p></li>
 <li><p>To what does <span class="math inline">\(y_{t+h} - \mathbb{E}_t(y_{t+h})\)</span> correspond? Give a name for this expression.</p></li>
 <li><p>Conditional on <span class="math inline">\(y_t, y_{t-1}, \dots\)</span>, what is the expected value of <span class="math inline">\(y_{t+h} - \mathbb{E}_t(y_{t+h})\)</span>?</p></li>
 </ol>

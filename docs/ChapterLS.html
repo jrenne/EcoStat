@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-04" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -731,6 +731,9 @@ b_2 = \frac{\overline{\mathbb{C}ov(W,Y)}}{\overline{\mathbb{V}ar(W)}},
 where <span class="math inline">\(\overline{\mathbb{C}ov(W,Y)}\)</span> and <span class="math inline">\(\overline{\mathbb{V}ar(W)}\)</span> are sample estimates.</p>
 <p>Since there is a constant in the regression, we have <span class="math inline">\(b_1 = \bar{y} - b_2 \bar{w}\)</span>.</p>
 </div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="ChapterLS.html#exr:regressions-projection-matrix-true-false">4.11</a> checks how projection matrices determine fitted values and residuals.</p>
+</div>
 </div>
 <div id="properties-of-the-ols-estimate-small-sample" class="section level3 hasAnchor" number="4.2.2">
 <h3><span class="header-section-number">4.2.2</span> Properties of the OLS estimate (small sample)<a href="ChapterLS.html#properties-of-the-ols-estimate-small-sample" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -861,6 +864,9 @@ Partial regression
 <span class="math display">\[
 b_2 = \frac{\mathbf{X}_2&#39;M^{\mathbf{X}_1}\mathbf{y}}{\mathbf{X}_2&#39;M^{\mathbf{X}_1}\mathbf{X}_2}.
 \]</span></p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercises <a href="ChapterLS.html#exr:regressions-variance-estimator">4.3</a> and <a href="ChapterLS.html#exr:regressions-gauss-markov-true-false">4.5</a> examine unbiased estimation of the disturbance variance and the scope of the Gauss–Markov theorem.</p>
+</div>
 </div>
 <div id="goodness-of-fit" class="section level3 hasAnchor" number="4.2.3">
 <h3><span class="header-section-number">4.2.3</span> Goodness of fit<a href="ChapterLS.html#goodness-of-fit" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -962,6 +968,9 @@ Figure 4.3: In-sample fit with irrelevant regressors: 30 observations and indepe
 <span class="math display">\[\begin{equation*}
 \boxed{\bar{R}^2 = 1 - \frac{\mathbf{e}&#39;\mathbf{e}/(n-K)}{\mathbf{y}&#39;\mathbf{M}^0\mathbf{y}/(n-1)} = 1 - \frac{n-1}{n-K}(1-R^2).}
 \end{equation*}\]</span></p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="ChapterLS.html#exr:regressions-fitted-hyperplane">4.2</a> connects the intercept, sample averages, and the sum-of-squares decomposition behind <span class="math inline">\(R^2\)</span>.</p>
+</div>
 </div>
 <div id="inference-and-confidence-intervals-in-small-sample" class="section level3 hasAnchor" number="4.2.4">
 <h3><span class="header-section-number">4.2.4</span> Inference and confidence intervals (in small sample)<a href="ChapterLS.html#inference-and-confidence-intervals-in-small-sample" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1116,6 +1125,9 @@ where <span class="math inline">\(\Phi_{t(n-K)}(\alpha)\)</span> is the c.d.f. o
 &amp;&amp;[I_{d,1-\alpha},I_{u,1-\alpha}] =\\
 &amp;&amp;\left[b_k - \Phi^{-1}_{t(n-K)}\left(1-\frac{\alpha}{2}\right)\sqrt{s^2v_k},b_k + \Phi^{-1}_{t(n-K)}\left(1-\frac{\alpha}{2}\right)\sqrt{s^2v_k}\right].
 \end{eqnarray*}\]</span></p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="ChapterLS.html#exr:regressions-ols-inference">4.1</a> applies the small-sample theory to a regression with three coefficients.</p>
+</div>
 </div>
 <div id="Ftest" class="section level3 hasAnchor" number="4.2.5">
 <h3><span class="header-section-number">4.2.5</span> Testing a set of linear restrictions<a href="ChapterLS.html#Ftest" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1203,6 +1215,9 @@ where <span class="math inline">\(Q\)</span> is positive definite. Then:
 \boxed{\widehat{\mathbb{V}ar}(\mathbf{b}) = s^2 (\mathbf{X}&#39;\mathbf{X})^{-1}.}\tag{4.18}
 \end{equation}\]</span></p>
 <p>Eqs. <a href="ChapterLS.html#eq:Qasympt">(4.16)</a> and <a href="ChapterLS.html#eq:convgceOLS">(4.17)</a> respectively correspond to convergences in probability and in distribution (see Definitions <a href="append.html#def:convergenceproba">9.16</a> and <a href="append.html#def:cvgceDistri">9.19</a>, respectively).</p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercises <a href="ChapterLS.html#exr:regressions-ols-properties">4.4</a> and <a href="ChapterLS.html#exr:regressions-ols-matrix-true-false">4.6</a> revisit OLS assumptions, residuals, and coefficient inference in large samples.</p>
+</div>
 </div>
 </div>
 <div id="CommonPitfalls" class="section level2 hasAnchor" number="4.3">
@@ -1570,14 +1585,14 @@ Figure 4.7: Daily injury accidents and rainfall in Paris. The line estimates the
 <div id="IV" class="section level2 hasAnchor" number="4.5">
 <h2><span class="header-section-number">4.5</span> Instrumental Variables<a href="ChapterLS.html#IV" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <!-- [Nice of interpretation of tests](http://www.learneconometrics.com/class/6243/notes/IVtests.pdf) -->
-<p>Omitted variables are one reason why a regressor may be correlated with the error. Simultaneity and measurement error can create the same problem. When the conditional mean-zero assumption <span class="math inline">\(\mathbb{E}(\boldsymbol\varepsilon|\mathbf{X})=0\)</span> is implausible, OLS generally fails to estimate the parameter consistently. Instrumental variables recover identifying variation from variables that are related to the endogenous regressors but orthogonal to the structural error.</p>
+<p>Omitted variables are one reason why a regressor may be correlated with the error. Simultaneity and measurement error can create the same problem. OLS is inconsistent when the regressor–error moment <span class="math inline">\(\mathbb{E}(\mathbf{x}_i\varepsilon_i)\)</span> is nonzero and the design has a nonsingular second-moment limit. Conditional mean zero is sufficient to make that moment zero. Instrumental variables recover identifying variation from variables that are related to the endogenous regressors but orthogonal to the structural error.</p>
 <p>Consider the following model:
 <span class="math display" id="eq:modelIV">\[\begin{equation}
 y_i = \mathbf{x_i}&#39;\boldsymbol\beta + \varepsilon_i, \quad \mbox{where } \mathbb{E}(\varepsilon_i)=0  \mbox{ and } \mathbf{x_i}\not\perp \varepsilon_i.\tag{4.23}
 \end{equation}\]</span></p>
 <p>Let us illustrate how this situation may result in biased OLS estimate. Consider for instance the situation where:
 <span class="math display" id="eq:exmIV">\[\begin{equation}
-\mathbb{E}(\varepsilon_i)=0 \quad \mbox{and} \quad \mathbb{E}(\varepsilon_i \mathbf{x_i})=\boldsymbol\gamma,\tag{4.24}
+\mathbb{E}(\varepsilon_i)=0 \quad \mbox{and} \quad \mathbb{E}(\varepsilon_i \mathbf{x_i})=\boldsymbol\gamma\ne\mathbf{0},\tag{4.24}
 \end{equation}\]</span>
 in which case we have <span class="math inline">\(\mathbf{x}_i\not\perp \varepsilon_i\)</span> (consistently with Eq. <a href="ChapterLS.html#eq:modelIV">(4.23)</a>).</p>
 <p>By the law of large numbers, <span class="math inline">\(\mbox{plim}_{n \rightarrow \infty} \mathbf{X}&#39;\boldsymbol\varepsilon / n = \boldsymbol\gamma\)</span>. If <span class="math inline">\(\mathbf{Q}_{xx} := \mbox{plim } \mathbf{X}&#39;\mathbf{X}/n\)</span>, the OLS estimator is not consistent because
@@ -1613,7 +1628,7 @@ Hence <span class="math inline">\(\mathbf{b}_{iv}\)</span> is consistent if it i
 \boxed{\mathbf{b}_{iv} = (\mathbf{Z}&#39;\mathbf{X})^{-1}\mathbf{Z}&#39;\mathbf{y}.}
 \]</span></p>
 <div class="proposition">
-<p><span id="prp:IV" class="proposition"><strong>Proposition 4.12  (Asymptotic distribution of the IV estimator) </strong></span>Under valid instruments, the rank and central-limit conditions, and homoskedastic, uncorrelated structural errors with variance <span class="math inline">\(\sigma^2\)</span>, for <span class="math inline">\(L=K\)</span> the limiting distribution is:
+<p><span id="prp:IV" class="proposition"><strong>Proposition 4.12  (Asymptotic distribution of the IV estimator) </strong></span>Assume valid instruments and that <span class="math inline">\(n^{-1/2}\mathbf{Z}&#39;\boldsymbol\varepsilon\)</span> satisfies a central limit theorem with covariance <span class="math inline">\(\sigma^2Q_{zz}\)</span>. This covariance is appropriate, for example, with independent observations and <span class="math inline">\(\mathbb{E}(\varepsilon_i^2\mid\mathbf{z}_i)=\sigma^2\)</span>. For <span class="math inline">\(L=K\)</span> the limiting distribution is:
 <span class="math display">\[
 \sqrt n(\mathbf{b}_{iv}-\boldsymbol\beta) \overset{d}{\rightarrow} \mathcal{N}\left(\mathbf{0},\sigma^2\left[Q_{xz}Q_{zz}^{-1}Q_{zx}\right]^{-1}\right)
 \]</span>
@@ -1867,6 +1882,9 @@ Manual two-stage coefficient
 </details>
 <p>Since the latent variable and the measurement noise have unit variance, the OLS slope converges to 1 instead of the true value 2. IV corrects the attenuation under the stated assumptions. The manual second regression reproduces the 2SLS coefficient; its ordinary OLS standard error would be inappropriate. Use the IV covariance estimator for inference.</p>
 </div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="ChapterLS.html#exr:regressions-instrumental-variables-true-false">4.7</a> checks instrument validity and the role of the first stage. Exercises <a href="ChapterLS.html#exr:regressions-measurement-error">4.8</a> and <a href="ChapterLS.html#exr:regressions-sentiment-returns">4.9</a> study endogeneity from noisy measurement and a shared shock, respectively.</p>
+</div>
 </div>
 <div id="regression-grm" class="section level2 hasAnchor" number="4.6">
 <h2><span class="header-section-number">4.6</span> General Regression Model (GRM) and robust covariance matrices<a href="ChapterLS.html#regression-grm" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -1924,6 +1942,9 @@ If <span class="math inline">\(|\rho|&lt;1\)</span> and the errors start in thei
 \end{equation}\]</span></p>
 </div>
 <p>In some cases —in particular when one assumes a parametric formulation for <span class="math inline">\(\boldsymbol\Sigma\)</span>— one can determine a better (more accurate) estimator than the OLS one. This approach is called Generalized Least Squares (GLS), which we present below.</p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="ChapterLS.html#exr:regressions-serial-correlation">4.10</a> asks you to derive the disturbance covariance matrix when the errors follow an MA(1) process.</p>
+</div>
 </div>
 <div id="GLS" class="section level3 hasAnchor" number="4.6.2">
 <h3><span class="header-section-number">4.6.2</span> Generalized Least Squares<a href="ChapterLS.html#GLS" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1974,13 +1995,13 @@ We have:
 </div>
 <p>The IV estimator also features a normal asymptotic distribution:</p>
 <div class="proposition">
-<p><span id="prp:AsymptIVGRM" class="proposition"><strong>Proposition 4.15  (Asymptotic distribution of the IV estimator in the GRM framework) </strong></span>Assume valid instruments, the stated rank and moment limits, and a central limit theorem for <span class="math inline">\(n^{-1/2}\mathbf{Z}&#39;\boldsymbol\varepsilon\)</span>. Then the large-sample approximation is:
+<p><span id="prp:AsymptIVGRM" class="proposition"><strong>Proposition 4.15  (Asymptotic distribution of the IV estimator in the GRM framework) </strong></span>Assume valid instruments, the stated rank and moment limits, and a central limit theorem <span class="math inline">\(n^{-1/2}\mathbf{Z}&#39;\boldsymbol\varepsilon\overset d\longrightarrow\mathcal N(\mathbf{0},S_z)\)</span>. Then the large-sample approximation is:
 <span class="math display">\[
 \mathbf{b}_{iv} \overset{a}{\sim} \mathcal{N}(\boldsymbol\beta,\mathbf{V}_{iv}),
 \]</span>
 where
 <span class="math display">\[
-\mathbf{V}_{iv} = \frac{1}{n}(\mathbf{Q}^*)\mbox{ plim }\left(\frac{1}{n} \mathbf{Z}&#39;\boldsymbol\Sigma \mathbf{Z}\right)(\mathbf{Q}^*)&#39;,
+\mathbf{V}_{iv} = \frac{1}{n}\mathbf{Q}^* S_z(\mathbf{Q}^*)&#39;,
 \]</span>
 with
 <span class="math display">\[
@@ -2664,23 +2685,23 @@ where
 \mathbf{s}_g = \mathbf{X}_g&#39;\boldsymbol\varepsilon_g \tag{4.43}
 \end{equation}\]</span>
 denotes the score vector (of dimension <span class="math inline">\(K \times 1\)</span>) associated with the <span class="math inline">\(g^{th}\)</span> cluster.</p>
-<p>If the model is correctly specified then <span class="math inline">\(\mathbb{E}(\mathbf{s}_g)=0\)</span> for all clusters <span class="math inline">\(g\)</span>. Note that Eq. <a href="ChapterLS.html#eq:cluster1">(4.42)</a> is valid for any partition of <span class="math inline">\(\{1,\dots,n\}\)</span>. Dividing the sample into clusters becomes meaningful if we further assume that the following hypothesis holds:</p>
+<p>Under the conditional mean-zero assumption, <span class="math inline">\(\mathbb{E}(\mathbf{s}_g\mid\mathbf{X})=0\)</span> for all clusters <span class="math inline">\(g\)</span>. Note that Eq. <a href="ChapterLS.html#eq:cluster1">(4.42)</a> is valid for any partition of <span class="math inline">\(\{1,\dots,n\}\)</span>. Dividing the sample into clusters becomes meaningful if we further assume that the following hypothesis holds:</p>
 <div class="hypothesis">
 <p><span id="hyp:cluster" class="hypothesis"><strong>Hypothesis 4.6  (Clusters) </strong></span>We have:
 <span class="math display">\[
-(i)\; \mathbb{E}(\mathbf{s}_g\mathbf{s}_g&#39;)=\Sigma_g,\quad (ii)\; \mathbb{E}(\mathbf{s}_g\mathbf{s}_q&#39;)=0,\;g \ne q,
+(i)\; \mathbb{E}(\mathbf{s}_g\mathbf{s}_g&#39;\mid\mathbf{X})=\Sigma_g,\quad (ii)\; \mathbb{E}(\mathbf{s}_g\mathbf{s}_q&#39;\mid\mathbf{X})=0,\;g \ne q,
 \]</span>
 where <span class="math inline">\(s_g\)</span> is defined in Eq. <a href="ChapterLS.html#eq:definiS">(4.43)</a>.</p>
 </div>
 <p>The real assumption here is <span class="math inline">\((ii)\)</span>; the first one simply gives a notation for the covariance matrix of the score associated with the <span class="math inline">\(g^{th}\)</span> cluster. Remark that these covariance matrices can differ across clusters. That is, <em>cluster-based inference is robust against both heteroskedasticity and intra-cluster dependence without imposing any restrictions on the (unknown) form of either of them</em>.</p>
 <!-- While the choice of clustering structure ---i.e., which entity is in which cluster--- is sometimes debatable, the structure is generally assumed known in both theoretical and applied work.  -->
-<p>Naturally, matrix <span class="math inline">\(\Sigma_g\)</span> depends on the covariance structure of the <span class="math inline">\(\varepsilon\)</span>’s. In particular, if <span class="math inline">\(\Omega_g = \mathbb{E}(\boldsymbol\varepsilon_g\boldsymbol\varepsilon_g&#39;|\mathbf{X}_g)\)</span>, then we have <span class="math inline">\(\Sigma_g = \mathbb{E}(\mathbf{X}_g&#39;\Omega_g\mathbf{X}_g)\)</span>.</p>
+<p>Naturally, matrix <span class="math inline">\(\Sigma_g\)</span> depends on the covariance structure of the <span class="math inline">\(\varepsilon\)</span>’s. In particular, if <span class="math inline">\(\Omega_g=\mathbb{E}(\boldsymbol\varepsilon_g\boldsymbol\varepsilon_g&#39;\mid\mathbf{X})\)</span>, then <span class="math inline">\(\Sigma_g=\mathbf{X}_g&#39;\Omega_g\mathbf{X}_g\)</span>.</p>
 <p>Under Hypothesis <a href="ChapterLS.html#hyp:cluster">4.6</a>, it comes that the conditional covariance matrix of <span class="math inline">\(\mathbf{b}\)</span> is:
 <span class="math display" id="eq:cluster2">\[\begin{equation}
 \left(\mathbf{X}&#39;\mathbf{X}\right)^{-1}\left(\sum_{g=1}^G \Sigma_g\right)\left(\mathbf{X}&#39;\mathbf{X}\right)^{-1}\tag{4.44}
 \end{equation}\]</span></p>
-<p>Let us denote by <span class="math inline">\(\varepsilon_{g,i}\)</span> the error associated with the <span class="math inline">\(i^{th}\)</span> component of vector <span class="math inline">\(\boldsymbol\varepsilon_g\)</span>. Consider the special case where <span class="math inline">\(\mathbb{E}(\varepsilon_{g,i} \varepsilon_{g,j}|\mathbf{X}_g)=\sigma^2\mathbb{I}_{\{i=j\}}\)</span>, then Eq. <a href="ChapterLS.html#eq:cluster2">(4.44)</a> gives the standard expression <span class="math inline">\(\sigma^2\left(\mathbf{X}&#39;\mathbf{X}\right)^{-1}\)</span> (see Eq. <a href="ChapterLS.html#eq:distriBcondi">(4.8)</a>).</p>
-<p>If we have <span class="math inline">\(\mathbb{E}(\varepsilon_{gi} \varepsilon_{gj}|\mathbf{X}_g)=\sigma_{gi}^2\mathbb{I}_{\{i=j\}}\)</span>, then we fall in the case addressed by the White formula (see Example <a href="ChapterLS.html#exm:HCheteroskedasticity">4.14</a>). That is, in this case, the conditional covariance matrix of <span class="math inline">\(\mathbf{b}\)</span> is:
+<p>Let us denote by <span class="math inline">\(\varepsilon_{g,i}\)</span> the error associated with the <span class="math inline">\(i^{th}\)</span> component of vector <span class="math inline">\(\boldsymbol\varepsilon_g\)</span>. Consider the special case where <span class="math inline">\(\mathbb{E}(\varepsilon_{g,i} \varepsilon_{g,j}\mid\mathbf{X})=\sigma^2\mathbb{I}_{\{i=j\}}\)</span>, then Eq. <a href="ChapterLS.html#eq:cluster2">(4.44)</a> gives the standard expression <span class="math inline">\(\sigma^2\left(\mathbf{X}&#39;\mathbf{X}\right)^{-1}\)</span> (see Eq. <a href="ChapterLS.html#eq:distriBcondi">(4.8)</a>).</p>
+<p>If we have <span class="math inline">\(\mathbb{E}(\varepsilon_{gi} \varepsilon_{gj}\mid\mathbf{X})=\sigma_{gi}^2\mathbb{I}_{\{i=j\}}\)</span>, then we fall in the case addressed by the White formula (see Example <a href="ChapterLS.html#exm:HCheteroskedasticity">4.14</a>). That is, in this case, the conditional covariance matrix of <span class="math inline">\(\mathbf{b}\)</span> is:
 <span class="math display">\[
 \left(\mathbf{X}&#39;\mathbf{X}\right)^{-1}\left(\mathbf{X}&#39;\left[  \begin{array}{cccc}
 \sigma_1^2 &amp; 0 &amp; \dots &amp; 0 \\
@@ -2693,23 +2714,26 @@ As in <span class="citation">White (<a href="#ref-White_1980">1980</a>)</span>, 
 <span class="math display" id="eq:AsymptCL">\[\begin{equation}
 \frac{G(n-1)}{(G-1)(n-K)}\left(\mathbf{X}&#39;\mathbf{X}\right)^{-1}\left(\sum_{g=1}^G\widehat{\Sigma}_g\right) \left(\mathbf{X}&#39;\mathbf{X}\right)^{-1}. \tag{4.45}
 \end{equation}\]</span>
-The previous estimate is CRCV1 in <span class="citation">J. G. MacKinnon, Nielsen, and Webb (<a href="#ref-MACKINNON2022">2022</a>)</span>. Note that we indeed find the White-MacKinnon estimator (Eq. <a href="ChapterLS.html#eq:WhiteHC1">(4.37)</a>) when <span class="math inline">\(G=n\)</span>.</p>
+The previous estimate is CV1 in <span class="citation">J. G. MacKinnon, Nielsen, and Webb (<a href="#ref-MACKINNON2022">2022</a>)</span>. Note that we indeed find the White-MacKinnon estimator (Eq. <a href="ChapterLS.html#eq:WhiteHC1">(4.37)</a>) when <span class="math inline">\(G=n\)</span>.</p>
 <p>Remark that if there was only one cluster (<span class="math inline">\(G=1\)</span>), and neglecting the degree-of-freedom correction, we would have:
 <span class="math display">\[
 \left(\mathbf{X}&#39;\mathbf{X}\right)^{-1}\left(\mathbf{X}&#39;\mathbf{e}\mathbf{e}&#39;\mathbf{X}\right) \left(\mathbf{X}&#39;\mathbf{X}\right)^{-1} = 0
 \]</span>
-because <span class="math inline">\(\mathbf{X}&#39;\mathbf{e}=0\)</span>. Hence, having large clusters does not necessarily increase variance.</p>
+because <span class="math inline">\(\mathbf{X}&#39;\mathbf{e}=0\)</span>. With a single cluster, the score estimate is mechanically zero and this covariance estimator cannot measure sampling uncertainty.</p>
 <p>Often, when working with panel data (see Chapter <a href="Panel.html#Panel">5</a>), we want to cluster in different dimensions. A typical case is when the data are indexed by both individuals (<span class="math inline">\(i\)</span>) and time (<span class="math inline">\(t\)</span>). In that case, we may indeed suspect that: (a) the residuals are correlated across clusters of dates (e.g., with monthly data, a cluster may be one year) and (b) the residuals are correlated across clusters of individuals (e.g., with data at the county level a cluster may be a state). In this case, one can employ <strong>two-way clustering</strong>.</p>
 <p>Formally, consider two distinct partitions of the data: one through index <span class="math inline">\(g\)</span>, with <span class="math inline">\(g \in \{1,\dots,G\}\)</span>, and the other through index <span class="math inline">\(h\)</span>, with <span class="math inline">\(h \in \{1,\dots,H\}\)</span>. Accordingly, we denote by <span class="math inline">\(\mathbf{X}_{g,h}\)</span> the submatrix of <span class="math inline">\(\mathbf{X}\)</span> that contains the explanatory variables corresponding to clusters <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> (e.g., the firms of a given country <span class="math inline">\(g\)</span> at a given date <span class="math inline">\(h\)</span>). We also denote by <span class="math inline">\(\mathbf{X}_{g,\bullet}\)</span> (respectively <span class="math inline">\(\mathbf{X}_{\bullet,h}\)</span>) the submatrix of <span class="math inline">\(\mathbf{X}\)</span> containing all explanatory variables pertaining to cluster <span class="math inline">\(g\)</span>, for all possible values of <span class="math inline">\(h\)</span> (resp. to cluster <span class="math inline">\(h\)</span>, for all possible values of <span class="math inline">\(g\)</span>).</p>
 <p>We will make the following assumption:</p>
 <div class="hypothesis">
 <p><span id="hyp:twowaycluster" class="hypothesis"><strong>Hypothesis 4.7  (Two-way clusters) </strong></span>We have:
 <span class="math display">\[\begin{eqnarray*}
-&amp;&amp;\mathbb{E}(\mathbf{s}_{g,\bullet}\mathbf{s}_{g,\bullet}&#39;)=\Sigma_g,\quad \mathbb{E}(\mathbf{s}_{\bullet,h}\mathbf{s}_{\bullet,h}&#39;)=\Sigma^*_h,\quad \mathbb{E}(\mathbf{s}_{g,h}\mathbf{s}_{g,h}&#39;)=\Sigma_{g,h},\\ &amp;&amp;\mathbb{E}(\mathbf{s}_{g,h}\mathbf{s}_{q,k}&#39;)=0\;\mbox{if }g\neq q\mbox{ and }h \ne k.
+&amp;&amp;\mathbb{E}(\mathbf{s}_{g,\bullet}\mathbf{s}_{g,\bullet}&#39;\mid\mathbf{X})=\Sigma_g,\quad
+\mathbb{E}(\mathbf{s}_{\bullet,h}\mathbf{s}_{\bullet,h}&#39;\mid\mathbf{X})=\Sigma^*_h,\\
+&amp;&amp;\mathbb{E}(\mathbf{s}_{g,h}\mathbf{s}_{g,h}&#39;\mid\mathbf{X})=\Sigma_{g,h},\quad
+\mathbb{E}(\mathbf{s}_{g,h}\mathbf{s}_{q,k}&#39;\mid\mathbf{X})=0\;\mbox{if }g\neq q\mbox{ and }h \ne k.
 \end{eqnarray*}\]</span></p>
 </div>
 <div class="proposition">
-<p><span id="prp:twoWayCov" class="proposition"><strong>Proposition 4.16  (Covariance of scores in the two-way-cluster setup) </strong></span>Under this assumption, the matrix of covariance of the scores is given by:
+<p><span id="prp:twoWayCov" class="proposition"><strong>Proposition 4.16  (Covariance of scores in the two-way-cluster setup) </strong></span>Under this assumption, the conditional covariance matrix of the total score given <span class="math inline">\(\mathbf{X}\)</span> is:
 <span class="math display">\[
 \Sigma = \sum_{g=1}^G \Sigma_{g} + \sum_{h=1}^H \Sigma^*_{h} - \sum_{g=1}^G\sum_{h=1}^H \Sigma_{g,h}.
 \]</span>
@@ -2718,9 +2742,7 @@ because <span class="math inline">\(\mathbf{X}&#39;\mathbf{e}=0\)</span>. Hence,
 <div class="proof">
 <p><span id="unlabeled-div-23" class="proof"><em>Proof</em>. </span>Scores have mean zero under exogeneity. In the covariance of <span class="math inline">\(\sum_{g,h}\mathbf{s}_{g,h}\)</span>, pairs of cells sharing neither cluster have zero cross-covariance. Summing the remaining pairs gives
 <span class="math display">\[
-\Sigma=\sum_g\mathbb E(\mathbf{s}_{g,\bullet}\mathbf{s}_{g,\bullet}&#39;)+
-\sum_h\mathbb E(\mathbf{s}_{\bullet,h}\mathbf{s}_{\bullet,h}&#39;)-
-\sum_{g,h}\mathbb E(\mathbf{s}_{g,h}\mathbf{s}_{g,h}&#39;).
+\Sigma=\sum_g\Sigma_g+\sum_h\Sigma_h^*-\sum_{g,h}\Sigma_{g,h}.
 \]</span>
 The subtraction removes cell contributions counted in both cluster dimensions, yielding the stated formula.</p>
 </div>
@@ -2814,6 +2836,9 @@ Canton and day clusters
 </table>
 </div>
 <p>All four rows use the same 11807 observations and the same coefficient: only the dependence assumption changes. There are 158 voting-day clusters and 26 cantons. The two-way calculation allows dependence among observations sharing either dimension. The limited number of cantons makes the cluster-count qualifications above relevant. The lesson is that changing the dependence assumption changes uncertainty, not the fitted relationship or its causal interpretation.</p>
+</div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="ChapterLS.html#exr:regressions-robust-inference">4.12</a> compares the tests and confidence intervals obtained from three standard errors for the same coefficient estimate.</p>
 </div>
 </div>
 </div>
@@ -3044,6 +3069,9 @@ Cubic lasso
 <p>Lasso retains <strong>98 of the 746 cubic-design slopes</strong>. Its primary held-out mean squared error is <strong>4.2% lower than cubic OLS</strong>. The improvement is smaller after clipping, because part of the gain comes from avoiding extreme linear scores: with clipping the reduction is <strong>1.5%</strong>. No penalties or features are retuned on these evaluation results.</p>
 <p>The smaller quadratic OLS model remains competitive and slightly outperforms the penalised cubic models on these clients. The conclusion is therefore specific: <strong>shrinkage protects against the cost of fitting a rich specification; it does not establish that greater complexity improves prediction</strong>. The score comparison concerns other clients from the same collection, rather than outcomes in future calendar months. Chapter <a href="binary-choice-models.html#binary-choice-models">7</a> returns to the data with models designed for binary probabilities.</p>
 </div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="ChapterLS.html#exr:regressions-ridge-and-lasso">4.13</a> asks you to derive the ridge estimator in an orthogonal design and explain how the lasso can set coefficients to zero.</p>
+</div>
 </div>
 <div id="regressions-recap" class="section level2 hasAnchor" number="4.8">
 <h2><span class="header-section-number">4.8</span> Chapter recap<a href="ChapterLS.html#regressions-recap" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -3062,7 +3090,7 @@ Cubic lasso
 </div>
 <div id="regressions-exercises" class="section level2 hasAnchor" number="4.9">
 <h2><span class="header-section-number">4.9</span> Exercises<a href="ChapterLS.html#regressions-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.</p>
+<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.</p>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:regressions-ols-inference" class="exercise"><strong>Exercise 4.1  (OLS inference in a three-regressor model) </strong></span><strong>Standard | Analytical</strong><br />
@@ -3088,11 +3116,11 @@ In the following, we assume that <span class="math inline">\(\beta_3 = 0\)</span
 <div class="exercise">
 <p><span id="exr:regressions-fitted-hyperplane" class="exercise"><strong>Exercise 4.2  (The fitted hyperplane and sample averages) </strong></span><strong>Standard | Proof</strong><br />
 Review Section <a href="ChapterLS.html#LSquares">4.2</a>.</p>
-<p>Consider the linear model: <span class="math display">\[y_i = \beta_1 x_{i,1} + \beta_2 x_{i,2} + \cdots + \beta_K x_{i,K} + \varepsilon_i = \mathbf{x}_i&#39;\boldsymbol{\beta} + \varepsilon_i, \quad i = 1, \dots, n.\]</span> We assume that Assumptions 4.1 (full rank), 4.2 (conditional mean zero), 4.3 (homoskedasticity), 4.4 (non-correlated residuals) of the course hold. We further assume that <span class="math inline">\(x_{i,1} = 1\)</span> for all <span class="math inline">\(i\)</span>.</p>
+<p>Consider the linear model: <span class="math display">\[y_i = \beta_1 x_{i,1} + \beta_2 x_{i,2} + \cdots + \beta_K x_{i,K} + \varepsilon_i = \mathbf{x}_i&#39;\boldsymbol{\beta} + \varepsilon_i, \quad i = 1, \dots, n.\]</span> We assume that Assumptions 4.1 (full rank), 4.2 (conditional mean zero), 4.3 (homoskedasticity), 4.4 (uncorrelated errors) of the course hold. We further assume that <span class="math inline">\(x_{i,1} = 1\)</span> for all <span class="math inline">\(i\)</span>.</p>
 <ol style="list-style-type: decimal">
 <li><p>Show that the hyperplane of the regression passes through the average of the data, i.e., <span class="math display">\[\bar{y} = \bar{\mathbf{x}}&#39;\mathbf{b},\]</span> where <span class="math display">\[\bar{y} = \frac{1}{n} \sum_{i=1}^n y_i, \quad \bar{\mathbf{x}} = \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i,\]</span> and where <span class="math inline">\(\mathbf{b}\)</span> is the OLS estimator of <span class="math inline">\(\boldsymbol{\beta} = [\beta_1, \dots, \beta_K]&#39;\)</span>.</p></li>
 <li><p>Show that the mean of the fitted values (<span class="math inline">\(= \mathbf{X}\mathbf{b}\)</span>) is equal to the mean of the actual values, i.e., <span class="math display">\[\bar{y} = \frac{1}{n} \sum_{i=1}^n \hat{y}_i,\]</span> where <span class="math inline">\(\hat{y}_i = \mathbf{b}&#39;\mathbf{x}_i\)</span>.</p></li>
-<li><p>The <span class="math inline">\(R^2\)</span> coefficient is defined by <span class="math display">\[R^2 = \frac{\sum_{i=1}^n (\hat{y}_i - \bar{y})^2}{\sum_{i=1}^n (y_i - \bar{y})^2}.\]</span> Show that <span class="math inline">\(\sum_{i=1}^n (y_i - \bar{y})^2 = \sum_{i=1}^n (y_i - \hat{y}_i)^2 + \sum_{i=1}^n (\hat{y}_i - \bar{y})^2\)</span>, and deduce that <span class="math inline">\(R^2\)</span> is between 0 and 1.</p></li>
+<li><p>Assume that the observed <span class="math inline">\(y_i\)</span> are not all equal. The <span class="math inline">\(R^2\)</span> coefficient is defined by <span class="math display">\[R^2 = \frac{\sum_{i=1}^n (\hat{y}_i - \bar{y})^2}{\sum_{i=1}^n (y_i - \bar{y})^2}.\]</span> Show that <span class="math inline">\(\sum_{i=1}^n (y_i - \bar{y})^2 = \sum_{i=1}^n (y_i - \hat{y}_i)^2 + \sum_{i=1}^n (\hat{y}_i - \bar{y})^2\)</span>, and deduce that <span class="math inline">\(R^2\)</span> is between 0 and 1.</p></li>
 </ol>
 </div>
 </div>
@@ -3100,8 +3128,8 @@ Review Section <a href="ChapterLS.html#LSquares">4.2</a>.</p>
 <div class="exercise">
 <p><span id="exr:regressions-variance-estimator" class="exercise"><strong>Exercise 4.3  (Unbiased estimation of the error variance) </strong></span><strong>Advanced | Proof</strong><br />
 Review Section <a href="ChapterLS.html#LSquares">4.2</a>.</p>
-<p>Consider the linear model: <span class="math display">\[y_i = \beta_1 x_{i,1} + \beta_2 x_{i,2} + \cdots + \beta_K x_{i,K} + \varepsilon_i = \mathbf{x}_i&#39;\boldsymbol{\beta} + \varepsilon_i, \quad i = 1, \dots, n.\]</span> We assume that Assumptions 4.1 (full rank), 4.2 (conditional mean zero), 4.3 (homoskedasticity), and 4.4 (non-correlated residuals) hold.</p>
-<p>Let <span class="math inline">\(\mathbf{b}\)</span> be the estimator of <span class="math inline">\(\boldsymbol{\beta}\)</span> and let <span class="math inline">\(s^2\)</span> be the OLS estimator of <span class="math inline">\(\sigma^2\)</span>. The estimator <span class="math inline">\(s^2\)</span> is defined by: <span class="math display">\[s^2 = \frac{\mathbf{e}&#39;\mathbf{e}}{n - K}, \quad \text{where } \mathbf{e} = \mathbf{y} - \mathbf{X}\mathbf{b}.\]</span></p>
+<p>Consider the linear model: <span class="math display">\[y_i = \beta_1 x_{i,1} + \beta_2 x_{i,2} + \cdots + \beta_K x_{i,K} + \varepsilon_i = \mathbf{x}_i&#39;\boldsymbol{\beta} + \varepsilon_i, \quad i = 1, \dots, n.\]</span> We assume that Assumptions 4.1 (full rank), 4.2 (conditional mean zero), 4.3 (homoskedasticity), and 4.4 (uncorrelated errors) hold.</p>
+<p>Let <span class="math inline">\(\mathbf{b}\)</span> be the estimator of <span class="math inline">\(\boldsymbol{\beta}\)</span> and let <span class="math inline">\(s^2\)</span> be the OLS estimator for <span class="math inline">\(\sigma^2\)</span>. Assume <span class="math inline">\(n&gt;K\)</span>. The estimator <span class="math inline">\(s^2\)</span> is defined by: <span class="math display">\[s^2 = \frac{\mathbf{e}&#39;\mathbf{e}}{n - K}, \quad \text{where } \mathbf{e} = \mathbf{y} - \mathbf{X}\mathbf{b}.\]</span></p>
 <ol style="list-style-type: decimal">
 <li><p>Write the model above in matrix form: <span class="math display">\[\mathbf{y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon},\]</span> clarifying how <span class="math inline">\(\mathbf{y}\)</span>, <span class="math inline">\(\mathbf{X}\)</span>, <span class="math inline">\(\boldsymbol{\beta}\)</span>, and <span class="math inline">\(\boldsymbol{\varepsilon}\)</span> are defined and their dimensions.</p></li>
 <li><p>Show that the estimated residuals are orthogonal to the explanatory variables.</p></li>
@@ -3125,7 +3153,7 @@ Review Section <a href="ChapterLS.html#LSquares">4.2</a>.</p>
 <li><p>Explain how one can test the hypothesis that <span class="math inline">\(\beta_3 = 1\)</span>.</p></li>
 <li><p>Explain how one can test the joint hypothesis that <span class="math inline">\(\beta_2 + \beta_3 = 0\)</span> and <span class="math inline">\(\beta_1 = 2\)</span>.</p></li>
 <li><p>Explain how one can test the hypothesis that <span class="math inline">\(\beta_2 = \beta_3 = 0\)</span>.</p></li>
-<li><p>Suppose that <span class="math inline">\(\lim_{n \to \infty} \frac{1}{n} \mathbf{X}&#39;\mathbf{X} = \mathbf{Q}\)</span> and that all <span class="math inline">\((y_i, x_{i,2}, x_{i,3})\)</span> are independent across <span class="math inline">\(i\)</span>. Which assumptions are needed to make <span class="math inline">\(\mathbf{b}\)</span> a consistent estimator for <span class="math inline">\(\boldsymbol{\beta}\)</span>?</p></li>
+<li><p>Suppose <span class="math inline">\(\mathbf{X}&#39;\mathbf{X}/n\)</span> converges in probability to a positive definite matrix <span class="math inline">\(\mathbf{Q}\)</span> and the observations are i.i.d. with finite second moments. Which assumptions are needed to make <span class="math inline">\(\mathbf{b}\)</span> a consistent estimator for <span class="math inline">\(\boldsymbol{\beta}\)</span>?</p></li>
 <li><p>Suppose that <span class="math inline">\(x_{i,2} = 2 + 3x_{i,3}\)</span>. What will happen if you try to estimate the linear model above?</p></li>
 <li><p>Suppose that the model is estimated with <span class="math inline">\(x_{i,2}^* = 2x_{i,2} - 2\)</span> included rather than <span class="math inline">\(x_{i,2}\)</span>. How are the coefficients in this model related to those in the original model above? And the <span class="math inline">\(R^2\)</span>s?</p></li>
 </ol>
@@ -3140,7 +3168,7 @@ Review Section <a href="ChapterLS.html#CommonPitfalls">4.3</a>.</p>
 <ol style="list-style-type: decimal">
 <li><p>Under Gauss-Markov conditions, OLS can be shown to be BLUE. The phrase linear in this acronym refers to the fact that we are estimating a linear model.</p></li>
 <li><p>The Gauss–Markov conditions alone are sufficient for the usual exact <em>t</em>-test in small samples.</p></li>
-<li><p>A regression of the OLS residual upon the regressors included in the model by construction yields an <span class="math inline">\(R^2\)</span> of zero. (We suppose the regression includes a constant.)</p></li>
+<li><p>A regression of the OLS residual upon the regressors included in the model by construction yields an <span class="math inline">\(R^2\)</span> of zero when the OLS residual vector is nonzero. (We suppose the regression includes a constant.)</p></li>
 <li><p>The hypothesis that the OLS estimator is equal to zero can be tested by means of a <em>t</em>-test.</p></li>
 <li><p>If the absolute <em>t</em>-value of a coefficient is smaller than 1.96, we reject the null hypothesis that the coefficient is zero, with 95% confidence.</p></li>
 <li><p>Because OLS provides the <em>best</em> linear approximation of a variable <span class="math inline">\(y\)</span> from a set of regressors, OLS also gives the <em>best</em> linear unbiased estimators for the coefficients of the regressors.</p></li>
@@ -3172,10 +3200,10 @@ Review Section <a href="ChapterLS.html#LSquares">4.2</a>.</p>
 <div class="exercise">
 <p><span id="exr:regressions-instrumental-variables-true-false" class="exercise"><strong>Exercise 4.7  (Endogeneity and instruments: true or false?) </strong></span><strong>Advanced | True or false</strong><br />
 Review Section <a href="ChapterLS.html#IV">4.5</a>.</p>
-<p>Consider four random variables <span class="math inline">\(v_i\)</span>, <span class="math inline">\(w_i\)</span>, <span class="math inline">\(z_i\)</span>, and <span class="math inline">\(\varepsilon_i\)</span>. Each of them is Gaussian with mean zero.</p>
+<p>Consider four random variables <span class="math inline">\(v_i\)</span>, <span class="math inline">\(w_i\)</span>, <span class="math inline">\(z_i\)</span>, and <span class="math inline">\(\varepsilon_i\)</span>. The four variables are jointly Gaussian and each has mean zero.</p>
 <p>An additional random variable <span class="math inline">\(y_i\)</span> is defined by <span class="math display">\[y_i=\beta_1 v_i+\beta_2 w_i+\varepsilon_i.\]</span></p>
 <p>The error term <span class="math inline">\(\varepsilon_i\)</span> is uncorrelated with <span class="math inline">\(v_i\)</span> and <span class="math inline">\(z_i\)</span>, but it is correlated with <span class="math inline">\(w_i\)</span>. Moreover, <span class="math inline">\(w_i\)</span> is correlated with <span class="math inline">\(z_i\)</span> but not with <span class="math inline">\(v_i\)</span>. This implies in particular that <span class="math inline">\(\mathbb{E}(\varepsilon_i|v_i)=0\)</span>, <span class="math inline">\(\mathbb{E}(\varepsilon_i|v_i,w_i)\neq 0\)</span>, <span class="math inline">\(\mathbb{E}(\varepsilon_i|w_i)\neq 0\)</span>, <span class="math inline">\(\mathbb{E}(\varepsilon_i|v_i,z_i)=0\)</span>, <span class="math inline">\(\mathbb{E}(w_i|v_i)=0\)</span>, and <span class="math inline">\(\mathbb{E}(v_i|w_i)=0\)</span>.</p>
-<p>None of the four random variables can be obtained as an exact linear combination of the other three. Finally, the variables <span class="math inline">\((v_i,w_i,z_i,\varepsilon_i)\)</span> are independent across entities <span class="math inline">\(i\)</span>.</p>
+<p>None of the four random variables can be obtained as an exact linear combination of the other three. Finally, the variables <span class="math inline">\((v_i,w_i,z_i,\varepsilon_i)\)</span> are i.i.d. across entities <span class="math inline">\(i\)</span>.</p>
 <p>We denote by <span class="math inline">\(\hat{w}_i\)</span> the fitted value of <span class="math inline">\(w_i\)</span> in the first-stage OLS regression of <span class="math inline">\(w_i\)</span> on both exogenous variables, <span class="math inline">\(v_i\)</span> and <span class="math inline">\(z_i\)</span>.</p>
 <p>For each statement, decide whether it is true or false and justify your answer.</p>
 <ol style="list-style-type: decimal">
@@ -3194,8 +3222,8 @@ Review Section <a href="ChapterLS.html#CommonPitfalls">4.3</a>.</p>
 <p>We denote by <span class="math inline">\(c_i\)</span> the logarithm of consumption by household <span class="math inline">\(i\)</span> and by <span class="math inline">\(y_i^*\)</span> the permanent income of the same household.<br />
 Consider the consumption function <span class="math display">\[c_i = \beta y_i^* + \varepsilon_i, \quad \varepsilon_i \sim \mathcal{N}(0, \sigma^2),\]</span> where <span class="math inline">\(\mathbb{E}(\varepsilon_i | y_i^*) = 0.\)</span><br />
 Permanent income <span class="math inline">\(y_i^*\)</span> is not observed but we have data on <span class="math inline">\(y_i\)</span>, the current income of household <span class="math inline">\(i\)</span>. Assume that <span class="math inline">\(y_i = y_i^* + v_i\)</span>, where <span class="math inline">\(v_i \sim \mathcal{N}(0, w^2)\)</span>, <span class="math inline">\(\mathbb{E}(v_i | y_i^*) = 0\)</span> and <span class="math inline">\(\mathbb{E}(v_i | \varepsilon_i) = 0\)</span>.<br />
-We have a sample of size <span class="math inline">\(n\)</span> and use the notation: <span class="math inline">\(\mathbf{y} = [y_1, \dots, y_n]&#39; \quad \text{and} \quad \mathbf{u} = [u_1, \dots, u_n]&#39;\)</span>. We assume further that the <span class="math inline">\((y_i^*, \varepsilon_i, v_i)\)</span> are independent (across <span class="math inline">\(i\)</span>).<br />
-Now consider the linear regression of <span class="math inline">\(c_i\)</span> on <span class="math inline">\(y_i\)</span>: <span class="math inline">\(c_i = \beta y_i + u_i\)</span>. The residuals of this regression are denoted by <span class="math inline">\(u_i\)</span>.</p>
+We have a sample of size <span class="math inline">\(n\)</span> and use the notation: <span class="math inline">\(\mathbf{y} = [y_1, \dots, y_n]&#39; \quad \text{and} \quad \mathbf{u} = [u_1, \dots, u_n]&#39;\)</span>. We assume further that the <span class="math inline">\((y_i^*, \varepsilon_i, v_i)\)</span> are i.i.d. across <span class="math inline">\(i\)</span>, that permanent income has a finite second moment, and that <span class="math inline">\(w^2&gt;0\)</span>.<br />
+Now consider the linear regression of <span class="math inline">\(c_i\)</span> on <span class="math inline">\(y_i\)</span>: <span class="math inline">\(c_i = \beta y_i + u_i\)</span>. The composite disturbance is denoted by <span class="math inline">\(u_i\)</span>.</p>
 <ol style="list-style-type: decimal">
 <li><p>Show that <span class="math inline">\(u_i = \varepsilon_i - \beta v_i\)</span>.</p></li>
 <li><p>Compute the covariance between <span class="math inline">\(y_i\)</span> and <span class="math inline">\(u_i\)</span>.</p></li>
@@ -3208,14 +3236,14 @@ Now consider the linear regression of <span class="math inline">\(c_i\)</span> o
 <p><span id="exr:regressions-sentiment-returns" class="exercise"><strong>Exercise 4.9  (Consumer sentiment and stock returns) </strong></span><strong>Advanced | Application</strong><br />
 Review Section <a href="ChapterLS.html#CommonPitfalls">4.3</a>.</p>
 <p>We want to study the influence of consumer sentiment on stock returns (<span class="math inline">\(y_i\)</span>). Some institutions construct (aggregated) consumer sentiment indices. These indices are usually based on surveys. We denote by <span class="math inline">\(\Delta s_i\)</span> the change in the value of such an index between date <span class="math inline">\(i - 1\)</span> and date <span class="math inline">\(i\)</span>.</p>
-<p>We have a sample of <span class="math inline">\(n\)</span> dates and we assume that the observations <span class="math inline">\((y_i, \Delta s_i)\)</span> are independent across time (in other words they are "serially independent").</p>
+<p>We have a sample of <span class="math inline">\(n\)</span> dates and we assume that the observations <span class="math inline">\((y_i, \Delta s_i)\)</span> are i.i.d. across time with finite second moments. Assume also that the triples including the weather index are i.i.d. with finite second moments when the index is introduced.</p>
 <ol style="list-style-type: decimal">
 <li><p>Consider the model: <span class="math display">\[        y_i = \beta \Delta s_i + \varepsilon_i,\]</span> with <span class="math inline">\(\mathbb{E}(\varepsilon_i) = 0\)</span>.</p>
 <p>We also assume that: <span class="math display">\[\varepsilon_i = \eta_i + \nu_i\]</span> <span class="math display">\[\Delta s_i = \delta \eta_i + \zeta_i\]</span> where <span class="math inline">\(\eta_i\)</span>, <span class="math inline">\(\nu_i\)</span> and <span class="math inline">\(\zeta_i\)</span> are zero-mean variables that are mutually and serially independent and with respective variances <span class="math inline">\(\sigma_\eta^2\)</span>, <span class="math inline">\(\sigma_\nu^2\)</span> and <span class="math inline">\(\sigma_\zeta^2\)</span>.</p>
 <p>Provide potential interpretations of <span class="math inline">\(\eta_i\)</span> and compute <span class="math inline">\(\mathbb{E}(\varepsilon_i \Delta s_i)\)</span>.</p></li>
 <li><p>What can be said about the OLS estimate of <span class="math inline">\(\beta\)</span> (the model above)?</p></li>
 <li><p>Let <span class="math inline">\(z_i\)</span> be the value of a weather index at date <span class="math inline">\(i\)</span>. Interpret the condition <span class="math inline">\(\mathbb{E}(\varepsilon_i\mid z_i)=0\)</span>. What additional condition must <span class="math inline">\(z_i\)</span> satisfy to be a valid instrument? Assuming validity, name the method that can be used to estimate <span class="math inline">\(\beta\)</span>.</p></li>
-<li><p>Let <span class="math inline">\(\mathbf Z\)</span> be the <span class="math inline">\(n\)</span>-dimensional vector with <span class="math inline">\(i\)</span>th element <span class="math inline">\(z_i\)</span>. Regress <span class="math inline">\(\Delta s_i\)</span> on <span class="math inline">\(z_i\)</span> by OLS and express the fitted vector <span class="math inline">\(\widehat{\Delta\mathbf s}\)</span> as a function of <span class="math inline">\(\mathbf Z\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(\mathbf Z\)</span> be the <span class="math inline">\(n\)</span>-dimensional vector with <span class="math inline">\(i\)</span>th element <span class="math inline">\(z_i\)</span>. Regress <span class="math inline">\(\Delta s_i\)</span> on <span class="math inline">\(z_i\)</span> by OLS without an intercept and express the fitted vector <span class="math inline">\(\widehat{\Delta\mathbf s}\)</span> as a function of <span class="math inline">\(\mathbf Z\)</span>.</p></li>
 <li><p>Show that the OLS regression of <span class="math inline">\(y_i\)</span> on the fitted values <span class="math inline">\(\widehat{\Delta s_i}\)</span> provides a consistent estimate of <span class="math inline">\(\beta\)</span>.</p></li>
 </ol>
 </div>
@@ -3230,10 +3258,10 @@ Review Section <a href="ChapterLS.html#ChapterLS">4</a>.</p>
 <p>There is no collinear relationship among the explanatory variables <span class="math inline">\(x_{i,k}\)</span>. The <span class="math inline">\(u_i\)</span> are i.i.d. <span class="math inline">\(\mathcal{N}(0, \sigma^2)\)</span>. These disturbances <span class="math inline">\(u_i\)</span> are independent from the <span class="math inline">\(\mathbf{x}_j = [x_{j,1},\dots,x_{j,K}]&#39;\)</span>.</p>
 <p>We denote by <span class="math inline">\(\mathbf{X}\)</span> the matrix whose <span class="math inline">\((i,k)\)</span> entry is <span class="math inline">\(x_{i,k}\)</span> and by <span class="math inline">\(\boldsymbol{\varepsilon}\)</span> the vector <span class="math inline">\([\varepsilon_1,\dots,\varepsilon_n]&#39;\)</span>. The sample size is denoted by <span class="math inline">\(n\)</span>.</p>
 <ol style="list-style-type: decimal">
-<li><p>Compute <span class="math inline">\(\mathbb{E}(\boldsymbol{\varepsilon})\)</span> and <span class="math inline">\(\mathbb{C}ov(\varepsilon_i, \varepsilon_j)\)</span>. Consider three cases: (1) <span class="math inline">\(i = j\)</span>, (2) <span class="math inline">\(i = j+1\)</span> (or <span class="math inline">\(i = j-1\)</span>), and (3) <span class="math inline">\(i &gt; j+1\)</span> (or <span class="math inline">\(i &lt; j-1\)</span>). Express <span class="math inline">\(\mathbf{\Sigma} = \mathbb{C}ov(\boldsymbol{\varepsilon})\)</span> as a function of <span class="math inline">\(\sigma^2\)</span> and <span class="math inline">\(\delta\)</span>.</p></li>
+<li><p>Compute <span class="math inline">\(\mathbb{E}(\boldsymbol{\varepsilon})\)</span> and <span class="math inline">\(\mathbb{C}ov(\varepsilon_i, \varepsilon_j)\)</span>. Consider three cases: (1) <span class="math inline">\(i = j\)</span>, (2) <span class="math inline">\(i = j+1\)</span> (or <span class="math inline">\(i = j-1\)</span>), and (3) <span class="math inline">\(i &gt; j+1\)</span> (or <span class="math inline">\(i &lt; j-1\)</span>). Express <span class="math inline">\(\boldsymbol{\Sigma} = \mathbb{C}ov(\boldsymbol{\varepsilon})\)</span> as a function of <span class="math inline">\(\sigma^2\)</span> and <span class="math inline">\(\delta\)</span>.</p></li>
 <li><p>Compute <span class="math inline">\(\mathbb{V}ar(\mathbf{b} | \mathbf{X})\)</span> where <span class="math inline">\(\mathbf{b}\)</span> is the OLS estimate of <span class="math inline">\(\boldsymbol{\beta} = [\beta_1, \dots, \beta_K]&#39;\)</span>.</p></li>
-<li><p>If we knew <span class="math inline">\(\mathbf{\Sigma}\)</span>, what would be the best linear unbiased estimator of <span class="math inline">\(\boldsymbol\beta\)</span>?</p></li>
-<li><p>Assuming that <span class="math inline">\(\mathbf{X&#39;X}/n\)</span> and <span class="math inline">\(\mathbf{X&#39;\Sigma X}/n\)</span> converge to positive definite matrices (when <span class="math inline">\(n\)</span> goes to infinity), explain how to obtain a consistent estimate of <span class="math inline">\(\boldsymbol{\beta}\)</span>.</p></li>
+<li><p>If we knew <span class="math inline">\(\boldsymbol{\Sigma}\)</span>, what would be the best linear unbiased estimator of <span class="math inline">\(\boldsymbol\beta\)</span>?</p></li>
+<li><p>Assuming that <span class="math inline">\(\mathbf{X&#39;X}/n\)</span> and <span class="math inline">\(\mathbf{X}&#39;\boldsymbol{\Sigma}\mathbf{X}/n\)</span> converge to positive definite matrices (when <span class="math inline">\(n\)</span> goes to infinity), explain how to obtain a consistent estimate of <span class="math inline">\(\boldsymbol{\beta}\)</span>.</p></li>
 </ol>
 </div>
 </div>
@@ -3291,7 +3319,7 @@ Review Section <a href="ChapterLS.html#Clusters">4.6.5</a>.</p>
 <div class="exercise">
 <p><span id="exr:regressions-ridge-and-lasso" class="exercise"><strong>Exercise 4.13  (Ridge shrinkage in an orthogonal design) </strong></span><strong>Advanced | Analytical</strong><br />
 Review Section <a href="ChapterLS.html#shrinkage">4.7</a>.</p>
-<p>Consider the centered linear model <span class="math inline">\(\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon\)</span>, where <span class="math inline">\(\mathbb{E}(\boldsymbol\varepsilon\mid\mathbf X)=\mathbf0\)</span>, <span class="math inline">\(\mathbb{V}ar(\boldsymbol\varepsilon\mid\mathbf X)=\sigma^2\mathbf{Id}\)</span>, and <span class="math inline">\(\mathbf X&#39;\mathbf X=n\mathbf{Id}_K\)</span>. The ridge estimator minimizes
+<p>Consider a linear model without an intercept and with centered columns of <span class="math inline">\(\mathbf X\)</span>: <span class="math inline">\(\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon\)</span>, where <span class="math inline">\(\mathbb{E}(\boldsymbol\varepsilon\mid\mathbf X)=\mathbf0\)</span>, <span class="math inline">\(\mathbb{V}ar(\boldsymbol\varepsilon\mid\mathbf X)=\sigma^2\mathbf{Id}\)</span>, and <span class="math inline">\(\mathbf X&#39;\mathbf X=n\mathbf{Id}_K\)</span>. The ridge estimator minimizes
 <span class="math display">\[
 (\mathbf y-\mathbf X\mathbf b)&#39;(\mathbf y-\mathbf X\mathbf b)+\lambda\mathbf b&#39;\mathbf b,
 \qquad \lambda\ge0.

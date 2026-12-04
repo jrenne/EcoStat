@@ -10,7 +10,7 @@ source_exercise: 25
 ## Statement
 For each statement, decide whether it is true or false and justify your answer.
 
-Consider a null hypothesis $H_0$. Under that null hypothesis, the test statistic $z$ is $\mathcal{N}(0, 1)$. We use a two-tail rejection region (a *two-sided test* in the terminology of this course) and set its size $\alpha$ at 5%.
+Consider a null hypothesis $H_0$. Under that null hypothesis, the test statistic $z$ is $\mathcal{N}(0, 1)$. We use an equal-tail rejection region with two tails (a *two-sided test* in the terminology of this course) and set its size $\alpha$ at 5%.
 
 1.  Using our data we get $z = -3.2$. We reject the null hypothesis.
 
@@ -20,4 +20,4 @@ Consider a null hypothesis $H_0$. Under that null hypothesis, the test statistic
 
 4.  The size (or level) of the test is the probability to make Type-II errors.
 
-5.  If I am very averse to Type-I error, I choose a low value for the size of the level.
+5.  If I am very averse to Type-I error, I choose a low value for the significance level.

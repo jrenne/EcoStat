@@ -8,7 +8,7 @@ source_exercise: 24
 ---
 
 ## Statement
-Assume that $Z|Y \sim \mathcal{N}(0, Y^2)$ and that $Y \sim \mathcal{N}(0, \sigma^2)$.
+Assume that $Z|Y \sim \mathcal{N}(0, Y^2)$ and that $Y \sim \mathcal{N}(0, \sigma^2)$ with $\sigma^2>0$.
 
 1.  Compute $\mathbb{V}ar(Z)$.
 

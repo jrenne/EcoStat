@@ -3,7 +3,7 @@ id: "binary-probit-mle-true-false"
 title: "Probit maximum likelihood: true or false?"
 difficulty: "Advanced"
 type: "True or false"
-related: "marginalFX"
+related: "binary-estimation"
 source_exercise: 48
 ---
 

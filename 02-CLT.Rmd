@@ -105,7 +105,7 @@ However, this only gives bounds for such probabilities. The central limit theore
 
 :::{.theorem #LindbergLevyCLT name="Lindeberg–Lévy central limit theorem, CLT"}
 
-If $x_n$ is an i.i.d. sequence of random variables with mean $\mu$ and (finite) variance $\sigma^2$, then:
+If the $x_i$ form an i.i.d. sequence with mean $\mu$ and finite variance $\sigma^2>0$, then:
 $$
 \boxed{\sqrt{n} (\bar{x}_n - \mu) \overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2), \quad \mbox{where} \quad \bar{x}_n = \frac{1}{n} \sum_{i=1}^{n} x_i.}
 $$
@@ -116,6 +116,12 @@ See Appendix \@ref(CLTappend).
 :::
 
 According to the CLT, when $n$ is large, the distribution of the error $\bar{x}_n-\mu$ is approximately normal, whatever the distribution of the $x_i$'s, provided that their mean $\mu$ and variance $\sigma^2$ exist. Its approximate mean is zero and its standard deviation is $\sigma/\sqrt{n}$. (We then say that the convergence rate is *in $\sqrt{n}$*.) Quantiles of the normal distribution can therefore be used to compute approximate confidence intervals for $\mu$ from the sample $\{x_1,\dots,x_n\}$.
+
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercises \@ref(exr:clt-financial-returns), \@ref(exr:clt-roulette), and \@ref(exr:clt-payoff-true-false) use the normal approximation to study asset returns and sums of game payoffs.
+
+:::
 
 :::{.example #creditCLT name="The sampling distribution of a credit-limit average"}
 
@@ -147,7 +153,11 @@ This [web interface](https://jrenne.shinyapps.io/StatEcoII/) illustrates the CLT
 The CL theorem was first postulated by the mathematician Abraham de Moivre. In an article published in 1733, he used the normal distribution to approximate the distribution of the number of heads resulting from many tosses of a fair coin. This finding was nearly forgotten until Pierre-Simon Laplace recalled it in his [Théorie analytique des probabilités](https://archive.org/details/thorieanalytiqu01laplgoog), published in 1812. Laplace expanded De Moivre's finding by approximating the binomial distribution with the normal distribution.
 
 
+::: {.practicebox data-latex=""}
+
 **Practice:** Exercises \@ref(exr:clt-buffon-precision) and \@ref(exr:clt-coin-normal-quantiles) use the CLT to design a simulation and to determine its required precision.
+
+:::
 
 The CLT can be extended to the case where each $x_i$ is a vector. (In that case, and if the dimension of $x_i$ is $m$, then $\mathbb{V}ar(x_i)$ is a $m\times m$ matrix.) Here is the multivariate CLT:
 
@@ -299,6 +309,12 @@ local({
 <!-- %\end{footnotesize} -->
 <!-- %\end{frame} -->
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:clt-two-samples-true-false) checks the centering and scaling of two independent sample means and their difference.
+
+:::
+
 ```{r clt-recap-space, echo=FALSE, results='asis'}
 if (knitr::is_latex_output()) cat("\\Needspace{11\\baselineskip}\n")
 ```
@@ -315,13 +331,9 @@ if (knitr::is_latex_output()) cat("\\Needspace{11\\baselineskip}\n")
 
 :::
 
-```{r clt-exercise-pagebreak, echo=FALSE, results='asis'}
-if (knitr::is_latex_output()) cat("\\clearpage\n")
-```
-
 ## Exercises {#clt-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
 
 ```{r clt-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

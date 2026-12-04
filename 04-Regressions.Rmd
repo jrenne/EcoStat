@@ -142,10 +142,6 @@ par(hyp_par)
 ```
 
 
-```{r electricity-heterosk-space, echo=FALSE, results="asis"}
-if (knitr::is_latex_output()) cat("\\Needspace{40\\baselineskip}\n")
-```
-
 :::{.example #electricity-heteroskedasticity name="Different dispersion across residential meters"}
 
 The annual electricity data in `AEC::CHelectricity_annual` (Appendix \@ref(data-electricity)) provide an empirical illustration. We retain **2023 meters with all 365 daily import totals observed**, so each row describes one meter over one complete year. Let $Y_i$ be its average daily electricity drawn from the grid, in kWh/day, and let $D_i$ equal one for a single-family house and zero for an apartment.
@@ -337,6 +333,12 @@ Since there is a constant in the regression, we have $b_1 = \bar{y} - b_2 \bar{w
 
 
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:regressions-projection-matrix-true-false) checks how projection matrices determine fitted values and residuals.
+
+:::
+
 ### Properties of the OLS estimate (small sample)
 
 The OLS properties stated in Proposition \@ref(prp:propOLS) are valid for any sample size $n$:
@@ -447,6 +449,12 @@ $$
 b_2 = \frac{\bv{X}_2'M^{\bv{X}_1}\bv{y}}{\bv{X}_2'M^{\bv{X}_1}\bv{X}_2}.
 $$
 
+
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercises \@ref(exr:regressions-variance-estimator) and \@ref(exr:regressions-gauss-markov-true-false) examine unbiased estimation of the disturbance variance and the scope of the Gauss–Markov theorem.
+
+:::
 
 ### Goodness of fit
 
@@ -559,6 +567,12 @@ In order to address the risk of adding irrelevant explanatory variables, measure
 \end{equation*}
 
 
+
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:regressions-fitted-hyperplane) connects the intercept, sample averages, and the sum-of-squares decomposition behind $R^2$.
+
+:::
 
 ### Inference and confidence intervals (in small sample)
 
@@ -736,6 +750,12 @@ Doing the same for $I_{u,1-\alpha}$, we obtain:
 
 
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:regressions-ols-inference) applies the small-sample theory to a regression with three coefficients.
+
+:::
+
 ### Testing a set of linear restrictions {#Ftest}
 
 A t-test concerns one coefficient or one linear combination. Many economic hypotheses impose several restrictions at once, so we next test whether $J$ linear restrictions are *jointly* consistent with the data:
@@ -841,6 +861,12 @@ Eqs. \@ref(eq:Qasympt) and \@ref(eq:convgceOLS) respectively correspond to conve
 
 
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercises \@ref(exr:regressions-ols-properties) and \@ref(exr:regressions-ols-matrix-true-false) revisit OLS assumptions, residuals, and coefficient inference in large samples.
+
+:::
+
 ## Common pitfalls in linear regressions {#CommonPitfalls}
 
 The preceding theory clarifies what OLS delivers when its assumptions hold. The next three cases show how the quality of estimation changes when regressors contain little independent variation, relevant variables are omitted, or irrelevant variables are added.
@@ -897,10 +923,6 @@ $$
 +2\operatorname{Cov}(b_1,b_2\mid\bv{X}).
 $$
 The identity $-correl_{1,2}$ need not hold for a heteroskedasticity-robust covariance matrix, but the compensating-coefficient mechanism remains useful. For negatively correlated regressors, the compensating changes instead tend to have the same sign.
-
-```{r credit-collinearity-space, echo=FALSE, results="asis"}
-if (knitr::is_latex_output()) cat("\\Needspace{43\\baselineskip}\n")
-```
 
 :::{.example #credit-collinearity name="Two monthly balances carrying similar information"}
 
@@ -1157,7 +1179,7 @@ These are **pointwise** 95\% intervals: the coverage statement applies at each f
 
 <!-- [Nice of interpretation of tests](http://www.learneconometrics.com/class/6243/notes/IVtests.pdf) -->
 
-Omitted variables are one reason why a regressor may be correlated with the error. Simultaneity and measurement error can create the same problem. When the conditional mean-zero assumption $\mathbb{E}(\boldsymbol\varepsilon|\bv{X})=0$ is implausible, OLS generally fails to estimate the parameter consistently. Instrumental variables recover identifying variation from variables that are related to the endogenous regressors but orthogonal to the structural error.
+Omitted variables are one reason why a regressor may be correlated with the error. Simultaneity and measurement error can create the same problem. OLS is inconsistent when the regressor--error moment $\mathbb{E}(\bv{x}_i\varepsilon_i)$ is nonzero and the design has a nonsingular second-moment limit. Conditional mean zero is sufficient to make that moment zero. Instrumental variables recover identifying variation from variables that are related to the endogenous regressors but orthogonal to the structural error.
 
 Consider the following model:
 \begin{equation}
@@ -1166,7 +1188,7 @@ y_i = \bv{x_i}'\boldsymbol\beta + \varepsilon_i, \quad \mbox{where } \mathbb{E}(
 
 Let us illustrate how this situation may result in biased OLS estimate. Consider for instance the situation where:
 \begin{equation}
-\mathbb{E}(\varepsilon_i)=0 \quad \mbox{and} \quad \mathbb{E}(\varepsilon_i \bv{x_i})=\boldsymbol\gamma,(\#eq:exmIV)
+\mathbb{E}(\varepsilon_i)=0 \quad \mbox{and} \quad \mathbb{E}(\varepsilon_i \bv{x_i})=\boldsymbol\gamma\ne\bv{0},(\#eq:exmIV)
 \end{equation}
 in which case we have $\bv{x}_i\not\perp \varepsilon_i$ (consistently with Eq. \@ref(eq:modelIV)).
 
@@ -1209,7 +1231,7 @@ $$
 
 
 :::{.proposition #IV name="Asymptotic distribution of the IV estimator"}
-Under valid instruments, the rank and central-limit conditions, and homoskedastic, uncorrelated structural errors with variance $\sigma^2$, for $L=K$ the limiting distribution is:
+Assume valid instruments and that $n^{-1/2}\bv{Z}'\boldsymbol\varepsilon$ satisfies a central limit theorem with covariance $\sigma^2Q_{zz}$. This covariance is appropriate, for example, with independent observations and $\mathbb{E}(\varepsilon_i^2\mid\bv{z}_i)=\sigma^2$. For $L=K$ the limiting distribution is:
 $$
 \sqrt n(\bv{b}_{iv}-\boldsymbol\beta) \overset{d}{\rightarrow} \mathcal{N}\left(\bv{0},\sigma^2\left[Q_{xz}Q_{zz}^{-1}Q_{zx}\right]^{-1}\right)
 $$
@@ -1418,6 +1440,12 @@ Since the latent variable and the measurement noise have unit variance, the OLS 
 :::
 
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:regressions-instrumental-variables-true-false) checks instrument validity and the role of the first stage. Exercises \@ref(exr:regressions-measurement-error) and \@ref(exr:regressions-sentiment-returns) study endogeneity from noisy measurement and a shared shock, respectively.
+
+:::
+
 ## General Regression Model (GRM) and robust covariance matrices {#regression-grm}
 
 The OLS and IV sections focused primarily on whether coefficients are identified and consistently estimated. Inference introduces a separate issue: the familiar covariance formula assumes homoskedastic, mutually uncorrelated errors. The general regression model allows a richer error covariance structure and leads to appropriate standard errors when those assumptions fail.
@@ -1483,6 +1511,12 @@ If $|\rho|<1$ and the errors start in their stationary distribution, their covar
 
 In some cases ---in particular when one assumes a parametric formulation for $\boldsymbol\Sigma$--- one can determine a better (more accurate) estimator than the OLS one. This approach is called Generalized Least Squares (GLS), which we present below.
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:regressions-serial-correlation) asks you to derive the disturbance covariance matrix when the errors follow an MA(1) process.
+
+:::
+
 ### Generalized Least Squares {#GLS}
 
 First suppose $\boldsymbol\Sigma$ is known. Because $\boldsymbol\Sigma$ is symmetric positive, it admits a spectral decomposition of the form $\boldsymbol\Sigma = \bv{C} \boldsymbol\Lambda \bv{C}'$, where $\bv{C}$ is an orthogonal matrix (i.e. $\bv{C}\bv{C}'=\mathbf{Id}$) and $\boldsymbol\Lambda$ is a diagonal matrix (the diagonal entries are the eigenvalues of $\boldsymbol\Sigma$).
@@ -1545,13 +1579,13 @@ $$
 The IV estimator also features a normal asymptotic distribution:
 
 :::{.proposition #AsymptIVGRM name="Asymptotic distribution of the IV estimator in the GRM framework"}
-Assume valid instruments, the stated rank and moment limits, and a central limit theorem for $n^{-1/2}\bv{Z}'\boldsymbol\varepsilon$. Then the large-sample approximation is:
+Assume valid instruments, the stated rank and moment limits, and a central limit theorem $n^{-1/2}\bv{Z}'\boldsymbol\varepsilon\overset d\longrightarrow\mathcal N(\bv{0},S_z)$. Then the large-sample approximation is:
 $$
 \bv{b}_{iv} \overset{a}{\sim} \mathcal{N}(\boldsymbol\beta,\bv{V}_{iv}),
 $$
 where
 $$
-\bv{V}_{iv} = \frac{1}{n}(\bv{Q}^*)\mbox{ plim }\left(\frac{1}{n} \bv{Z}'\boldsymbol\Sigma \bv{Z}\right)(\bv{Q}^*)',
+\bv{V}_{iv} = \frac{1}{n}\bv{Q}^* S_z(\bv{Q}^*)',
 $$
 with
 $$
@@ -1883,12 +1917,12 @@ where
 \end{equation}
 denotes the score vector (of dimension $K \times 1$) associated with the $g^{th}$ cluster.
 
-If the model is correctly specified then $\mathbb{E}(\bv{s}_g)=0$ for all clusters $g$. Note that Eq. \@ref(eq:cluster1) is valid for any partition of $\{1,\dots,n\}$. Dividing the sample into clusters becomes meaningful if we further assume that the following hypothesis holds:
+Under the conditional mean-zero assumption, $\mathbb{E}(\bv{s}_g\mid\bv X)=0$ for all clusters $g$. Note that Eq. \@ref(eq:cluster1) is valid for any partition of $\{1,\dots,n\}$. Dividing the sample into clusters becomes meaningful if we further assume that the following hypothesis holds:
 
 :::{.hypothesis #cluster name="Clusters"}
 We have:
 $$
-(i)\; \mathbb{E}(\bv{s}_g\bv{s}_g')=\Sigma_g,\quad (ii)\; \mathbb{E}(\bv{s}_g\bv{s}_q')=0,\;g \ne q,
+(i)\; \mathbb{E}(\bv{s}_g\bv{s}_g'\mid\bv X)=\Sigma_g,\quad (ii)\; \mathbb{E}(\bv{s}_g\bv{s}_q'\mid\bv X)=0,\;g \ne q,
 $$
 where $s_g$ is defined in Eq. \@ref(eq:definiS).
 :::
@@ -1897,16 +1931,16 @@ The real assumption here is $(ii)$; the first one simply gives a notation for th
 
 <!-- While the choice of clustering structure ---i.e., which entity is in which cluster--- is sometimes debatable, the structure is generally assumed known in both theoretical and applied work.  -->
 
-Naturally, matrix $\Sigma_g$ depends on the covariance structure of the $\varepsilon$'s. In particular, if $\Omega_g = \mathbb{E}(\boldsymbol\varepsilon_g\boldsymbol\varepsilon_g'|\bv{X}_g)$, then we have $\Sigma_g = \mathbb{E}(\bv{X}_g'\Omega_g\bv{X}_g)$.
+Naturally, matrix $\Sigma_g$ depends on the covariance structure of the $\varepsilon$'s. In particular, if $\Omega_g=\mathbb{E}(\boldsymbol\varepsilon_g\boldsymbol\varepsilon_g'\mid\bv X)$, then $\Sigma_g=\bv X_g'\Omega_g\bv X_g$.
 
 Under Hypothesis \@ref(hyp:cluster), it comes that the conditional covariance matrix of $\bv{b}$ is:
 \begin{equation}
 \left(\bv{X}'\bv{X}\right)^{-1}\left(\sum_{g=1}^G \Sigma_g\right)\left(\bv{X}'\bv{X}\right)^{-1}(\#eq:cluster2)
 \end{equation}
 
-Let us denote by $\varepsilon_{g,i}$ the error associated with the $i^{th}$ component of vector $\boldsymbol\varepsilon_g$. Consider the special case where $\mathbb{E}(\varepsilon_{g,i} \varepsilon_{g,j}|\bv{X}_g)=\sigma^2\mathbb{I}_{\{i=j\}}$, then Eq. \@ref(eq:cluster2) gives the standard expression $\sigma^2\left(\bv{X}'\bv{X}\right)^{-1}$ (see Eq. \@ref(eq:distriBcondi)).
+Let us denote by $\varepsilon_{g,i}$ the error associated with the $i^{th}$ component of vector $\boldsymbol\varepsilon_g$. Consider the special case where $\mathbb{E}(\varepsilon_{g,i} \varepsilon_{g,j}\mid\bv X)=\sigma^2\mathbb{I}_{\{i=j\}}$, then Eq. \@ref(eq:cluster2) gives the standard expression $\sigma^2\left(\bv{X}'\bv{X}\right)^{-1}$ (see Eq. \@ref(eq:distriBcondi)).
 
-If we have $\mathbb{E}(\varepsilon_{gi} \varepsilon_{gj}|\bv{X}_g)=\sigma_{gi}^2\mathbb{I}_{\{i=j\}}$, then we fall in the case addressed by the White formula (see Example \@ref(exm:HCheteroskedasticity)). That is, in this case, the conditional covariance matrix of $\bv{b}$ is:
+If we have $\mathbb{E}(\varepsilon_{gi} \varepsilon_{gj}\mid\bv X)=\sigma_{gi}^2\mathbb{I}_{\{i=j\}}$, then we fall in the case addressed by the White formula (see Example \@ref(exm:HCheteroskedasticity)). That is, in this case, the conditional covariance matrix of $\bv{b}$ is:
 $$
 \left(\bv{X}'\bv{X}\right)^{-1}\left(\bv{X}'\left[	\begin{array}{cccc}
 \sigma_1^2 & 0 & \dots & 0 \\
@@ -1919,7 +1953,7 @@ As in @White_1980, the natural way to approach the conditional covariance given 
 \begin{equation}
 \frac{G(n-1)}{(G-1)(n-K)}\left(\bv{X}'\bv{X}\right)^{-1}\left(\sum_{g=1}^G\widehat{\Sigma}_g\right) \left(\bv{X}'\bv{X}\right)^{-1}. (\#eq:AsymptCL)
 \end{equation}
-The previous estimate is CRCV1 in @MACKINNON2022. Note that we indeed find the White-MacKinnon estimator (Eq. \@ref(eq:WhiteHC1)) when $G=n$.
+The previous estimate is CV1 in @MACKINNON2022. Note that we indeed find the White-MacKinnon estimator (Eq. \@ref(eq:WhiteHC1)) when $G=n$.
 
 
 
@@ -1927,7 +1961,7 @@ Remark that if there was only one cluster ($G=1$), and neglecting the degree-of-
 $$
 \left(\bv{X}'\bv{X}\right)^{-1}\left(\bv{X}'\bv{e}\bv{e}'\bv{X}\right) \left(\bv{X}'\bv{X}\right)^{-1} = 0
 $$
-because $\bv{X}'\bv{e}=0$. Hence, having large clusters does not necessarily increase variance.
+because $\bv{X}'\bv{e}=0$. With a single cluster, the score estimate is mechanically zero and this covariance estimator cannot measure sampling uncertainty.
 
 
 Often, when working with panel data (see Chapter \@ref(Panel)), we want to cluster in different dimensions. A typical case is when the data are indexed by both individuals ($i$) and time ($t$). In that case, we may indeed suspect that: (a) the residuals  are correlated across clusters of dates (e.g., with monthly data, a cluster may be one year) and (b) the residuals are correlated across clusters of individuals (e.g., with data at the county level a cluster may be a state). In this case, one can employ  **two-way clustering**.
@@ -1939,12 +1973,15 @@ We will make the following assumption:
 :::{.hypothesis #twowaycluster name="Two-way clusters"}
 We have:
 \begin{eqnarray*}
-&&\mathbb{E}(\bv{s}_{g,\bullet}\bv{s}_{g,\bullet}')=\Sigma_g,\quad \mathbb{E}(\bv{s}_{\bullet,h}\bv{s}_{\bullet,h}')=\Sigma^*_h,\quad \mathbb{E}(\bv{s}_{g,h}\bv{s}_{g,h}')=\Sigma_{g,h},\\ &&\mathbb{E}(\bv{s}_{g,h}\bv{s}_{q,k}')=0\;\mbox{if }g\neq q\mbox{ and }h \ne k.
+&&\mathbb{E}(\bv{s}_{g,\bullet}\bv{s}_{g,\bullet}'\mid\bv X)=\Sigma_g,\quad
+\mathbb{E}(\bv{s}_{\bullet,h}\bv{s}_{\bullet,h}'\mid\bv X)=\Sigma^*_h,\\
+&&\mathbb{E}(\bv{s}_{g,h}\bv{s}_{g,h}'\mid\bv X)=\Sigma_{g,h},\quad
+\mathbb{E}(\bv{s}_{g,h}\bv{s}_{q,k}'\mid\bv X)=0\;\mbox{if }g\neq q\mbox{ and }h \ne k.
 \end{eqnarray*}
 :::
 
 :::{.proposition #twoWayCov name="Covariance of scores in the two-way-cluster setup"}
-Under this assumption, the matrix of covariance of the scores is given by:
+Under this assumption, the conditional covariance matrix of the total score given $\bv X$ is:
 $$
 \Sigma = \sum_{g=1}^G \Sigma_{g} + \sum_{h=1}^H \Sigma^*_{h} - \sum_{g=1}^G\sum_{h=1}^H \Sigma_{g,h}.
 $$
@@ -1953,9 +1990,7 @@ $$
 :::{.proof}
 Scores have mean zero under exogeneity. In the covariance of $\sum_{g,h}\bv{s}_{g,h}$, pairs of cells sharing neither cluster have zero cross-covariance. Summing the remaining pairs gives
 $$
-\Sigma=\sum_g\mathbb E(\bv{s}_{g,\bullet}\bv{s}_{g,\bullet}')+
-\sum_h\mathbb E(\bv{s}_{\bullet,h}\bv{s}_{\bullet,h}')-
-\sum_{g,h}\mathbb E(\bv{s}_{g,h}\bv{s}_{g,h}').
+\Sigma=\sum_g\Sigma_g+\sum_h\Sigma_h^*-\sum_{g,h}\Sigma_{g,h}.
 $$
 The subtraction removes cell contributions counted in both cluster dimensions, yielding the stated formula.
 :::
@@ -2014,6 +2049,12 @@ data_table(data.frame(Covariance=c("Conventional","HC1","Voting-day clusters","C
 
 All four rows use the same `r nrow(votes_reg)` observations and the same coefficient: only the dependence assumption changes. There are `r length(unique(votes_reg$date))` voting-day clusters and `r length(unique(votes_reg$canton))` cantons. The two-way calculation allows dependence among observations sharing either dimension. The limited number of cantons makes the cluster-count qualifications above relevant. The lesson is that changing the dependence assumption changes uncertainty, not the fitted relationship or its causal interpretation.
 
+
+:::
+
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:regressions-robust-inference) compares the tests and confidence intervals obtained from three standard errors for the same coefficient estimate.
 
 :::
 
@@ -2157,6 +2198,12 @@ The smaller quadratic OLS model remains competitive and slightly outperforms the
 :::
 
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:regressions-ridge-and-lasso) asks you to derive the ridge estimator in an orthogonal design and explain how the lasso can set coefficients to zero.
+
+:::
+
 ```{r regressions-recap-space, echo=FALSE, results='asis'}
 if (knitr::is_latex_output()) cat("\\Needspace{16\\baselineskip}\n")
 ```
@@ -2176,13 +2223,9 @@ if (knitr::is_latex_output()) cat("\\Needspace{16\\baselineskip}\n")
 
 :::
 
-```{r regressions-exercise-pagebreak, echo=FALSE, results='asis'}
-if (knitr::is_latex_output()) cat("\\clearpage\n")
-```
-
 ## Exercises {#regressions-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
 
 ```{r regressions-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

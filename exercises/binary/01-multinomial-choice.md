@@ -8,7 +8,7 @@ source_exercise: 46
 ---
 
 ## Statement
-Let $y_i\in\{1,\dots,Z\}$ be an ordered outcome observed for entities $i=1,\dots,n$. Each entity has a $K$-dimensional covariate vector $\mathbf{x}_i$. Assume that $(\mathbf{x}_i,y_i)$ and $(\mathbf{x}_j,y_j)$ are independent whenever $i\ne j$.
+Let $y_i\in\{1,\dots,Z\}$ be an ordered outcome observed for entities $i=1,\dots,n$. Each entity has a $K$-dimensional covariate vector $\mathbf{x}_i$. Assume that the observation pairs $(\mathbf{x}_i,y_i)$ are mutually independent.
 
 To avoid a redundant location parameter, assume that $\mathbf{x}_i$ does not contain a constant.
 
@@ -28,7 +28,7 @@ Introduce the latent variable $y_i^*$:
 
 $$y_i^* = \boldsymbol{\beta}'\mathbf{x}_i + \varepsilon_i,$$
 
-where $\varepsilon_i \sim i.i.d. \mathcal{N}(0,1)$. Define $\alpha_j$, for $j \in \{1, \dots, Z-1\}$, such that $\alpha_1 < \alpha_2 < \dots < \alpha_{Z-1}$. We also employ the notation $\alpha_0 = -\infty$ and $\alpha_Z = +\infty$. The observed outcome is linked to the latent variable by $y_i=k$ if and only if $\alpha_{k-1}<y_i^*\leq\alpha_k$.
+where $\varepsilon_i\mid\mathbf x_i\sim\mathcal N(0,1)$. Define $\alpha_j$, for $j \in \{1, \dots, Z-1\}$, such that $\alpha_1 < \alpha_2 < \dots < \alpha_{Z-1}$. We also employ the notation $\alpha_0 = -\infty$ and $\alpha_Z = +\infty$. The observed outcome is linked to the latent variable by $y_i=k$ if and only if $\alpha_{k-1}<y_i^*\leq\alpha_k$.
 
 4.  Using $\Phi$ (the c.d.f. of the standard normal distribution), express $\mathbb{P}(y_i^* \in ]\alpha_{k-1}, \alpha_k[ | \mathbf{x}_i)$, for $k \in \{1, \dots, Z\}$.
 

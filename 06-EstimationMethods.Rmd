@@ -62,7 +62,7 @@ In this case, $W_n$ is said to be the *optimal weighting matrix*.
 
 As in generalized least squares (Section \@ref(GLS)), weighting uses the full covariance matrix, accounting for both different moment variances and correlations between moments.
 
-If $h(y_i;\boldsymbol\theta_0)$ is not correlated to $h(y_j;\boldsymbol\theta_0)$, for $i \ne j$, then we have:
+If the moment contributions have a common covariance and $h(y_i;\boldsymbol\theta_0)$ is not correlated to $h(y_j;\boldsymbol\theta_0)$, for $i \ne j$, then we have:
 $$
 S = \mathbb{V}ar(h(y_i;\boldsymbol\theta_0)),
 $$
@@ -90,7 +90,7 @@ For asymptotic consistency with general serial dependence, the truncation lag gr
 
 ### Asymptotic distribution of the GMM estimator
 
-Under identification and the moment central limit theorem, with a consistent optimal weighting matrix, we have:
+Under identification, smoothness and the moment central limit theorem, suppose $D$ has full column rank and $S$ is positive definite. With a consistent optimal weighting matrix, we have:
 \begin{equation}
 \boxed{\sqrt{n}(\hat{\boldsymbol\theta}_n - \boldsymbol\theta_0) \overset{d}{\rightarrow} \mathcal{N}(0,V),}(\#eq:asymptGMM)
 \end{equation}
@@ -119,7 +119,7 @@ It simplifies to $(D'S^{-1}D)^{-1}$ when $W=S^{-1}$. In a two-step implementatio
 
 A first important test is the one concerning the validity of the moment restrictions (Sargan-Hansen test; @Sargan_1958 and @Hansen_1982). Assume that the number of restrictions imposed is larger than the number of parameters to estimate ($r>K$). In this case, the restrictions are said to be overidentifying.
 
-Under correct moment specification and a moment central limit theorem, we asymptotically have:
+Under the rank, covariance and moment central-limit conditions above and correct moment specification, we have:
 $$
 \sqrt{n}g(\underline{y_n};{\boldsymbol\theta}_0)  \overset{a}{\sim} \mathcal{N}(0,S).
 $$
@@ -127,15 +127,21 @@ As a result, it comes that:
 \begin{equation}
 J_n = n\,g(\underline{y_n};\hat{\boldsymbol\theta}_n)'\hat S_n^{-1}g(\underline{y_n};\hat{\boldsymbol\theta}_n) (\#eq:HansenSargan)
 \end{equation}
-asymptotically follows a $\chi^2$ distribution when evaluated at an optimally weighted GMM estimate. The number of degrees of freedom is equal to $r-K$. (Note that, for $r=K$, we have, as expected, $J=0$.) That is, asymptotically:
+asymptotically follows a $\chi^2$ distribution when evaluated at an optimally weighted GMM estimate. The number of degrees of freedom is equal to $r-K$. (If $r=K$ and the sample moment equations have a solution, then $J_n=0$.) That is, asymptotically:
 $$
 J_n \sim \chi^2(r-K).
 $$
-The GMM framework also supports tests of parameter restrictions. Equation \@ref(eq:asymptGMM) leads directly to Wald tests (see Eq. \@ref(eq:W1) in Section \@ref(Ftest)). A criterion-difference test provides an analogue of the likelihood-ratio test in Definition \@ref(def:LR). Consider an unrestricted model and a version imposing $k$ restrictions. If both use the same moment conditions and the same weighting matrix, chosen as the estimated inverse long-run moment covariance from the unrestricted fit, then
+The GMM framework also supports tests of parameter restrictions. Equation \@ref(eq:asymptGMM) leads directly to Wald tests (see Eq. \@ref(eq:W1) in Section \@ref(Ftest)). A criterion-difference test provides an analogue of the likelihood-ratio test in Definition \@ref(def:LR). Consider an unrestricted model and a version imposing $k$ restrictions. If both use the same moment conditions and the same weighting matrix, chosen as the estimated inverse long-run moment covariance from the unrestricted fit, then, under the null and the regularity conditions above with $k$ locally independent restrictions,
 $$
 n\left[Q_n(\hat{{\boldsymbol\theta}}^*_n)-Q_n(\hat{{\boldsymbol\theta}}_n)\right]\overset{d}{\rightarrow}\chi^2(k),
 $$
 where $Q_n(\boldsymbol\theta)=g(\underline{y_n};\boldsymbol\theta)'W_n g(\underline{y_n};\boldsymbol\theta)$ and $\hat{{\boldsymbol\theta}}^*_n$ is the constrained estimate of ${\boldsymbol\theta}_0$.
+
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:estimation-gmm-moments) asks you to construct a GMM estimator, then add a moment condition and interpret the overidentification test.
+
+:::
 
 ### Application: wind, prices and Swiss hydropower
 
@@ -428,15 +434,15 @@ At an interior differentiable maximum, the likelihood equation is:
 :::
 
 :::{.hypothesis #MLEregularity name="Regularity assumptions"}
-We have:
+For i.i.d. observations from the specified model, assume:
 
 i. $\boldsymbol\theta \in \Theta$, where $\Theta$ is compact and $\boldsymbol\theta_0$ lies in its interior.
 ii. $\boldsymbol\theta_0$ is identified.
 iii. The log-likelihood function is continuous in $\boldsymbol\theta$.
 iv. $\mathbb{E}_{\boldsymbol\theta_0}(\log f(Y;\boldsymbol\theta))$ exists.
 v. The log-likelihood function is such that $(1/n)\log\mathcal{L}(\boldsymbol\theta;\bv{y})$ converges almost surely to $\mathbb{E}_{\boldsymbol\theta_0}(\log f(Y;\boldsymbol\theta))$, uniformly in $\boldsymbol\theta \in \Theta$.
-vi. The log-likelihood function is twice continuously differentiable in an open neighborhood of $\boldsymbol\theta_0$.
-vii. The matrix $\bv{I}(\boldsymbol\theta_0) = - \mathbb{E}_0 \left( \frac{\partial^2 \log \mathcal{L}(\boldsymbol\theta;\bv{y})}{\partial \boldsymbol\theta \partial \boldsymbol\theta'}\right)$ ---the Fisher Information matrix--- exists and is nonsingular.
+vi. The log density is twice continuously differentiable in a neighborhood of $\boldsymbol\theta_0$. Its Hessian is bounded there by an integrable envelope, so the normalized sample Hessian satisfies a local uniform law of large numbers.
+vii. The score identities of Propositions \@ref(prp:score-expectation) and \@ref(prp:information-equality) apply, and the per-observation information matrix $\mathcal{I}_Y(\boldsymbol\theta_0)$ is finite and positive definite.
 :::
 
 
@@ -449,7 +455,7 @@ b. **Asymptotically normal**:
 \boxed{\sqrt{n}(\boldsymbol\theta_{MLE} - \boldsymbol\theta_{0}) \overset{d}{\rightarrow} \mathcal{N}(0,\mathcal{I}_Y(\boldsymbol\theta_0)^{-1}).} (\#eq:normMLE)
 \end{equation}
 c. **Asymptotically efficient**: under the correctly specified regular model, it attains the inverse-information asymptotic variance bound among regular estimators.
-d. **Invariant**: The MLE of $g(\boldsymbol\theta_0)$ is $g(\boldsymbol\theta_{MLE})$ if $g$ is a continuous and continuously differentiable function.
+d. **Invariant**: If $\boldsymbol\theta_{MLE}$ maximizes the likelihood, then $g(\boldsymbol\theta_{MLE})$ maximizes the induced likelihood for $g(\boldsymbol\theta)$, defined by taking the supremum over parameter values with the same $g(\boldsymbol\theta)$.
 :::
 :::{.proof}
 See Appendix \@ref(AppendixProof).
@@ -479,6 +485,12 @@ For independent observations under possible distributional misspecification, one
 
 
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercises \@ref(exr:estimation-mle-exponential), \@ref(exr:estimation-mle-poisson), and \@ref(exr:estimation-mle-normal) take you from the sampling distribution to the likelihood, the estimator, and its uncertainty.
+
+:::
+
 ```{r mle-practice-space, echo=FALSE, results='asis'}
 if (knitr::is_latex_output()) cat("\\Needspace{18\\baselineskip}\n")
 ```
@@ -494,6 +506,12 @@ A practical implementation follows five steps:
 5. Transform both estimates and uncertainty when reporting parameters on a different scale.
 
 The next example carries out these steps with one probability. It also shows why an inverse Hessian must be interpreted in the parameterization used by the optimizer.
+
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:estimation-gdp-crises) asks you to construct a likelihood with an unobserved crisis indicator and use its curvature to make inference.
+
+:::
 
 ```{r mle-credit-heading-space, echo=FALSE, results='asis'}
 if (knitr::is_latex_output()) cat("\\Needspace{10\\baselineskip}\n")
@@ -691,6 +709,12 @@ All three reject the 20% benchmark under this sampling model. Their finite-sampl
 
 :::
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercises \@ref(exr:estimation-ols-versus-mle) and \@ref(exr:estimation-ols-mle-numerical) compare OLS and maximum likelihood in the Gaussian linear model. Exercise \@ref(exr:estimation-mle-true-false) checks how to use the log-likelihood Hessian and interpret large-sample tests.
+
+:::
+
 ## Bayesian approach {#bayesian}
 
 GMM and maximum likelihood treat the parameter as fixed and evaluate estimators through repeated samples. Bayesian inference instead represents uncertainty about the parameter with a probability distribution and updates that distribution after observing the data.
@@ -767,15 +791,22 @@ This conjugate model gives an exact posterior. It therefore also supplies a usef
 
 :::
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:estimation-bayesian-normal-mean) derives a posterior distribution for a normal mean and examines how the prior and the sample influence it.
+
+:::
+
 ### Markov chain Monte Carlo
 
 When the posterior cannot be integrated analytically, MCMC generates dependent draws whose long-run distribution is the posterior. We can then approximate posterior means, quantiles and other summaries from those draws.
 
 :::{.definition #MC name="Markov Chain"}
-A sequence $\{z_i\}$ is a first-order Markov chain if
+A sequence $\{z_i\}$ is a first-order Markov chain if, for every measurable set $A$,
 $$
-f(z_i\mid z_{i-1},z_{i-2},\ldots)=f(z_i\mid z_{i-1}).
+\mathbb P(z_i\in A\mid z_{i-1},z_{i-2},\ldots)=\mathbb P(z_i\in A\mid z_{i-1})
 $$
+almost surely. This includes transitions with a positive probability of staying at the current value.
 :::
 
 Let $\widetilde\pi(\boldsymbol\theta)=\mathcal L(\boldsymbol\theta;\bv y)\pi_0(\boldsymbol\theta)$ be an unnormalized posterior density. The **Metropolis--Hastings algorithm** starts at a value with positive target density and repeats:
@@ -878,13 +909,9 @@ if (knitr::is_latex_output()) cat("\\Needspace{15\\baselineskip}\n")
 
 :::
 
-```{r estimation-exercise-pagebreak, echo=FALSE, results='asis'}
-if (knitr::is_latex_output()) cat("\\clearpage\n")
-```
-
 ## Exercises {#estimation-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
 
 ```{r estimation-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

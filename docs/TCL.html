@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-04" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -488,7 +488,7 @@ This is a probability over repeated samples from the fixed dataset. It is an exa
 <div id="central-limit-theorem-clt" class="section level2 hasAnchor" number="2.2">
 <h2><span class="header-section-number">2.2</span> Central Limit Theorem (CLT)<a href="TCL.html#central-limit-theorem-clt" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="theorem">
-<p><span id="thm:LindbergLevyCLT" class="theorem"><strong>Theorem 2.2  (Lindeberg–Lévy central limit theorem, CLT) </strong></span>If <span class="math inline">\(x_n\)</span> is an i.i.d. sequence of random variables with mean <span class="math inline">\(\mu\)</span> and (finite) variance <span class="math inline">\(\sigma^2\)</span>, then:
+<p><span id="thm:LindbergLevyCLT" class="theorem"><strong>Theorem 2.2  (Lindeberg–Lévy central limit theorem, CLT) </strong></span>If the <span class="math inline">\(x_i\)</span> form an i.i.d. sequence with mean <span class="math inline">\(\mu\)</span> and finite variance <span class="math inline">\(\sigma^2&gt;0\)</span>, then:
 <span class="math display">\[
 \boxed{\sqrt{n} (\bar{x}_n - \mu) \overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2), \quad \mbox{where} \quad \bar{x}_n = \frac{1}{n} \sum_{i=1}^{n} x_i.}
 \]</span>
@@ -498,6 +498,9 @@ This is a probability over repeated samples from the fixed dataset. It is an exa
 <p><span id="unlabeled-div-5" class="proof"><em>Proof</em>. </span>See Appendix <a href="append.html#CLTappend">9.3.4</a>.</p>
 </div>
 <p>According to the CLT, when <span class="math inline">\(n\)</span> is large, the distribution of the error <span class="math inline">\(\bar{x}_n-\mu\)</span> is approximately normal, whatever the distribution of the <span class="math inline">\(x_i\)</span>’s, provided that their mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span> exist. Its approximate mean is zero and its standard deviation is <span class="math inline">\(\sigma/\sqrt{n}\)</span>. (We then say that the convergence rate is <em>in <span class="math inline">\(\sqrt{n}\)</span></em>.) Quantiles of the normal distribution can therefore be used to compute approximate confidence intervals for <span class="math inline">\(\mu\)</span> from the sample <span class="math inline">\(\{x_1,\dots,x_n\}\)</span>.</p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercises <a href="TCL.html#exr:clt-financial-returns">2.1</a>, <a href="TCL.html#exr:clt-roulette">2.2</a>, and <a href="TCL.html#exr:clt-payoff-true-false">2.3</a> use the normal approximation to study asset returns and sums of game payoffs.</p>
+</div>
 <div class="example">
 <p><span id="exm:creditCLT" class="example"><strong>Example 2.2  (The sampling distribution of a credit-limit average) </strong></span>Return to the sampling experiment in Example <a href="TCL.html#exm:creditLimits">2.1</a>. We repeat it 2,000 times, drawing 200 clients with replacement each time. For every sample we compute
 <span class="math display">\[
@@ -527,7 +530,9 @@ Figure 2.3: Standardized means of credit limits: 2,000 independent samples of 20
 </div>
 <p>This <a href="https://jrenne.shinyapps.io/StatEcoII/">web interface</a> illustrates the CLT with simulations (select the “CLT” block).</p>
 <p>The CL theorem was first postulated by the mathematician Abraham de Moivre. In an article published in 1733, he used the normal distribution to approximate the distribution of the number of heads resulting from many tosses of a fair coin. This finding was nearly forgotten until Pierre-Simon Laplace recalled it in his <a href="https://archive.org/details/thorieanalytiqu01laplgoog">Théorie analytique des probabilités</a>, published in 1812. Laplace expanded De Moivre’s finding by approximating the binomial distribution with the normal distribution.</p>
+<div class="practicebox">
 <p><strong>Practice:</strong> Exercises <a href="TCL.html#exr:clt-buffon-precision">2.5</a> and <a href="TCL.html#exr:clt-coin-normal-quantiles">2.6</a> use the CLT to design a simulation and to determine its required precision.</p>
+</div>
 <p>The CLT can be extended to the case where each <span class="math inline">\(x_i\)</span> is a vector. (In that case, and if the dimension of <span class="math inline">\(x_i\)</span> is <span class="math inline">\(m\)</span>, then <span class="math inline">\(\mathbb{V}ar(x_i)\)</span> is a <span class="math inline">\(m\times m\)</span> matrix.) Here is the multivariate CLT:</p>
 <div class="theorem">
 <p><span id="thm:MCLT" class="theorem"><strong>Theorem 2.3  (Multivariate Central limit theorem, CLT) </strong></span>If <span class="math inline">\(\mathbf{x}_n\)</span> is an i.i.d. sequence of <span class="math inline">\(m\)</span>-dimensional random variables with mean <span class="math inline">\(\boldsymbol\mu\)</span> and variance <span class="math inline">\(\Sigma\)</span>, where <span class="math inline">\(\Sigma\)</span> is a positive definite matrix, then:
@@ -727,6 +732,9 @@ Figure 2.4: Recorded next-month default shares by age group in UCIcredit (left) 
 <!-- %% Research on TCL and Casino: \url{http://digitalscholarship.unlv.edu/cgi/viewcontent.cgi?article=1293&context=grrj} -->
 <!-- %\end{footnotesize} -->
 <!-- %\end{frame} -->
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="TCL.html#exr:clt-two-samples-true-false">2.4</a> checks the centering and scaling of two independent sample means and their difference.</p>
+</div>
 </div>
 <div id="clt-recap" class="section level2 hasAnchor" number="2.4">
 <h2><span class="header-section-number">2.4</span> Chapter recap<a href="TCL.html#clt-recap" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -742,12 +750,12 @@ Figure 2.4: Recorded next-month default shares by age group in UCIcredit (left) 
 </div>
 <div id="clt-exercises" class="section level2 hasAnchor" number="2.5">
 <h2><span class="header-section-number">2.5</span> Exercises<a href="TCL.html#clt-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.</p>
+<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.</p>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:clt-financial-returns" class="exercise"><strong>Exercise 2.1  (Financial returns and the CLT) </strong></span><strong>Advanced | Application</strong><br />
 Review Section <a href="TCL.html#TCL">2</a>.</p>
-<p>Consider a financial asset whose value on day <span class="math inline">\(i\)</span> is <span class="math inline">\(S_i\)</span>. We set <span class="math inline">\(s_i = \log(S_i/S_{i-1})\)</span> and we assume that <span class="math inline">\(s_i = \mu + \sigma Z_i\)</span>, where the <span class="math inline">\(Z_i\)</span> are identically and independently distributed (i.i.d.) and are drawn from a Student distribution with <span class="math inline">\(\nu\)</span> degrees of freedom (i.e. <span class="math inline">\(Z_i \sim \text{i.i.d.}\, t(\nu)\)</span>).<br />
+<p>Consider a financial asset whose value on day <span class="math inline">\(i\)</span> is <span class="math inline">\(S_i&gt;0\)</span>. We set <span class="math inline">\(s_i = \log(S_i/S_{i-1})\)</span> and we assume that <span class="math inline">\(s_i = \mu + \sigma Z_i\)</span>, where the <span class="math inline">\(Z_i\)</span> are identically and independently distributed (i.i.d.) and are drawn from a Student distribution with <span class="math inline">\(\nu&gt;2\)</span> degrees of freedom, with <span class="math inline">\(\sigma&gt;0\)</span> (i.e. <span class="math inline">\(Z_i \sim \text{i.i.d.}\, t(\nu)\)</span>).<br />
 An investor buys the asset at date <span class="math inline">\(0\)</span> and holds it until date <span class="math inline">\(n\)</span>. We denote by <span class="math inline">\(\bar{s}_n\)</span> the average of <span class="math inline">\(s_i\)</span> between periods <span class="math inline">\(0\)</span> and <span class="math inline">\(n\)</span>, that is <span class="math inline">\(\bar{s}_n = \frac{1}{n} \sum_{i=1}^n s_i\)</span>.<br />
 We recall that if <span class="math inline">\(Z \sim t(\nu)\)</span>, then <span class="math inline">\(\mathbb{E}(Z) = 0\)</span> and <span class="math inline">\(\mathbb{V}ar(Z) = \frac{\nu}{\nu - 2}\)</span> for <span class="math inline">\(\nu &gt; 2\)</span>.</p>
 <ol style="list-style-type: decimal">
@@ -763,11 +771,11 @@ We recall that if <span class="math inline">\(Z \sim t(\nu)\)</span>, then <span
 <div class="exercise">
 <p><span id="exr:clt-roulette" class="exercise"><strong>Exercise 2.2  (Roulette and the Central Limit Theorem) </strong></span><strong>Standard | Application</strong><br />
 Review Section <a href="TCL.html#TCL">2</a>.</p>
-<p>The pockets of the roulette wheel are numbered from 0 to 36. There are 18 black pockets, 18 red pockets, and one green pocket (numbered 0). The probability that the ball stops in pocket <span class="math inline">\(i\)</span>, <span class="math inline">\(i \in\)</span> 0, 1, 2, ..., 36 is 1/37. Each player chooses one color (black or red) and gives 1 $ to the Casino. If the ball lands in a compartment whose color is as bet by the player, then the player earns 2 $. Otherwise, she gets 0.</p>
+<p>The pockets of the roulette wheel are numbered from 0 to 36. There are 18 black pockets, 18 red pockets, and one green pocket (numbered 0). Each pocket <span class="math inline">\(i\in\{0,1,\dots,36\}\)</span> has probability <span class="math inline">\(1/37\)</span>. Assume all games are independent. Each player chooses one color (black or red) and gives 1 $ to the Casino. If the ball lands in a compartment whose color is as bet by the player, then the player earns 2 $. Otherwise, she gets 0.</p>
 <ol style="list-style-type: decimal">
 <li><p>Determine the payoffs of the Casino when there is only one player who plays once.</p></li>
 <li><p>One player plays three times. Compute the probability that the Casino loses money.</p></li>
-<li><p>There are 100 players. Each one plays 100 times. The 10,000 resulting games are assumed to be independent. Approximate the distribution of the casino’s total payoff.</p></li>
+<li><p>There are 100 players. Each one plays 100 times. Approximate the distribution of the casino’s total payoff.</p></li>
 <li><p>Propose an analytical approximation of the probability that the Casino loses money after <span class="math inline">\(n\)</span> games, where <span class="math inline">\(n\)</span> is a large number.</p></li>
 </ol>
 </div>
@@ -823,14 +831,14 @@ Review Section <a href="TCL.html#TCL">2</a>.</p>
 <span class="math display">\[
 \mathbb{E}(X_i)=p=\frac{1}{\pi}.
 \]</span>
-After <span class="math inline">\(n\)</span> independent throws, estimate <span class="math inline">\(\pi\)</span> by
+After <span class="math inline">\(n\)</span> independent throws and provided there is at least one crossing, estimate <span class="math inline">\(\pi\)</span> by
 <span class="math display">\[
 \widehat\pi=\frac{1}{\overline X_n}.
 \]</span></p>
 <ol style="list-style-type: decimal">
 <li>Use the CLT to obtain an approximate distribution for <span class="math inline">\(\overline X_n\)</span>.</li>
 <li>Apply a first-order approximation to obtain the approximate standard error of <span class="math inline">\(\widehat\pi\)</span>.</li>
-<li>Find the smallest integer <span class="math inline">\(n\)</span> for which the approximate 95% margin of error for <span class="math inline">\(\widehat\pi\)</span> is at most <span class="math inline">\(0.01\)</span>. Use the true value of <span class="math inline">\(\pi\)</span> when planning the required sample size.</li>
+<li>Find the smallest integer <span class="math inline">\(n\)</span> for which the approximate 95% margin of error for <span class="math inline">\(\widehat\pi\)</span> is at most <span class="math inline">\(0.01\)</span>, using 1.96 as the normal critical value. Use the true value of <span class="math inline">\(\pi\)</span> when planning the required sample size.</li>
 </ol>
 </div>
 </div>

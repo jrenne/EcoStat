@@ -102,13 +102,13 @@ The probit model has an interpretation in terms of latent variables, which, in t
 
 In the probit model, we have:
 $$
-\mathbb{P}(y_i=1|\bv{x}_i;\boldsymbol\theta) = \Phi(\boldsymbol\theta'\bv{x}_i) = \mathbb{P}(-\varepsilon_{i}<\boldsymbol\theta'\bv{x}_i),
+\mathbb{P}(y_i=1|\bv{x}_i;\boldsymbol\theta) = \Phi(\boldsymbol\theta'\bv{x}_i) = \mathbb{P}(-\varepsilon_i<\boldsymbol\theta'\bv{x}_i\mid\bv{x}_i),
 $$
-where $\varepsilon_{i} \sim \mathcal{N}(0,1)$. That is:
+where $\varepsilon_i\mid\bv{x}_i\sim\mathcal N(0,1)$. That is:
 $$
-\mathbb{P}(y_i=1|\bv{x}_i;\boldsymbol\theta) = \mathbb{P}(0< y_i^*),
+\mathbb{P}(y_i=1|\bv{x}_i;\boldsymbol\theta) = \mathbb{P}(0<y_i^*\mid\bv{x}_i),
 $$
-where $y_i^* = \boldsymbol\theta'\bv{x}_i + \varepsilon_i$, with $\varepsilon_{i} \sim \mathcal{N}(0,1)$. Variable $y_i^*$ can be interpreted as a (latent) variable that determines $y_i$ (since $y_i = \mathbb{I}_{\{y_i^*>0\}}$).
+where $y_i^*=\boldsymbol\theta'\bv{x}_i+\varepsilon_i$. Variable $y_i^*$ can be interpreted as a (latent) variable that determines $y_i$ (since $y_i = \mathbb{I}_{\{y_i^*>0\}}$).
 
 Figure \@ref(fig:Latent) illustrates this situation.
 
@@ -142,7 +142,7 @@ where $V_{i,j}$ is the deterministic component of the utility associated with ch
 \mathbb{P}(y_i = 1|\bv{x}_i;\boldsymbol\theta) &=& \mathbb{P}(\boldsymbol\theta_1'\bv{x}_i+\varepsilon_{i,1}>\boldsymbol\theta_0'\bv{x}_i+\varepsilon_{i,0}) \nonumber\\
 &=& F(\boldsymbol\theta_1'\bv{x}_i-\boldsymbol\theta_0'\bv{x}_i) = F([\boldsymbol\theta_1-\boldsymbol\theta_0]'\bv{x}_i),(\#eq:utility)
 \end{eqnarray}
-where $F$ is the c.d.f. of $\varepsilon_{i,0}-\varepsilon_{i,1}$.
+where the utility-shock difference $\varepsilon_{i,0}-\varepsilon_{i,1}$ has the same continuous conditional c.d.f. $F$ for every $\bv{x}_i$.
 
 Note that only the difference $\boldsymbol\theta_1-\boldsymbol\theta_0$ is identifiable (as opposed to $\boldsymbol\theta_1$ *and* $\boldsymbol\theta_0$). Moreover, replacing $U$ with $aU$ ($a>0$) gives the same model; this *scaling* issue can be solved by fixing the variance of $\varepsilon_{i,0}-\varepsilon_{i,1}$.
 
@@ -161,6 +161,12 @@ $$
 where $\bv{x}$ is the union of the $\bv{x}_i$s, for $i \in \{p,m,c\}$.
 :::
 
+
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:binary-multinomial-choice) extends the latent-variable interpretation to an outcome with more than two ordered categories.
+
+:::
 
 ## Alternative-varying regressors {#Avregressors}
 
@@ -326,6 +332,12 @@ local({
 ```
 :::
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercises \@ref(exr:binary-probit-mle-true-false) and \@ref(exr:binary-marginal-effects) examine how probit coefficients translate into changes in predicted probabilities.
+
+:::
+
 ## Goodness of fit {#binary-fit}
 
 After interpreting individual coefficients, we turn to the performance of the model as a whole. For binary outcomes, fit can be assessed through likelihood-based measures, calibration, and the quality of probability predictions.
@@ -356,6 +368,12 @@ credit_LR_p <- pchisq(credit_LR, df=1, lower.tail=FALSE)
 ```
 
 Adding recorded delay gives a likelihood-ratio statistic of `r round(credit_LR,1)`. Against the $\chi^2_1$ reference distribution, the p-value is below 0.001: delay contributes information conditional on limit and age. Section \@ref(binary-predictions) checks predictions on reserved observations.
+:::
+
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:binary-probit-models-true-false) uses maximized log-likelihoods to compare nested probit specifications.
+
 :::
 
 ## Predictions and ROC curves {#binary-predictions}
@@ -445,6 +463,12 @@ data_table(credit_classification, digits=c(1,0,0,0,0,3,3),row.names=FALSE,
 Lowering the threshold detects more defaults and flags more clients who do not default. Overall classification accuracy alone can be misleading: predicting no default for everyone would already be correct for `r round(100*mean(credit_test$default==0),1)`\% of these clients, while detecting none of the defaults. The table makes both types of error visible.
 :::
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:binary-classification-roc) asks you to turn predicted probabilities into classifications and compute the resulting ROC coordinates.
+
+:::
+
 ```{r binary-recap-space, echo=FALSE, results='asis'}
 if (knitr::is_latex_output()) cat("\\Needspace{14\\baselineskip}\n")
 ```
@@ -460,13 +484,9 @@ if (knitr::is_latex_output()) cat("\\Needspace{14\\baselineskip}\n")
 
 :::
 
-```{r binary-exercise-pagebreak, echo=FALSE, results='asis'}
-if (knitr::is_latex_output()) cat("\\clearpage\n")
-```
-
 ## Exercises {#binary-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
 
 ```{r binary-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

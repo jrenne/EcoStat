@@ -177,9 +177,15 @@ These rates are conditional frequencies computed from the historical data. Adjac
 :::
 
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:tests-power-normal-mean) asks you to choose a cutoff, compute power, and determine the sample size needed for a target power.
+
+:::
+
 ## Critical regions and p-values {#critical-regions}
 
-The shape of the critical region depends on which values of $S$ contradict the null. Its boundary is calibrated so that $\mathbb{P}_\theta(S\in\Omega)\le\alpha$ for every $\theta\in\Theta_0$, with equality at a least-favourable null value when the test has size exactly $\alpha$. A smaller significance level therefore reserves rejection for more unusual outcomes under $H_0$.
+The shape of the critical region depends on which values of $S$ contradict the null. Its boundary is calibrated so that $\mathbb{P}_\theta(S\in\Omega)\le\alpha$ for every $\theta\in\Theta_0$, with equality at a least-favourable null value if the supremum is attained and the test has size exactly $\alpha$. A smaller significance level therefore reserves rejection for more unusual outcomes under $H_0$.
 
 In this book, the terms *one-sided* and *two-sided* describe the shape of the rejection region for the chosen test statistic. A two-sided (or two-tailed) test rejects in both tails. This is common when large positive and large negative values of a symmetric statistic both count against $H_0$, as in Figures \@ref(fig:Illusttest1) and \@ref(fig:Illusttest2). This [web interface](https://jrenne.shinyapps.io/tests/) illustrates alternative situations.
 
@@ -360,6 +366,12 @@ For example, 16 defects out of 100 give $p=$ `r round(pbinom(15,100,.1,lower.tai
 Further parameter choices can be explored with this [web interface](https://jrenne.shinyapps.io/Factory/).
 :::
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercises \@ref(exr:tests-normal-test-true-false) and \@ref(exr:tests-chi-square-true-false) test your reasoning about two-sided and upper-tail rejection regions, respectively.
+
+:::
+
 ## Asymptotic properties of statistical tests
 
 The preceding examples use a known finite-sample distribution. More often, the null distribution of a statistic is available only as a large-sample approximation, frequently through the CLT in Chapter \@ref(TCL). The rejection probability may then differ from its target in a finite sample even though it approaches that target as $n$ grows. This motivates the definition of asymptotic size.
@@ -479,7 +491,7 @@ If $y_i\sim\,i.i.d.\,\mathcal{N}(\mu,\sigma^2)$, then $\sqrt{n}(g_4-3) \overset{
 
 :::{.proposition #Asymptg3g4Normal name="Joint asymptotic distribution of skewness and kurtosis under normality"}
 
-If $y_i\sim\,i.i.d.\,\mathcal{N}(\mu,\sigma^2)$, then the vector $(\sqrt{n}g_3,\sqrt{n}(g_4-3))$ is asymptotically bivariate Gaussian. Further its elements are uncorrelated (and therefore independent, because Gaussian).
+If $y_i\sim\,i.i.d.\,\mathcal{N}(\mu,\sigma^2)$, then the vector $(\sqrt{n}g_3,\sqrt{n}(g_4-3))$ is asymptotically bivariate Gaussian. The two components of the limiting Gaussian vector are uncorrelated and therefore independent.
 :::
 
 The Jarque-Bera statistic is defined by:
@@ -553,6 +565,12 @@ tests_jb_panels(y)
 
 :::
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:tests-kurtosis-mixture) uses conditional moments to compute the kurtosis of a Gaussian scale mixture.
+
+:::
+
 ```{r tests-recap-space, echo=FALSE, results='asis'}
 if (knitr::is_latex_output()) cat("\\Needspace{13\\baselineskip}\n")
 ```
@@ -570,13 +588,9 @@ if (knitr::is_latex_output()) cat("\\Needspace{13\\baselineskip}\n")
 
 :::
 
-```{r tests-exercise-pagebreak, echo=FALSE, results='asis'}
-if (knitr::is_latex_output()) cat("\\clearpage\n")
-```
-
 ## Exercises {#tests-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
 
 ```{r tests-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

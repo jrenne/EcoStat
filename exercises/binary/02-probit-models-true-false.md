@@ -3,7 +3,7 @@ id: "binary-probit-models-true-false"
 title: "Comparing probit specifications: true or false?"
 difficulty: "Standard"
 type: "True or false"
-related: "marginalFX"
+related: "binary-fit"
 source_exercise: 47
 ---
 
@@ -24,7 +24,7 @@ Three versions of the model are considered, all estimated by maximum likelihood:
 
 For each statement, decide whether it is true or false and justify your answer.
 
-1.  In this model, we have $\mathbb{P}(y_i = 1 | \mathbf{x}_i; \boldsymbol{\theta}) = \mathbb{P}(y_i^* > 0 | \mathbf{x}_i; \boldsymbol{\theta})$, where $y_i^* = \boldsymbol{\theta}'\mathbf{x}_i + \varepsilon_i$, with $\varepsilon_i \sim \mathcal{N}(0, 1)$.
+1.  In this model, we have $\mathbb{P}(y_i = 1 | \mathbf{x}_i; \boldsymbol{\theta}) = \mathbb{P}(y_i^* > 0 | \mathbf{x}_i; \boldsymbol{\theta})$, where $y_i^* = \boldsymbol{\theta}'\mathbf{x}_i + \varepsilon_i$, with $\varepsilon_i \mid \mathbf x_i\sim \mathcal{N}(0,1)$.
 
 2.  The McFadden pseudo-$R^2$ associated with model A is 40%.
 

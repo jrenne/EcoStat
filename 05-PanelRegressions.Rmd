@@ -141,6 +141,12 @@ $$
 $$
 
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:panel-effects-true-false) checks what individual and time effects capture in a panel model.
+
+:::
+
 ## Three standard cases {#panel-cases}
 
 How the individual effect relates to the observed regressors determines the appropriate estimator. The following three cases separate pooled models, fixed effects, and random effects.
@@ -372,6 +378,12 @@ These are associations for the sampled installations, not a representative estim
 
 :::
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:panel-fixed-effects) examines what happens when pooled OLS ignores individual effects and how the within transformation removes them.
+
+:::
+
 ## Estimation of random effects models {#RandomEffect}
 
 If the individual effect is uncorrelated with the regressors, it can be incorporated into the covariance structure of a composite error. This additional assumption permits random-effects estimation and can improve efficiency by using both within- and between-entity variation.
@@ -539,7 +551,7 @@ $$
 \tilde{\varepsilon}_{i,t} = \varepsilon_{i,t} - \frac{1}{T} \sum_{s=1}^{T} \varepsilon_{i,s}.
 $$
 
-The previous equation shows that the *within-group* estimator (LSDV) introduces all realizations of the $\varepsilon_{i,t}$ errors into the transformed error term ($\tilde{\varepsilon}_{i,t}$). As a result, in large-$n$ fixed-$T$ panels, it is consistent only if all the right-hand-side variables of the regression are strictly exogenous (i.e., do not correlate to past, present, and future errors $\varepsilon_{i,t}$).[^footnote1] This is not the case when there are lags of $y_{i,t}$ on the right-hand side of the regression formula.
+The previous equation shows that the *within-group* estimator (LSDV) introduces all realizations of the $\varepsilon_{i,t}$ errors into the transformed error term ($\tilde{\varepsilon}_{i,t}$). As a result, in large-$n$ fixed-$T$ panels, a sufficient condition for its consistency is strict exogeneity of all regressors, which requires a zero conditional mean for the errors given the full regressor history. This implies zero correlation with past, present, and future errors $\varepsilon_{i,t}$.[^footnote1] This is not the case when there are lags of $y_{i,t}$ on the right-hand side of the regression formula.
 
 [^footnote1]: Although the bias may vanish for large $T$'s, it does not if $n$ only goes to infinity.
 
@@ -572,9 +584,15 @@ To address this, one can resort to instrumental-variable regressions. @Anderson_
 \begin{equation}
 \Delta y_{i,t} = \rho \Delta y_{i,t-1} + (\Delta \bv{x}_{i,t})'\boldsymbol\beta + \Delta\varepsilon_{i,t}.(\#eq:paneldynFisrtDiff)
 \end{equation}
-The OLS estimates of the parameters are biased because $\varepsilon_{i,t-1}$ ---which is part of the error $\Delta\varepsilon_{i,t}$--- is correlated to $y_{i,t-1}$ ---which is part of the "explanatory variable", namely $\Delta y_{i,t-1}$. But consistent estimates can be obtained using 2SLS with instrumental variables that are correlated with the endogenous regressor $\Delta y_{i,t-1}$ but orthogonal to $\Delta\varepsilon_{i,t}$. If level innovations are serially uncorrelated and initial conditions are independent of future innovations, $y_{i,t-2}$ is orthogonal to $\Delta\varepsilon_{i,t}$. It is useful as an instrument only if it also predicts $\Delta y_{i,t-1}$. Valid instruments for the covariates require their own exogeneity assumptions. Note that this approach can be implemented only if there are at least 3 time observations per entity $i$.
+The OLS estimates of the parameters are biased because $\varepsilon_{i,t-1}$ ---which is part of the error $\Delta\varepsilon_{i,t}$--- is correlated to $y_{i,t-1}$ ---which is part of the "explanatory variable", namely $\Delta y_{i,t-1}$. But consistent estimates can be obtained using 2SLS with instrumental variables that are correlated with the endogenous regressor $\Delta y_{i,t-1}$ but orthogonal to $\Delta\varepsilon_{i,t}$. If level innovations are serially uncorrelated and orthogonal to the individual effect and initial outcome, $y_{i,t-2}$ is orthogonal to $\Delta\varepsilon_{i,t}$. It is useful as an instrument only if it also predicts $\Delta y_{i,t-1}$. Valid instruments for the covariates require their own exogeneity assumptions. Note that this approach can be implemented only if there are at least 3 time observations per entity $i$.
 
-If the explanatory variables $\bv{x}_{i,t}$ are predetermined, they may correlate with past errors but not with current or future errors; then $\bv{x}_{i,t-1}$ is a valid instrument for the differenced equation at date $t$. If they are strictly exogenous, they are uncorrelated with $\varepsilon_{i,s}$ at every date $s$, and contemporaneous $\bv{x}_{i,t}$ can also be used as instruments.
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:panel-dynamic-panel) asks you to derive the endogeneity induced by first differencing and assess a lagged outcome as an instrument.
+
+:::
+
+Predetermined regressors may correlate with past errors. Their lagged values $\bv{x}_{i,t-1}$ are orthogonal to $\Delta\varepsilon_{i,t}$ because they are orthogonal to both errors in the difference. Strictly exogenous regressors also supply contemporaneous moments. The instrument set must satisfy the rank condition as well.
 
 Returning to Example \@ref(exm:panel-dynamic-simulation), first differencing removes $\alpha_i$. We use the level two periods earlier to instrument the lagged change. There are seven usable differenced observations per entity.
 
@@ -749,6 +767,12 @@ where $\Delta Y_{i,1}=Y_{i,1}-Y_{i,0}$. The first difference is over time; the s
 
 In practice, estimate the two-period DiD with a treated-group indicator, an after-period indicator, and their interaction. The interaction coefficient is the DiD estimate. Unit and time fixed effects give the equivalent formulation when the same entities are observed in both periods. Time-invariant controls do not replace unit effects, and controlling for variables changed by treatment can obscure the effect of interest.
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:panel-difference-in-differences) asks you to compute a DiD estimate from four group means and state the assumption that gives it a causal interpretation.
+
+:::
+
 ```{r panel-did-heading-space, echo=FALSE, results='asis'}
 if (knitr::is_latex_output()) cat("\\Needspace{10\\baselineskip}\n")
 ```
@@ -891,13 +915,9 @@ if (knitr::is_latex_output()) cat("\\Needspace{15\\baselineskip}\n")
 
 :::
 
-```{r panel-exercise-pagebreak, echo=FALSE, results='asis'}
-if (knitr::is_latex_output()) cat("\\clearpage\n")
-```
-
 ## Exercises {#panel-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
 
 ```{r panel-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

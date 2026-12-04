@@ -16,7 +16,7 @@ Carefully read the following statements. Are they True or False? Explain.
 
 2.  The Gauss--Markov conditions alone are sufficient for the usual exact *t*-test in small samples.
 
-3.  A regression of the OLS residual upon the regressors included in the model by construction yields an $R^2$ of zero. (We suppose the regression includes a constant.)
+3.  A regression of the OLS residual upon the regressors included in the model by construction yields an $R^2$ of zero when the OLS residual vector is nonzero. (We suppose the regression includes a constant.)
 
 4.  The hypothesis that the OLS estimator is equal to zero can be tested by means of a *t*-test.
 

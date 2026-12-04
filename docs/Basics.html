@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-04" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -670,8 +670,8 @@ f_{XY}(x,y) = f_{X}(x) \times f_{Y}(y).
 </div>
 <p>We have the following:</p>
 <ol style="list-style-type: decimal">
-<li>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, <span class="math inline">\(f_{X|Y}(x,y)=f_{X}(x)\)</span>. This implies, in particular, that <span class="math inline">\(\mathbb{E}(g(X)|Y)=\mathbb{E}(g(X))\)</span>, where <span class="math inline">\(g\)</span> is any function.</li>
-<li>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, then <span class="math inline">\(\mathbb{E}(g(X)h(Y))=\mathbb{E}(g(X))\mathbb{E}(h(Y))\)</span> and <span class="math inline">\(\mathbb{C}ov(g(X),h(Y))=0\)</span>, where <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> are any functions.</li>
+<li>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, <span class="math inline">\(f_{X|Y}(x,y)=f_{X}(x)\)</span>. This implies, in particular, that <span class="math inline">\(\mathbb{E}(g(X)|Y)=\mathbb{E}(g(X))\)</span>, for any measurable <span class="math inline">\(g\)</span> such that <span class="math inline">\(g(X)\)</span> is integrable.</li>
+<li>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, then <span class="math inline">\(\mathbb{E}(g(X)h(Y))=\mathbb{E}(g(X))\mathbb{E}(h(Y))\)</span> and <span class="math inline">\(\mathbb{C}ov(g(X),h(Y))=0\)</span>, for measurable <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> for which the displayed moments exist.</li>
 </ol>
 <p>It is important to note that the absence of correlation between two variables is not a sufficient condition to have independence. Consider for instance the case where <span class="math inline">\(X=Y^2\)</span>, with <span class="math inline">\(Y \sim\mathcal{N}(0,1)\)</span>. In this case, we have <span class="math inline">\(\mathbb{C}ov(X,Y)=0\)</span>, but <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are not independent. Indeed, we have for instance <span class="math inline">\(\mathbb{E}(Y^2 \times X)=3\)</span>, which is not equal to <span class="math inline">\(\mathbb{E}(Y^2) \times \mathbb{E}(X)=1\)</span>. (If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> were independent, we should have <span class="math inline">\(\mathbb{E}(Y^2 \times X)=\mathbb{E}(Y^2) \times \mathbb{E}(X)\)</span> according to point 2 above.)</p>
 <p>The correspondence between the two settings can be summarized as follows:</p>
@@ -1061,7 +1061,7 @@ Figure 1.6: Simulation of <span class="math inline">\(\bar{X}_n\)</span> when <s
 </div>
 <div id="basics-exercises" class="section level2 hasAnchor" number="1.8">
 <h2><span class="header-section-number">1.8</span> Exercises<a href="Basics.html#basics-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.</p>
+<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.</p>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:basics-covariance" class="exercise"><strong>Exercise 1.1  (Covariance identities) </strong></span><strong>Standard | Analytical</strong><br />
@@ -1075,7 +1075,7 @@ Review Section <a href="Basics.html#basics-moments">1.1</a>.</p>
 </div>
 <div class="exercisebox">
 <div class="exercise">
-<p><span id="exr:basics-bayes" class="exercise"><strong>Exercise 1.2  (Bayes rule and facial recognition) </strong></span><strong>Foundation | Calculation</strong><br />
+<p><span id="exr:basics-bayes" class="exercise"><strong>Exercise 1.2  (Bayes' rule and access control) </strong></span><strong>Foundation | Calculation</strong><br />
 Review Section <a href="Basics.html#basics-bayes">1.2.2</a>.</p>
 <p>A security system grants access to an authorized person with probability <span class="math inline">\(0.99\)</span>, and to an unauthorized person with probability <span class="math inline">\(0.02\)</span>. Of those attempting to enter, <span class="math inline">\(5\%\)</span> are unauthorized.</p>
 <ol style="list-style-type: decimal">

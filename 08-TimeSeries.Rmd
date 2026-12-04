@@ -266,7 +266,7 @@ S^{NW}=\hat\gamma_0 + 2 \sum_{\nu=1}^{q}\left(1-\frac{\nu}{q+1}\right) \hat\gamm
 \end{equation}
 For consistency, the bandwidth $q=q_T$ must be chosen together with the sample size; standard sufficient conditions include $q_T\rightarrow\infty$ and $q_T/T\rightarrow0$, along with moment and weak-dependence conditions.
 
-Theorem \@ref(thm:CLTcovstat) implies that positive serial correlation reduces the precision of a sample mean for a given sample size. Figure \@ref(fig:TVTCL) illustrates this point with three processes that have the same marginal variance but autocorrelations of 0\%, 70\%, and 99.9\%. As persistence rises, the sample mean (dashed orange line) can remain farther from the population mean (solid orange line).
+Theorem \@ref(thm:CLTcovstat) implies that a positive sum of autocovariances at nonzero lags increases the asymptotic variance of the sample mean relative to uncorrelated observations with the same marginal variance. Figure \@ref(fig:TVTCL) illustrates this point with three processes that have the same marginal variance but autocorrelations of 0\%, 70\%, and 99.9\%. As persistence rises, the sample mean (dashed orange line) can remain farther from the population mean (solid orange line).
 
 For a stationary AR(1) with marginal variance one, the long-run variance is $(1+\rho)/(1-\rho)$. With $\rho=0.7$, it is about 5.67: asymptotically, the variance of the sample mean is about 5.67 times the independent-observation value.
 
@@ -286,6 +286,12 @@ local({
 })
 ```
 
+
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercise \@ref(exr:time-series-sample-mean-true-false) checks how autocovariances affect the precision of the sample mean.
+
+:::
 
 ## Univariate processes
 
@@ -660,6 +666,12 @@ Multiplying both sides by $y_{t-j}-\mu$ and taking expectations leads to the (Yu
 Using $\gamma_j = \gamma_{-j}$ (Prop. \@ref(prp:gammaMinus)), one can express $(\gamma_0,\gamma_1,\dots,\gamma_{p})$ as functions of $(\sigma^2,\phi_1,\dots,\phi_p)$.
 
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercises \@ref(exr:time-series-stationarity) and \@ref(exr:time-series-yule-walker) ask you to check whether autoregressions admit causal stationary solutions and derive the autocovariances of an AR(2) process.
+
+:::
+
 ### PACF approach to identify AR/MA processes {#PACFapproach}
 
 The autocorrelation patterns derived above help distinguish model classes. An MA process has an autocorrelation function that cuts off, whereas an AR process has a partial autocorrelation function that cuts off. Sample ACFs and PACFs turn these population properties into practical diagnostic tools.
@@ -690,7 +702,7 @@ Besides, it can be shown that $\phi_{p,p}=\phi_p$. Hence  $\phi_{p,p}=\phi_p$ bu
 
 Population cutoffs are guides, not exact rules for estimated correlations: a sample ACF or PACF fluctuates around its population value. Figure \@ref(fig:pacf) makes this distinction visible for an MA(1) and an AR(1).
 
-```{r pacf, fig.pos="H", fig.cap="Sample correlations (grey bars, 400 observations) and population correlations (teal dots). For the MA(1), the ACF cuts off after lag one; for the AR(1), the PACF does. Sampling variation prevents exact sample cutoffs.", fig.width=8, fig.height=5.5, out.width="100%"}
+```{r pacf, fig.pos="htb", fig.cap="Sample correlations (grey bars, 400 observations) and population correlations (teal dots). For the MA(1), the ACF cuts off after lag one; for the AR(1), the PACF does. Sampling variation prevents exact sample cutoffs.", fig.width=8, fig.height=5.5, out.width="100%"}
 local({
   models <- list(list(ma=.6),list(ar=.7))
   paths <- lapply(models,function(m) arima.sim(model=m,n=400))
@@ -890,6 +902,12 @@ data_table(z_multistep,digits=c(0,1,1),row.names=FALSE,
 The deviation forecast approaches its fitted long-run mean, while count forecasts retain the calendar pattern. Uncertainty grows towards a finite limit because $|\widehat\phi|<1$. These plug-in calculations condition on the estimated seasonal profile and coefficients; they omit estimation uncertainty. Fractional count forecasts are legitimate conditional-mean predictions.
 :::
 
+::: {.practicebox data-latex=""}
+
+**Practice:** Exercises \@ref(exr:time-series-forecasting) and \@ref(exr:time-series-ar2-true-false) develop two-step forecasts and distinguish conditional forecast uncertainty from unconditional variance.
+
+:::
+
 ### Evaluating forecasts {#forecast-evaluation}
 
 Once one has fitted a model on a given dataset (of length $T$, say), one can compute its mean squared error (MSE). This is an **in-sample** measure. If the model is estimated by OLS, adding covariates cannot increase the in-sample residual sum of squares (see Props. \@ref(prp:chgeR2) and \@ref(prp:chgeInR2)). Irrelevant regressors generally increase estimation variance and can worsen **out-of-sample** MSE, although this is not a deterministic result in every realized sample.
@@ -916,7 +934,7 @@ $$
 $$	
 where the $\gamma_j$s are the autocovariances of $d_t$.
 
-Hence, assuming that $\hat{\sigma}^2$ is a consistent estimate of $\sum_{j=-\infty}^{+\infty} \gamma_j$ (for instance the one given by @Newey_West_1987), we have, under $H_0$:
+Assume that the long-run variance $\sum_{j=-\infty}^{+\infty}\gamma_j$ is strictly positive and that $\hat{\sigma}^2$ estimates it consistently, for example by @Newey_West_1987 with an appropriate bandwidth. Then, we have, under $H_0$:
 $$
 DM_T := \sqrt{T}\frac{\bar{d}_T}{\sqrt{\hat{\sigma}^2}} \overset{d}{\rightarrow}  \mathcal{N}(0,1).
 $$
@@ -1028,13 +1046,9 @@ if (knitr::is_latex_output()) cat("\\Needspace{16\\baselineskip}\n")
 
 :::
 
-```{r time-series-exercise-pagebreak, echo=FALSE, results='asis'}
-if (knitr::is_latex_output()) cat("\\clearpage\n")
-```
-
 ## Exercises {#time-series-exercises}
 
-Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.
+Attempt each question and explain your reasoning, including for true-or-false statements. **Foundation** exercises apply a result directly; **Standard** exercises require several steps or a short proof; **Advanced** exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.
 
 ```{r time-series-exercise-bank, echo=FALSE, results='asis'}
 source("R/exercises.R")

@@ -3,7 +3,7 @@ id: "estimation-bayesian-normal-mean"
 title: "Bayesian updating for a normal mean"
 difficulty: "Standard"
 type: "Calculation"
-related: "secMLE"
+related: "bayesian"
 source_exercise: 61
 ---
 

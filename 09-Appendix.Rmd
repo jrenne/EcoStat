@@ -125,14 +125,14 @@ If $M \in \mathbb{R}^{m \times n}$, then its Moore-Penrose pseudo inverse (exist
 i. $M M^* M = M$
 ii. $M^* M M^* = M^*$
 iii. $(M M^*)'=M M^*$
-.iv $(M^* M)'=M^* M$.
+iv. $(M^* M)'=M^* M$.
 :::
 
 :::{.proposition #MoorPenrose-properties name="Properties of the Moore-Penrose inverse"}
 
 * If $M$ is invertible then $M^* = M^{-1}$.
 * The pseudo-inverse of a zero matrix is its transpose.
-*\item* The pseudo-inverse of the pseudo-inverse is the original matrix.
+* The pseudo-inverse of the pseudo-inverse is the original matrix.
 :::
 
 :::{.definition #idempotent name="Idempotent matrix"}
@@ -162,7 +162,7 @@ The solution of the following optimisation problem:
 \underset{\boldsymbol\beta}{\min} && || \bv{y} - \bv{X}\boldsymbol\beta ||^2 \\
 && \mbox{subject to } \bv{R}\boldsymbol\beta = \bv{q}
 \end{eqnarray*}
-is given by:
+is given, when $\bv X$ has full column rank and $\bv R$ has full row rank, by:
 $$
 \boxed{\boldsymbol\beta^r = \boldsymbol\beta_0 - (\bv{X}'\bv{X})^{-1} \bv{R}'\{\bv{R}(\bv{X}'\bv{X})^{-1}\bv{R}'\}^{-1}(\bv{R}\boldsymbol\beta_0 - \bv{q}),}
 $$
@@ -175,7 +175,7 @@ See for instance [Jackman, 2007](http://jackman.stanford.edu/classes/350B/07/fte
 
 
 :::{.proposition #inversepartitioned name="Inverse of a partitioned matrix"}
-We have:
+When the full matrix and both diagonal blocks are invertible,
 \begin{eqnarray*}
 &&\left[ \begin{array}{cc} \bv{A}_{11} & \bv{A}_{12} \\ \bv{A}_{21} & \bv{A}_{22} \end{array}\right]^{-1} = \\
 &&\left[ \begin{array}{cc} (\bv{A}_{11} - \bv{A}_{12}\bv{A}_{22}^{-1}\bv{A}_{21})^{-1} & - \bv{A}_{11}^{-1}\bv{A}_{12}(\bv{A}_{22} - \bv{A}_{21}\bv{A}_{11}^{-1}\bv{A}_{12})^{-1} \\
@@ -243,7 +243,7 @@ The following results collect moment identities, standard distributions, and mod
 ### Moments and statistics
 
 :::{.definition #partialcorrel name="Partial correlation"}
-The **partial correlation** between $y$ and $z$, controlling for some variables $\bv{X}$ is the sample correlation between $y^*$ and $z^*$, where the latter two variables are the residuals in regressions of $y$ on $\bv{X}$ and of $z$ on $\bv{X}$, respectively.
+The **partial correlation** between $y$ and $z$, controlling for some variables $\bv{X}$ is the sample correlation between $y^*$ and $z^*$, where the latter two variables are the residuals in regressions of $y$ on $\bv{X}$ and of $z$ on $\bv{X}$, respectively. The controls include an intercept, and both residual vectors are assumed to have positive variance.
 
 This correlation is denoted by $r_{yz}^\bv{X}$. By definition, we have:
 \begin{equation}
@@ -314,7 +314,7 @@ i. $I(f,f^*) \ge 0$
 ii. $I(f,f^*) = 0$ iff $f \equiv f^*$.
 :::
 :::{.proof}
-$x \rightarrow -\log(x)$ is a convex function. Therefore $\mathbb{E}^*(-\log f(Y)/f^*(Y)) \ge -\log \mathbb{E}^*(f(Y)/f^*(Y)) = 0$ (proves (i)). Since $x \rightarrow -\log(x)$ is strictly convex, equality in (i) holds if and only if $f(Y)/f^*(Y)$ is constant (proves (ii)).
+$x \rightarrow -\log(x)$ is a convex function. Over $A=\{y:f^*(y)>0\}$, Jensen's inequality gives $I(f,f^*)\ge -\log\int_A f(y)\,dy\ge0$. If $f$ vanishes with positive $f^*$-probability, the discrepancy is infinite. Equality requires both that $f/f^*$ be constant almost surely under $f^*$ and that $\int_A f(y)\,dy=1$. The constant is then one, so the two densities coincide almost everywhere.
 :::
 
 
@@ -379,7 +379,7 @@ It remains to note that $Y'Y=X'PD^{-1}P'X=X'\mathbb{V}ar(X)^{-1}X$ to conclude.
 :::{.definition #GEVdistri name="Generalized Extreme Value (GEV) distribution"}
 The vector of disturbances $\boldsymbol\varepsilon=[\varepsilon_{1,1},\dots,\varepsilon_{1,K_1},\dots,\varepsilon_{J,1},\dots,\varepsilon_{J,K_J}]'$ follows the Generalized Extreme Value (GEV) distribution if its c.d.f. is:
 $$
-F(\boldsymbol\varepsilon,\boldsymbol\rho) = \exp(-G(e^{-\varepsilon_{1,1}},\dots,e^{-\varepsilon_{J,K_J}};\boldsymbol\rho))
+F(\boldsymbol\varepsilon,\boldsymbol\rho) = \exp(-G(e^{-\varepsilon_{1,1}},\dots,e^{-\varepsilon_{J,K_J}};\boldsymbol\rho)),\qquad 0<\rho_j\le1.
 $$
 with
 \begin{eqnarray*}
@@ -542,11 +542,11 @@ The properties of the characteristic function (see Def. \@ref(def:characteristic
 $$
 \phi_{\frac{1}{n}(X_1+\dots+X_n)}(u) = \prod_{i=1}^{n} \left(1 + i\frac{u}{n}\mu + o\left(\frac{u}{n}\right) \right) \rightarrow e^{iu\mu}.
 $$
-The facts that (a) $e^{iu\mu}$ is the characteristic function of the constant $\mu$ and (b) that a characteristic function uniquely characterises a distribution imply that the sample mean converges in distribution to the constant $\mu$, which further implies that it converges in probability to $\mu$.
+The limit $e^{iu\mu}$ is the characteristic function of the constant $\mu$. Lévy's continuity theorem gives convergence in distribution to $\mu$. Convergence in distribution to a constant implies convergence in probability.
 :::
 
 :::{.theorem #LindbergLevyCLTAppendix name="Lindeberg–Lévy central limit theorem, CLT"}
-If $x_n$ is an i.i.d. sequence of random variables with mean $\mu$ and variance $\sigma^2$ ($\in ]0,+\infty[$), then:
+If the $x_i$ form an i.i.d. sequence with mean $\mu$ and finite variance $\sigma^2>0$, then:
 $$
 \boxed{\sqrt{n} (\bar{x}_n - \mu) \overset{d}{\rightarrow} \mathcal{N}(0,\sigma^2), \quad \mbox{where} \quad \bar{x}_n = \frac{1}{n} \sum_{i=1}^{n} x_i.}
 $$
@@ -563,7 +563,7 @@ $$
 =\left[1-\frac{\sigma^2u^2}{2n}+o(n^{-1})\right]^n
 \longrightarrow \exp(-\sigma^2u^2/2).
 $$
-The limit is the characteristic function of $\mathcal N(0,\sigma^2)$, proving convergence in distribution.
+The limit is the characteristic function of $\mathcal N(0,\sigma^2)$. Lévy's continuity theorem gives the stated convergence.
 :::
 
 
@@ -607,7 +607,7 @@ Y_2
 \end{array}\right]
 \right),
 $$
-then
+with positive definite joint covariance, then
 $$
 Y_{2}|Y_{1} \sim \mathcal{N}
 \left(
@@ -625,11 +625,11 @@ $$
 
 
 :::{.proposition #truncated name="Truncated distributions"}
-If $X$ is a random variable distributed according to some p.d.f. $f$, with c.d.f. $F$, with infinite support. Then the p.d.f. of $X|a \le X < b$ is
+If $X$ has density $f$ and c.d.f. $F$, the density conditional on $a\le X<b$ is
 $$
 g(x) = \frac{f(x)}{F(b)-F(a)}\mathbb{I}_{\{a \le x < b\}},
 $$
-for any $a<b$.
+for any $a<b$ with $F(b)>F(a)$.
 
 In particular, for a Gaussian variable $X \sim \mathcal{N}(\mu,\sigma^2)$, we have
 $$
@@ -704,31 +704,16 @@ $$
 
 The properties of the Kullback information measure (see Prop. \@ref(prp:Kullback-properties)), together with the identifiability assumption (ii), imply that the solution to the limit problem is unique and equal to $\boldsymbol\theta_0$.
 
-Consider a random-vector sequence $\boldsymbol\theta$ that converges to $\boldsymbol\theta_0$. A Taylor expansion of the score around $\boldsymbol\theta_0$ gives
+Write $\ell_n$ for the sample log-likelihood and let $\hat{\boldsymbol\theta}$ denote the MLE. With probability tending to one the maximizer is interior and the line segment from $\boldsymbol\theta_0$ to $\hat{\boldsymbol\theta}$ lies in the differentiability neighborhood. The integral expansion of the score gives
 $$
-\frac{\partial \log \mathcal{L}(\boldsymbol\theta;\bv{y})}{\partial \boldsymbol\theta} = \frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} + \frac{\partial^2 \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta \partial \boldsymbol\theta'}(\boldsymbol\theta - \boldsymbol\theta_0) + o_p(\boldsymbol\theta - \boldsymbol\theta_0)
+\begin{aligned}
+0&=n^{-1/2}\nabla\ell_n(\boldsymbol\theta_0)+B_n\sqrt n(\hat{\boldsymbol\theta}-\boldsymbol\theta_0),\\
+B_n&=\int_0^1 n^{-1}\nabla^2\ell_n\!\left(\boldsymbol\theta_0+u(\hat{\boldsymbol\theta}-\boldsymbol\theta_0)\right)\,du.
+\end{aligned}
 $$
+By consistency and the local uniform Hessian law of large numbers, $B_n\overset p\longrightarrow-\mathcal I_Y(\boldsymbol\theta_0)$. The score at the true parameter has mean zero and covariance $\mathcal I_Y(\boldsymbol\theta_0)$ per observation. The multivariate CLT therefore gives $n^{-1/2}\nabla\ell_n(\boldsymbol\theta_0)\overset d\longrightarrow\mathcal N(\bv{0},\mathcal I_Y(\boldsymbol\theta_0))$. Slutsky's theorem yields (b) and the limiting variance attains the regular information bound in (c).
 
-$\boldsymbol\theta_{MLE}$ converges to $\boldsymbol\theta_0$ and satisfies the likelihood equation $\frac{\partial \log \mathcal{L}(\boldsymbol\theta;\bv{y})}{\partial \boldsymbol\theta} = \bv{0}$. Therefore:
-$$
-\frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} \approx - \frac{\partial^2 \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta \partial \boldsymbol\theta'}(\boldsymbol\theta_{MLE} - \boldsymbol\theta_0),
-$$
-or equivalently:
-$$
-\frac{1}{\sqrt{n}} \frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} \approx
-\left(- \frac{1}{n} \sum_{i=1}^n \frac{\partial^2 \log f(y_i;\boldsymbol\theta_0)}{\partial \boldsymbol\theta \partial \boldsymbol\theta'} \right)\sqrt{n}(\boldsymbol\theta_{MLE} - \boldsymbol\theta_0),
-$$
-
-By the law of large numbers, we have: $\left(- \frac{1}{n} \sum_{i=1}^n \frac{\partial^2 \log f(y_i;\boldsymbol\theta_0)}{\partial \boldsymbol\theta \partial \boldsymbol\theta'} \right) \overset{}\rightarrow \frac{1}{n} \bv{I}(\boldsymbol\theta_0) = \mathcal{I}_Y(\boldsymbol\theta_0)$.
-
-Besides, we have:
-\begin{eqnarray*}
-\frac{1}{\sqrt{n}} \frac{\partial \log \mathcal{L}(\boldsymbol\theta_0;\bv{y})}{\partial \boldsymbol\theta} &=& \sqrt{n} \left( \frac{1}{n} \sum_i \frac{\partial \log f(y_i;\boldsymbol\theta_0)}{\partial \boldsymbol\theta} \right) \\
-&=& \sqrt{n} \left( \frac{1}{n} \sum_i \left\{ \frac{\partial \log f(y_i;\boldsymbol\theta_0)}{\partial \boldsymbol\theta} - \mathbb{E}_{\boldsymbol\theta_0} \frac{\partial \log f(Y_i;\boldsymbol\theta_0)}{\partial \boldsymbol\theta} \right\} \right)
-\end{eqnarray*}
-which converges to $\mathcal{N}(0,\mathcal{I}_Y(\boldsymbol\theta_0))$ by the CLT.
-
-Collecting the preceding results leads to (b). The fact that $\boldsymbol\theta_{MLE}$ achieves the FDCR bound proves (c).
+For (d), the supremum of the likelihood over all parameter values with $g(\boldsymbol\theta)=g(\hat{\boldsymbol\theta})$ includes the global maximizer. Hence that value of $g$ maximizes the induced likelihood.
 :::
 
 **Proof of Proposition \@ref(prp:Walddistri)**
@@ -901,49 +886,18 @@ which gives the result.
 **Proof of Eq. \@ref(eq:TCL2)**
 
 :::{.proof}
-We have:
-\begin{eqnarray*}
-&&T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right]\\
-&=& T\mathbb{E}\left[\left(\frac{1}{T}\sum_{t=1}^T(y_t - \mu)\right)^2\right] = \frac{1}{T} \mathbb{E}\left[\sum_{t=1}^T(y_t - \mu)^2+2\sum_{s<t\le T}(y_t - \mu)(y_s - \mu)\right]\\
-&=& \gamma_0 +\frac{2}{T}\left(\sum_{t=2}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-1} - \mu)\right]\right) +\frac{2}{T}\left(\sum_{t=3}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-2} - \mu)\right]\right) + \dots \\
-&&+ \frac{2}{T}\left(\sum_{t=T-1}^{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-2)} - \mu)\right]\right) + \frac{2}{T}\mathbb{E}\left[(y_t - \mu)(y_{t-(T-1)} - \mu)\right]\\
-&=&  \gamma_0 + 2 \frac{T-1}{T}\gamma_1 + \dots + 2 \frac{1}{T}\gamma_{T-1} .
-\end{eqnarray*}
-Therefore:
-\begin{eqnarray*}
-&& T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j \\
-&=& - 2\frac{1}{T}\gamma_1 - 2\frac{2}{T}\gamma_2 - \dots - 2\frac{T-1}{T}\gamma_{T-1} - 2\gamma_T - 2 \gamma_{T+1} + \dots
-\end{eqnarray*}
-And then:
-\begin{eqnarray*}
-&& \left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\\
-&\le& 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
-\end{eqnarray*}
-
-For any $q \le T$, we have:
-\begin{eqnarray*}
-\left|T\mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right| &\le& 2\frac{1}{T}|\gamma_1| + 2\frac{2}{T}|\gamma_2| + \dots + 2\frac{q-1}{T}|\gamma_{q-1}| +2\frac{q}{T}|\gamma_q| +\\
-&&2\frac{q+1}{T}|\gamma_{q+1}| + \dots  + 2\frac{T-1}{T}|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots\\
-&\le& \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q-1)|\gamma_{q-1}| +q|\gamma_q|\right) +\\
-&&2|\gamma_{q+1}| + \dots  + 2|\gamma_{T-1}| + 2|\gamma_T| + 2 |\gamma_{T+1}| + \dots
-\end{eqnarray*}
-
-Consider $\varepsilon > 0$. The fact that the autocovariances are absolutely summable implies that there exists $q_0$ such that (Cauchy criterion, Theorem \@ref(thm:cauchycritstatic)):
+By covariance stationarity, there are $T$ diagonal terms equal to $\gamma_0$ and $2(T-j)$ terms equal to $\gamma_j$ for each lag $1\le j<T$. Thus
 $$
-2|\gamma_{q_0+1}|+2|\gamma_{q_0+2}|+2|\gamma_{q_0+3}|+\dots < \varepsilon/2.
+T\mathbb E[(\bar y_T-\mu)^2]
+=\frac{1}{T}\sum_{s,t=1}^T\gamma_{t-s}
+=\gamma_0+2\sum_{j=1}^{T-1}(1-j/T)\gamma_j.
 $$
-Then, if $T > q_0$, it comes that:
+Fix an integer $q<T$. Subtracting $\gamma_0+2\sum_{j\ge1}\gamma_j$ and bounding the absolute difference gives
 $$
-\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) + \varepsilon/2.
+\left|T\mathbb E[(\bar y_T-\mu)^2]-\sum_{j=-\infty}^{\infty}\gamma_j\right|
+\le \frac{2}{T}\sum_{j=1}^q j|\gamma_j|+2\sum_{j>q}|\gamma_j|.
 $$
-If $T \ge 2\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right)/(\varepsilon/2)$ ($= f(q_0)$, say) then
-$$
-\frac{2}{T}\left(|\gamma_1| + 2|\gamma_2| + \dots + (q_0-1)|\gamma_{q_0-1}| +q_0|\gamma_{q_0}|\right) \le \varepsilon/2.
-$$
-Then, if $T>f(q_0)$ and $T>q_0$, i.e. if $T>\max(f(q_0),q_0)$, we have:
-$$
-\left|T \mathbb{E}\left[(\bar{y}_T - \mu)^2\right] - \sum_{j=-\infty}^{+\infty} \gamma_j\right|\le \varepsilon.
-$$
+By absolute summability, choose $q$ so that the tail term is below $\varepsilon/2$. For this fixed $q$, the first term is also below $\varepsilon/2$ for all sufficiently large $T$. This proves the claimed limit.
 :::
 
 **Proof of Proposition \@ref(prp:smallestMSE)**
@@ -973,10 +927,10 @@ This implies that $\mathbb{E}([y_{t+1} - y^*_{t+1}]^2)$ is always larger than $\
 
 **Gaussian multivariate regression: likelihood derivation**
 
-For $y_t=\Pi'x_t+\varepsilon_t$ with independent Gaussian errors of positive definite covariance $\Omega$ and a full-rank regressor matrix, the conditional maximum-likelihood estimator of $\Pi$ equals equation-by-equation OLS. The covariance estimator is the residual cross-product matrix divided by the number of observations. The derivation follows.
+For $y_t=\Pi'x_t+\varepsilon_t$, suppose the errors are independent Gaussian with positive definite covariance $\Omega$ conditional on the full regressor matrix. With full column rank, the conditional maximum-likelihood estimate of $\Pi$ is obtained by equation-by-equation OLS. An interior covariance estimate exists when the OLS residual cross-product matrix is positive definite. It is that matrix divided by the number of observations.
 
 :::{.proof}
-Using Proposition \@ref(prp:pdfMultivarGaussian), we obtain that, conditionally on $x_1$, the log-likelihood is given by
+Using Proposition \@ref(prp:pdfMultivarGaussian), we obtain that, conditional on all regressors, the log-likelihood is given by
 \begin{eqnarray*}
 \log\mathcal{L}(Y_{T};\theta) & = & -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right|\\
 &  & -\frac{1}{2}\sum_{t=1}^{T}\left[\left(y_{t}-\Pi'x_{t}\right)'\Omega^{-1}\left(y_{t}-\Pi'x_{t}\right)\right].

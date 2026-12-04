@@ -13,7 +13,7 @@ Consider
 $$
 y_{it}=\rho y_{i,t-1}+\alpha_i+\varepsilon_{it},
 $$
-where $\varepsilon_{it}$ has mean zero, variance $\sigma^2$, and is serially uncorrelated. Initial conditions are independent of future innovations.
+where $\varepsilon_{it}$ has mean zero, variance $\sigma^2$, and is serially uncorrelated. Assume positive innovation variance, independent and identically distributed entities, and finite second moments. Within each entity, innovations are orthogonal to the individual effect and the initial outcome.
 
 1. First-difference the model to remove $\alpha_i$.
 2. Show that $\Delta y_{i,t-1}$ is correlated with $\Delta\varepsilon_{it}$. In particular, compute $\mathbb{C}ov(\varepsilon_{i,t-1},\varepsilon_{it}-\varepsilon_{i,t-1})$.

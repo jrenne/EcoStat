@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-04" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -404,7 +404,7 @@ S = Asy.\mathbb{V}ar\left(\sqrt{n}g(\underline{y_n};\boldsymbol\theta_0)\right).
 \]</span>
 In this case, <span class="math inline">\(W_n\)</span> is said to be the <em>optimal weighting matrix</em>.</p>
 <p>As in generalized least squares (Section <a href="ChapterLS.html#GLS">4.6.2</a>), weighting uses the full covariance matrix, accounting for both different moment variances and correlations between moments.</p>
-<p>If <span class="math inline">\(h(y_i;\boldsymbol\theta_0)\)</span> is not correlated to <span class="math inline">\(h(y_j;\boldsymbol\theta_0)\)</span>, for <span class="math inline">\(i \ne j\)</span>, then we have:
+<p>If the moment contributions have a common covariance and <span class="math inline">\(h(y_i;\boldsymbol\theta_0)\)</span> is not correlated to <span class="math inline">\(h(y_j;\boldsymbol\theta_0)\)</span>, for <span class="math inline">\(i \ne j\)</span>, then we have:
 <span class="math display">\[
 S = \mathbb{V}ar(h(y_i;\boldsymbol\theta_0)),
 \]</span>
@@ -429,7 +429,7 @@ then <span class="math inline">\(S\)</span> can be estimated using the <span cla
 </div>
 <div id="asymptotic-distribution-of-the-gmm-estimator" class="section level3 hasAnchor" number="6.1.2">
 <h3><span class="header-section-number">6.1.2</span> Asymptotic distribution of the GMM estimator<a href="estimation-methods.html#asymptotic-distribution-of-the-gmm-estimator" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Under identification and the moment central limit theorem, with a consistent optimal weighting matrix, we have:
+<p>Under identification, smoothness and the moment central limit theorem, suppose <span class="math inline">\(D\)</span> has full column rank and <span class="math inline">\(S\)</span> is positive definite. With a consistent optimal weighting matrix, we have:
 <span class="math display" id="eq:asymptGMM">\[\begin{equation}
 \boxed{\sqrt{n}(\hat{\boldsymbol\theta}_n - \boldsymbol\theta_0) \overset{d}{\rightarrow} \mathcal{N}(0,V),}\tag{6.3}
 \end{equation}\]</span>
@@ -455,7 +455,7 @@ It simplifies to <span class="math inline">\((D&#39;S^{-1}D)^{-1}\)</span> when 
 <div id="overidentif" class="section level3 hasAnchor" number="6.1.3">
 <h3><span class="header-section-number">6.1.3</span> Testing hypotheses in the GMM framework<a href="estimation-methods.html#overidentif" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>A first important test is the one concerning the validity of the moment restrictions (Sargan-Hansen test; <span class="citation">Sargan (<a href="#ref-Sargan_1958">1958</a>)</span> and <span class="citation">Hansen (<a href="#ref-Hansen_1982">1982</a>)</span>). Assume that the number of restrictions imposed is larger than the number of parameters to estimate (<span class="math inline">\(r&gt;K\)</span>). In this case, the restrictions are said to be overidentifying.</p>
-<p>Under correct moment specification and a moment central limit theorem, we asymptotically have:
+<p>Under the rank, covariance and moment central-limit conditions above and correct moment specification, we have:
 <span class="math display">\[
 \sqrt{n}g(\underline{y_n};{\boldsymbol\theta}_0)  \overset{a}{\sim} \mathcal{N}(0,S).
 \]</span>
@@ -463,15 +463,18 @@ As a result, it comes that:
 <span class="math display" id="eq:HansenSargan">\[\begin{equation}
 J_n = n\,g(\underline{y_n};\hat{\boldsymbol\theta}_n)&#39;\hat S_n^{-1}g(\underline{y_n};\hat{\boldsymbol\theta}_n) \tag{6.5}
 \end{equation}\]</span>
-asymptotically follows a <span class="math inline">\(\chi^2\)</span> distribution when evaluated at an optimally weighted GMM estimate. The number of degrees of freedom is equal to <span class="math inline">\(r-K\)</span>. (Note that, for <span class="math inline">\(r=K\)</span>, we have, as expected, <span class="math inline">\(J=0\)</span>.) That is, asymptotically:
+asymptotically follows a <span class="math inline">\(\chi^2\)</span> distribution when evaluated at an optimally weighted GMM estimate. The number of degrees of freedom is equal to <span class="math inline">\(r-K\)</span>. (If <span class="math inline">\(r=K\)</span> and the sample moment equations have a solution, then <span class="math inline">\(J_n=0\)</span>.) That is, asymptotically:
 <span class="math display">\[
 J_n \sim \chi^2(r-K).
 \]</span>
-The GMM framework also supports tests of parameter restrictions. Equation <a href="estimation-methods.html#eq:asymptGMM">(6.3)</a> leads directly to Wald tests (see Eq. <a href="ChapterLS.html#eq:W1">(4.13)</a> in Section <a href="ChapterLS.html#Ftest">4.2.5</a>). A criterion-difference test provides an analogue of the likelihood-ratio test in Definition <a href="estimation-methods.html#def:LR">6.8</a>. Consider an unrestricted model and a version imposing <span class="math inline">\(k\)</span> restrictions. If both use the same moment conditions and the same weighting matrix, chosen as the estimated inverse long-run moment covariance from the unrestricted fit, then
+The GMM framework also supports tests of parameter restrictions. Equation <a href="estimation-methods.html#eq:asymptGMM">(6.3)</a> leads directly to Wald tests (see Eq. <a href="ChapterLS.html#eq:W1">(4.13)</a> in Section <a href="ChapterLS.html#Ftest">4.2.5</a>). A criterion-difference test provides an analogue of the likelihood-ratio test in Definition <a href="estimation-methods.html#def:LR">6.8</a>. Consider an unrestricted model and a version imposing <span class="math inline">\(k\)</span> restrictions. If both use the same moment conditions and the same weighting matrix, chosen as the estimated inverse long-run moment covariance from the unrestricted fit, then, under the null and the regularity conditions above with <span class="math inline">\(k\)</span> locally independent restrictions,
 <span class="math display">\[
 n\left[Q_n(\hat{{\boldsymbol\theta}}^*_n)-Q_n(\hat{{\boldsymbol\theta}}_n)\right]\overset{d}{\rightarrow}\chi^2(k),
 \]</span>
 where <span class="math inline">\(Q_n(\boldsymbol\theta)=g(\underline{y_n};\boldsymbol\theta)&#39;W_n g(\underline{y_n};\boldsymbol\theta)\)</span> and <span class="math inline">\(\hat{{\boldsymbol\theta}}^*_n\)</span> is the constrained estimate of <span class="math inline">\({\boldsymbol\theta}_0\)</span>.</p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="estimation-methods.html#exr:estimation-gmm-moments">6.8</a> asks you to construct a GMM estimator, then add a moment condition and interpret the overidentification test.</p>
+</div>
 </div>
 <div id="application-wind-prices-and-swiss-hydropower" class="section level3 hasAnchor" number="6.1.4">
 <h3><span class="header-section-number">6.1.4</span> Application: wind, prices and Swiss hydropower<a href="estimation-methods.html#application-wind-prices-and-swiss-hydropower" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -792,15 +795,15 @@ f(\cdot;\boldsymbol\theta^*)\not\equiv f(\cdot;\boldsymbol\theta).
 \end{equation}\]</span></p>
 </div>
 <div class="hypothesis">
-<p><span id="hyp:MLEregularity" class="hypothesis"><strong>Hypothesis 6.1  (Regularity assumptions) </strong></span>We have:</p>
+<p><span id="hyp:MLEregularity" class="hypothesis"><strong>Hypothesis 6.1  (Regularity assumptions) </strong></span>For i.i.d. observations from the specified model, assume:</p>
 <ol style="list-style-type: lower-roman">
 <li><span class="math inline">\(\boldsymbol\theta \in \Theta\)</span>, where <span class="math inline">\(\Theta\)</span> is compact and <span class="math inline">\(\boldsymbol\theta_0\)</span> lies in its interior.</li>
 <li><span class="math inline">\(\boldsymbol\theta_0\)</span> is identified.</li>
 <li>The log-likelihood function is continuous in <span class="math inline">\(\boldsymbol\theta\)</span>.</li>
 <li><span class="math inline">\(\mathbb{E}_{\boldsymbol\theta_0}(\log f(Y;\boldsymbol\theta))\)</span> exists.</li>
 <li>The log-likelihood function is such that <span class="math inline">\((1/n)\log\mathcal{L}(\boldsymbol\theta;\mathbf{y})\)</span> converges almost surely to <span class="math inline">\(\mathbb{E}_{\boldsymbol\theta_0}(\log f(Y;\boldsymbol\theta))\)</span>, uniformly in <span class="math inline">\(\boldsymbol\theta \in \Theta\)</span>.</li>
-<li>The log-likelihood function is twice continuously differentiable in an open neighborhood of <span class="math inline">\(\boldsymbol\theta_0\)</span>.</li>
-<li>The matrix <span class="math inline">\(\mathbf{I}(\boldsymbol\theta_0) = - \mathbb{E}_0 \left( \frac{\partial^2 \log \mathcal{L}(\boldsymbol\theta;\mathbf{y})}{\partial \boldsymbol\theta \partial \boldsymbol\theta&#39;}\right)\)</span> —the Fisher Information matrix— exists and is nonsingular.</li>
+<li>The log density is twice continuously differentiable in a neighborhood of <span class="math inline">\(\boldsymbol\theta_0\)</span>. Its Hessian is bounded there by an integrable envelope, so the normalized sample Hessian satisfies a local uniform law of large numbers.</li>
+<li>The score identities of Propositions <a href="estimation-methods.html#prp:score-expectation">6.1</a> and <a href="estimation-methods.html#prp:information-equality">6.2</a> apply, and the per-observation information matrix <span class="math inline">\(\mathcal{I}_Y(\boldsymbol\theta_0)\)</span> is finite and positive definite.</li>
 </ol>
 </div>
 <div class="proposition">
@@ -812,7 +815,7 @@ f(\cdot;\boldsymbol\theta^*)\not\equiv f(\cdot;\boldsymbol\theta).
 \boxed{\sqrt{n}(\boldsymbol\theta_{MLE} - \boldsymbol\theta_{0}) \overset{d}{\rightarrow} \mathcal{N}(0,\mathcal{I}_Y(\boldsymbol\theta_0)^{-1}).} \tag{6.7}
 \end{equation}\]</span></li>
 <li><strong>Asymptotically efficient</strong>: under the correctly specified regular model, it attains the inverse-information asymptotic variance bound among regular estimators.</li>
-<li><strong>Invariant</strong>: The MLE of <span class="math inline">\(g(\boldsymbol\theta_0)\)</span> is <span class="math inline">\(g(\boldsymbol\theta_{MLE})\)</span> if <span class="math inline">\(g\)</span> is a continuous and continuously differentiable function.</li>
+<li><strong>Invariant</strong>: If <span class="math inline">\(\boldsymbol\theta_{MLE}\)</span> maximizes the likelihood, then <span class="math inline">\(g(\boldsymbol\theta_{MLE})\)</span> maximizes the induced likelihood for <span class="math inline">\(g(\boldsymbol\theta)\)</span>, defined by taking the supremum over parameter values with the same <span class="math inline">\(g(\boldsymbol\theta)\)</span>.</li>
 </ol>
 </div>
 <div class="proof">
@@ -834,6 +837,9 @@ A direct (analytical) evaluation of this expectation is often out of reach. It c
 <span class="math display" id="eq:III3">\[\begin{equation}
 \hat{\mathbf{I}}_3^{-1} = \hat{\mathbf{I}}_1^{-1} \hat{\mathbf{I}}_2 \hat{\mathbf{I}}_1^{-1}.\tag{6.10}
 \end{equation}\]</span></p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercises <a href="estimation-methods.html#exr:estimation-mle-exponential">6.1</a>, <a href="estimation-methods.html#exr:estimation-mle-poisson">6.2</a>, and <a href="estimation-methods.html#exr:estimation-mle-normal">6.3</a> take you from the sampling distribution to the likelihood, the estimator, and its uncertainty.</p>
+</div>
 </div>
 <div id="mle-in-practice" class="section level3 hasAnchor" number="6.2.3">
 <h3><span class="header-section-number">6.2.3</span> MLE in practice<a href="estimation-methods.html#mle-in-practice" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -846,6 +852,9 @@ A direct (analytical) evaluation of this expectation is often out of reach. It c
 <li>Transform both estimates and uncertainty when reporting parameters on a different scale.</li>
 </ol>
 <p>The next example carries out these steps with one probability. It also shows why an inverse Hessian must be interpreted in the parameterization used by the optimizer.</p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="estimation-methods.html#exr:estimation-gdp-crises">6.4</a> asks you to construct a likelihood with an unobserved crisis indicator and use its curvature to make inference.</p>
+</div>
 </div>
 <div id="application-a-default-payment-probability" class="section level3 hasAnchor" number="6.2.4">
 <h3><span class="header-section-number">6.2.4</span> Application: a default-payment probability<a href="estimation-methods.html#application-a-default-payment-probability" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1106,6 +1115,9 @@ LR
 </div>
 <p>All three reject the 20% benchmark under this sampling model. Their finite-sample values differ; asymptotic equivalence is a statement under the null, not an identity for every dataset or alternative. The estimated discrepancy is <strong>2.12 percentage points</strong>. The tests assess its compatibility with the benchmark; practical relevance still depends on the question being asked.</p>
 </div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercises <a href="estimation-methods.html#exr:estimation-ols-versus-mle">6.5</a> and <a href="estimation-methods.html#exr:estimation-ols-mle-numerical">6.6</a> compare OLS and maximum likelihood in the Gaussian linear model. Exercise <a href="estimation-methods.html#exr:estimation-mle-true-false">6.7</a> checks how to use the log-likelihood Hessian and interpret large-sample tests.</p>
+</div>
 </div>
 </div>
 <div id="bayesian" class="section level2 hasAnchor" number="6.3">
@@ -1232,15 +1244,19 @@ Figure 6.3: Prior and posterior for the default-payment probability. The horizon
 </details>
 <p>This conjugate model gives an exact posterior. It therefore also supplies a useful benchmark for checking a simulation algorithm.</p>
 </div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="estimation-methods.html#exr:estimation-bayesian-normal-mean">6.9</a> derives a posterior distribution for a normal mean and examines how the prior and the sample influence it.</p>
+</div>
 </div>
 <div id="markov-chain-monte-carlo" class="section level3 hasAnchor" number="6.3.2">
 <h3><span class="header-section-number">6.3.2</span> Markov chain Monte Carlo<a href="estimation-methods.html#markov-chain-monte-carlo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>When the posterior cannot be integrated analytically, MCMC generates dependent draws whose long-run distribution is the posterior. We can then approximate posterior means, quantiles and other summaries from those draws.</p>
 <div class="definition">
-<p><span id="def:MC" class="definition"><strong>Definition 6.9  (Markov Chain) </strong></span>A sequence <span class="math inline">\(\{z_i\}\)</span> is a first-order Markov chain if
+<p><span id="def:MC" class="definition"><strong>Definition 6.9  (Markov Chain) </strong></span>A sequence <span class="math inline">\(\{z_i\}\)</span> is a first-order Markov chain if, for every measurable set <span class="math inline">\(A\)</span>,
 <span class="math display">\[
-f(z_i\mid z_{i-1},z_{i-2},\ldots)=f(z_i\mid z_{i-1}).
-\]</span></p>
+\mathbb P(z_i\in A\mid z_{i-1},z_{i-2},\ldots)=\mathbb P(z_i\in A\mid z_{i-1})
+\]</span>
+almost surely. This includes transitions with a positive probability of staying at the current value.</p>
 </div>
 <p>Let <span class="math inline">\(\widetilde\pi(\boldsymbol\theta)=\mathcal L(\boldsymbol\theta;\mathbf{y})\pi_0(\boldsymbol\theta)\)</span> be an unnormalized posterior density. The <strong>Metropolis–Hastings algorithm</strong> starts at a value with positive target density and repeats:</p>
 <ol style="list-style-type: decimal">
@@ -1450,7 +1466,7 @@ Figure 6.4: Checking Metropolis–Hastings against a known posterior. Left: the 
 </div>
 <div id="estimation-exercises" class="section level2 hasAnchor" number="6.5">
 <h2><span class="header-section-number">6.5</span> Exercises<a href="estimation-methods.html#estimation-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.</p>
+<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.</p>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:estimation-mle-exponential" class="exercise"><strong>Exercise 6.1  (Maximum likelihood for an exponential distribution) </strong></span><strong>Standard | Analytical</strong><br />
@@ -1481,7 +1497,7 @@ Review Section <a href="estimation-methods.html#secMLE">6.2</a>.</p>
 <p><span id="exr:estimation-mle-normal" class="exercise"><strong>Exercise 6.3  (Maximum likelihood for a normal distribution) </strong></span><strong>Advanced | Analytical</strong><br />
 Review Section <a href="estimation-methods.html#secMLE">6.2</a>.</p>
 <p>Normal population: Let <span class="math inline">\(X_1,\dots,X_n\)</span> be i.i.d. <span class="math inline">\(\mathcal{N}(\mu,\sigma^2)\)</span> random variables, with density <span class="math display">\[f_X(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-\frac{1}{2\sigma^2} (x - \mu)^2},\]</span> where <span class="math inline">\(\mu \in \mathbb{R}\)</span>, <span class="math inline">\(\sigma &gt; 0\)</span>, and <span class="math inline">\(x \in \mathbb{R}\)</span>.<br />
-Answer the same questions as in the preceding exponential-distribution exercise.</p>
+Assume <span class="math inline">\(n\ge2\)</span> and the observed values are not all identical. Answer the same questions as in the exponential-distribution exercise.</p>
 </div>
 </div>
 <div class="exercisebox">
@@ -1490,8 +1506,8 @@ Answer the same questions as in the preceding exponential-distribution exercise.
 Review Section <a href="estimation-methods.html#secMLE">6.2</a>.</p>
 <p>We denote by <span class="math inline">\(y_t\)</span> the GDP growth rate of year <span class="math inline">\(t\)</span>. This growth rate is given by:</p>
 <p><span class="math display">\[y_t = \varepsilon_t - \gamma d_t,\]</span></p>
-<p>where the variables <span class="math inline">\(d_t\)</span> and <span class="math inline">\(\varepsilon_t\)</span> are independent. More precisely: (i) for <span class="math inline">\(s \neq t\)</span>, <span class="math inline">\(d_t\)</span> and <span class="math inline">\(d_s\)</span> are independent, as well as <span class="math inline">\(\varepsilon_t\)</span> and <span class="math inline">\(\varepsilon_s\)</span>, and (ii) for any <span class="math inline">\(t\)</span> and <span class="math inline">\(s\)</span>, <span class="math inline">\(d_t\)</span> and <span class="math inline">\(\varepsilon_s\)</span> are independent. The variable <span class="math inline">\(d_t\)</span> is a crisis indicator (with <span class="math inline">\(\gamma &gt; 0\)</span>).</p>
-<p>We assume that <span class="math inline">\(d_t \sim i.i.d.\mathcal{B}(p)\)</span>, where <span class="math inline">\(\mathcal{B}(p)\)</span> denotes a Bernoulli distribution with parameter <span class="math inline">\(p\)</span> and <span class="math inline">\(\varepsilon_t \sim i.i.d.\mathcal{N}(\mu,\sigma^2)\)</span>.</p>
+<p>where the pairs <span class="math inline">\((d_t,\varepsilon_t)\)</span> are i.i.d. across <span class="math inline">\(t\)</span> and <span class="math inline">\(d_t\)</span> and <span class="math inline">\(\varepsilon_t\)</span> are independent within each pair. The variable <span class="math inline">\(d_t\)</span> is a crisis indicator, with <span class="math inline">\(\gamma&gt;0\)</span> and <span class="math inline">\(0&lt;p&lt;1\)</span>.</p>
+<p>We assume that <span class="math inline">\(d_t \sim i.i.d.\mathcal{B}(p)\)</span>, where <span class="math inline">\(\mathcal{B}(p)\)</span> denotes a Bernoulli distribution with parameter <span class="math inline">\(p\)</span> and <span class="math inline">\(\varepsilon_t \sim i.i.d.\mathcal{N}(\mu,\sigma^2)\)</span> with <span class="math inline">\(\sigma^2&gt;0\)</span>.</p>
 <p>Our estimation sample is of length <span class="math inline">\(T\)</span>. We want to estimate <span class="math inline">\(\theta = [p, \gamma, \mu, \sigma^2]&#39;\)</span>. Crucially, we assume that the crisis variables <span class="math inline">\(d_t\)</span> are not observed; that is, we observe <span class="math inline">\(y_t\)</span> only.</p>
 <ol style="list-style-type: decimal">
 <li><p>Express the distribution of <span class="math inline">\(y_t\)</span> conditional to <span class="math inline">\(d_t = 0\)</span> (denoted by <span class="math inline">\(f(y_t|d_t = 0; \theta)\)</span>) and the distribution of <span class="math inline">\(y_t\)</span> conditional to <span class="math inline">\(d_t = 1\)</span> (denoted by <span class="math inline">\(f(y_t|d_t = 1; \theta)\)</span>).</p></li>
@@ -1517,7 +1533,7 @@ Review Section <a href="estimation-methods.html#secMLE">6.2</a>.</p>
 <div class="exercise">
 <p><span id="exr:estimation-ols-versus-mle" class="exercise"><strong>Exercise 6.5  (OLS and maximum likelihood) </strong></span><strong>Standard | Proof</strong><br />
 Review Section <a href="estimation-methods.html#secMLE">6.2</a>.</p>
-<p>Consider the linear model <span class="math display">\[y_i = \beta_1 x_{i,1} + \beta_2 x_{i,2} + \cdots + \beta_K x_{i,K} + \varepsilon_i = \mathbf{x}_i&#39; \boldsymbol{\beta} + \varepsilon_i, \quad i = 1, \dots, n,\]</span> and assume that Assumptions 4.1 to 4.5 of the course on linear regressions hold for this model. Let <span class="math inline">\(\mathbf{b}_{ML}\)</span> be the maximum-likelihood estimator of <span class="math inline">\(\boldsymbol{\beta}\)</span> and let <span class="math inline">\(\sigma^2_{ML}\)</span> be the ML estimator of <span class="math inline">\(\sigma^2\)</span>.</p>
+<p>Consider the linear model <span class="math display">\[y_i = \beta_1 x_{i,1} + \beta_2 x_{i,2} + \cdots + \beta_K x_{i,K} + \varepsilon_i = \mathbf{x}_i&#39; \boldsymbol{\beta} + \varepsilon_i, \quad i = 1, \dots, n,\]</span> and assume that Assumptions 4.1 to 4.5 of the course on linear regressions hold for this model, with <span class="math inline">\(n&gt;K\)</span> and <span class="math inline">\(K\)</span> fixed as <span class="math inline">\(n\)</span> increases. Let <span class="math inline">\(\mathbf{b}_{ML}\)</span> be the maximum-likelihood estimator of <span class="math inline">\(\boldsymbol{\beta}\)</span> and let <span class="math inline">\(\sigma^2_{ML}\)</span> be the ML estimator of <span class="math inline">\(\sigma^2\)</span>.</p>
 <ol style="list-style-type: decimal">
 <li><p>Show that <span class="math inline">\(\mathbf{b}_{ML} = \mathbf{b}\)</span>, where <span class="math inline">\(\mathbf{b}\)</span> is the OLS estimator of <span class="math inline">\(\boldsymbol{\beta}\)</span>.</p></li>
 <li><p>Compute <span class="math inline">\(\sigma^2_{ML}\)</span>.</p></li>
@@ -1588,15 +1604,15 @@ Review Section <a href="estimation-methods.html#secGMM">6.1</a>.</p>
 <li>Construct two moment conditions based on the mean and variance.</li>
 <li>Show that the exactly identified GMM estimator solves these sample moments and obtain explicit formulas for <span class="math inline">\(\hat\mu\)</span> and <span class="math inline">\(\hat v\)</span>.</li>
 <li>Does the weighting matrix affect this exactly identified estimator? Explain.</li>
-<li>Suppose the distribution is also assumed symmetric, so that <span class="math inline">\(\mathbb{E}[(Y_i-\mu)^3]=0\)</span>. Explain why the model is now overidentified.</li>
-<li>How many degrees of freedom does the corresponding overidentification test have, and what does rejection mean?</li>
+<li>Suppose the distribution is also symmetric with a finite sixth moment, so that <span class="math inline">\(\mathbb{E}[(Y_i-\mu)^3]=0\)</span>. Explain why the model is now overidentified.</li>
+<li>Assume the covariance matrix of the three moment contributions is nonsingular and the GMM weighting matrix is consistent for its inverse. How many degrees of freedom does the overidentification test have, and what does rejection mean?</li>
 </ol>
 </div>
 </div>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:estimation-bayesian-normal-mean" class="exercise"><strong>Exercise 6.9  (Bayesian updating for a normal mean) </strong></span><strong>Standard | Calculation</strong><br />
-Review Section <a href="estimation-methods.html#secMLE">6.2</a>.</p>
+Review Section <a href="estimation-methods.html#bayesian">6.3</a>.</p>
 <p>Conditional on <span class="math inline">\(\mu\)</span>, let <span class="math inline">\(Y_1,\dots,Y_n\)</span> be i.i.d. <span class="math inline">\(\mathcal{N}(\mu,\sigma^2)\)</span>, where <span class="math inline">\(\sigma^2\)</span> is known. The prior is <span class="math inline">\(\mu\sim\mathcal{N}(m_0,v_0)\)</span>.</p>
 <ol style="list-style-type: decimal">
 <li>Show that the posterior distribution is <span class="math inline">\(\mathcal{N}(m_n,v_n)\)</span>, where

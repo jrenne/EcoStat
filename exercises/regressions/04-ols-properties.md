@@ -26,7 +26,7 @@ Let $\mathbf{b}$ be the estimator of $\boldsymbol{\beta} = [\beta_1, \beta_2, \b
 
 6.  Explain how one can test the hypothesis that $\beta_2 = \beta_3 = 0$.
 
-7.  Suppose that $\lim_{n \to \infty} \frac{1}{n} \mathbf{X}'\mathbf{X} = \mathbf{Q}$ and that all $(y_i, x_{i,2}, x_{i,3})$ are independent across $i$. Which assumptions are needed to make $\mathbf{b}$ a consistent estimator for $\boldsymbol{\beta}$?
+7.  Suppose $\mathbf{X}'\mathbf{X}/n$ converges in probability to a positive definite matrix $\mathbf{Q}$ and the observations are i.i.d. with finite second moments. Which assumptions are needed to make $\mathbf{b}$ a consistent estimator for $\boldsymbol{\beta}$?
 
 8.  Suppose that $x_{i,2} = 2 + 3x_{i,3}$. What will happen if you try to estimate the linear model above?
 

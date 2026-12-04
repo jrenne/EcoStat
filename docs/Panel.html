@@ -23,7 +23,7 @@
 <meta name="author" content="Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-04" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -491,6 +491,9 @@ where
 <span class="math display">\[
 \bar{y}_i = \frac{1}{T} \sum_{t=1}^T y_{i,t}, \quad \bar{\varepsilon}_i = \frac{1}{T}\sum_{t=1}^T \varepsilon_{i,t} \quad \mbox{and} \quad \bar{\mathbf{x}}_i = \frac{1}{T}\sum_{t=1}^T \mathbf{x}_{i,t}.
 \]</span></p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="Panel.html#exr:panel-effects-true-false">5.2</a> checks what individual and time effects capture in a panel model.</p>
+</div>
 </div>
 <div id="panel-cases" class="section level2 hasAnchor" number="5.2">
 <h2><span class="header-section-number">5.2</span> Three standard cases<a href="Panel.html#panel-cases" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -735,6 +738,9 @@ Figure 5.2: Weekend minus weekday mean grid imports for each of the 60 meters, i
 </details>
 <p>Meter effects cannot identify coefficients on characteristics that never change within a meter, such as its recorded installation type. Conversely, <strong>daily</strong> date effects would absorb the weekend indicator, which is common to all meters on a given date. Month–year effects leave weekend–weekday variation within each month available for estimation.</p>
 <p>These are associations for the sampled installations, not a representative estimate for Swiss households. We return to uncertainty in Example <a href="Panel.html#exm:electricity-panel-inference">5.3</a>.</p>
+</div>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="Panel.html#exr:panel-fixed-effects">5.1</a> examines what happens when pooled OLS ignores individual effects and how the within transformation removes them.</p>
 </div>
 </div>
 <div id="RandomEffect" class="section level2 hasAnchor" number="5.4">
@@ -993,7 +999,7 @@ which correlates to the corresponding error, that is:
 <span class="math display">\[
 \tilde{\varepsilon}_{i,t} = \varepsilon_{i,t} - \frac{1}{T} \sum_{s=1}^{T} \varepsilon_{i,s}.
 \]</span></p>
-<p>The previous equation shows that the <em>within-group</em> estimator (LSDV) introduces all realizations of the <span class="math inline">\(\varepsilon_{i,t}\)</span> errors into the transformed error term (<span class="math inline">\(\tilde{\varepsilon}_{i,t}\)</span>). As a result, in large-<span class="math inline">\(n\)</span> fixed-<span class="math inline">\(T\)</span> panels, it is consistent only if all the right-hand-side variables of the regression are strictly exogenous (i.e., do not correlate to past, present, and future errors <span class="math inline">\(\varepsilon_{i,t}\)</span>).<a href="#fn8" class="footnote-ref" id="fnref8"><sup>8</sup></a> This is not the case when there are lags of <span class="math inline">\(y_{i,t}\)</span> on the right-hand side of the regression formula.</p>
+<p>The previous equation shows that the <em>within-group</em> estimator (LSDV) introduces all realizations of the <span class="math inline">\(\varepsilon_{i,t}\)</span> errors into the transformed error term (<span class="math inline">\(\tilde{\varepsilon}_{i,t}\)</span>). As a result, in large-<span class="math inline">\(n\)</span> fixed-<span class="math inline">\(T\)</span> panels, a sufficient condition for its consistency is strict exogeneity of all regressors, which requires a zero conditional mean for the errors given the full regressor history. This implies zero correlation with past, present, and future errors <span class="math inline">\(\varepsilon_{i,t}\)</span>.<a href="#fn8" class="footnote-ref" id="fnref8"><sup>8</sup></a> This is not the case when there are lags of <span class="math inline">\(y_{i,t}\)</span> on the right-hand side of the regression formula.</p>
 <div class="example">
 <p><span id="exm:panel-dynamic-simulation" class="example"><strong>Example 5.4  (Persistence in a short panel) </strong></span>Suppose <span class="math inline">\(y_{i,t}=\alpha_i+0.6y_{i,t-1}+\varepsilon_{i,t}\)</span>. We simulate 1,000 independent entities, eight transitions per entity, and independent standard-normal effects and innovations. Initial observations are drawn from the stationary distribution conditional on each effect: mean <span class="math inline">\(\alpha_i/(1-0.6)\)</span> and variance <span class="math inline">\(1/(1-0.6^2)\)</span>.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
@@ -1018,8 +1024,11 @@ which correlates to the corresponding error, that is:
 <span class="math display" id="eq:paneldynFisrtDiff">\[\begin{equation}
 \Delta y_{i,t} = \rho \Delta y_{i,t-1} + (\Delta \mathbf{x}_{i,t})&#39;\boldsymbol\beta + \Delta\varepsilon_{i,t}.\tag{5.9}
 \end{equation}\]</span>
-The OLS estimates of the parameters are biased because <span class="math inline">\(\varepsilon_{i,t-1}\)</span> —which is part of the error <span class="math inline">\(\Delta\varepsilon_{i,t}\)</span>— is correlated to <span class="math inline">\(y_{i,t-1}\)</span> —which is part of the “explanatory variable”, namely <span class="math inline">\(\Delta y_{i,t-1}\)</span>. But consistent estimates can be obtained using 2SLS with instrumental variables that are correlated with the endogenous regressor <span class="math inline">\(\Delta y_{i,t-1}\)</span> but orthogonal to <span class="math inline">\(\Delta\varepsilon_{i,t}\)</span>. If level innovations are serially uncorrelated and initial conditions are independent of future innovations, <span class="math inline">\(y_{i,t-2}\)</span> is orthogonal to <span class="math inline">\(\Delta\varepsilon_{i,t}\)</span>. It is useful as an instrument only if it also predicts <span class="math inline">\(\Delta y_{i,t-1}\)</span>. Valid instruments for the covariates require their own exogeneity assumptions. Note that this approach can be implemented only if there are at least 3 time observations per entity <span class="math inline">\(i\)</span>.</p>
-<p>If the explanatory variables <span class="math inline">\(\mathbf{x}_{i,t}\)</span> are predetermined, they may correlate with past errors but not with current or future errors; then <span class="math inline">\(\mathbf{x}_{i,t-1}\)</span> is a valid instrument for the differenced equation at date <span class="math inline">\(t\)</span>. If they are strictly exogenous, they are uncorrelated with <span class="math inline">\(\varepsilon_{i,s}\)</span> at every date <span class="math inline">\(s\)</span>, and contemporaneous <span class="math inline">\(\mathbf{x}_{i,t}\)</span> can also be used as instruments.</p>
+The OLS estimates of the parameters are biased because <span class="math inline">\(\varepsilon_{i,t-1}\)</span> —which is part of the error <span class="math inline">\(\Delta\varepsilon_{i,t}\)</span>— is correlated to <span class="math inline">\(y_{i,t-1}\)</span> —which is part of the “explanatory variable”, namely <span class="math inline">\(\Delta y_{i,t-1}\)</span>. But consistent estimates can be obtained using 2SLS with instrumental variables that are correlated with the endogenous regressor <span class="math inline">\(\Delta y_{i,t-1}\)</span> but orthogonal to <span class="math inline">\(\Delta\varepsilon_{i,t}\)</span>. If level innovations are serially uncorrelated and orthogonal to the individual effect and initial outcome, <span class="math inline">\(y_{i,t-2}\)</span> is orthogonal to <span class="math inline">\(\Delta\varepsilon_{i,t}\)</span>. It is useful as an instrument only if it also predicts <span class="math inline">\(\Delta y_{i,t-1}\)</span>. Valid instruments for the covariates require their own exogeneity assumptions. Note that this approach can be implemented only if there are at least 3 time observations per entity <span class="math inline">\(i\)</span>.</p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="Panel.html#exr:panel-dynamic-panel">5.4</a> asks you to derive the endogeneity induced by first differencing and assess a lagged outcome as an instrument.</p>
+</div>
+<p>Predetermined regressors may correlate with past errors. Their lagged values <span class="math inline">\(\mathbf{x}_{i,t-1}\)</span> are orthogonal to <span class="math inline">\(\Delta\varepsilon_{i,t}\)</span> because they are orthogonal to both errors in the difference. Strictly exogenous regressors also supply contemporaneous moments. The instrument set must satisfy the rank condition as well.</p>
 <p>Returning to Example <a href="Panel.html#exm:panel-dynamic-simulation">5.4</a>, first differencing removes <span class="math inline">\(\alpha_i\)</span>. We use the level two periods earlier to instrument the lagged change. There are seven usable differenced observations per entity.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="Panel.html#cb54-1" tabindex="-1"></a>dyn_differences <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
@@ -1290,6 +1299,9 @@ The two groups share the common time change <span class="math inline">\(\delta_1
 \]</span>
 where <span class="math inline">\(\Delta Y_{i,1}=Y_{i,1}-Y_{i,0}\)</span>. The first difference is over time; the second is between groups. The constant-effect model writes this as <span class="math inline">\(\beta_1\)</span>. With heterogeneous effects, the analogous two-period design identifies the average effect on the treated group under parallel trends and no anticipation.</p>
 <p>In practice, estimate the two-period DiD with a treated-group indicator, an after-period indicator, and their interaction. The interaction coefficient is the DiD estimate. Unit and time fixed effects give the equivalent formulation when the same entities are observed in both periods. Time-invariant controls do not replace unit effects, and controlling for variables changed by treatment can obscure the effect of interest.</p>
+<div class="practicebox">
+<p><strong>Practice:</strong> Exercise <a href="Panel.html#exr:panel-difference-in-differences">5.3</a> asks you to compute a DiD estimate from four group means and state the assumption that gives it a causal interpretation.</p>
+</div>
 </div>
 <div id="application-speed-cameras-and-injury-crashes-in-france" class="section level3 hasAnchor" number="5.6.4">
 <h3><span class="header-section-number">5.6.4</span> Application: speed cameras and injury crashes in France<a href="Panel.html#application-speed-cameras-and-injury-crashes-in-france" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1531,12 +1543,12 @@ Before vs earlier year
 </div>
 <div id="panel-exercises" class="section level2 hasAnchor" number="5.8">
 <h2><span class="header-section-number">5.8</span> Exercises<a href="Panel.html#panel-exercises" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions and are not included in this student edition.</p>
+<p>Attempt each question and explain your reasoning, including for true-or-false statements. <strong>Foundation</strong> exercises apply a result directly; <strong>Standard</strong> exercises require several steps or a short proof; <strong>Advanced</strong> exercises combine several results or require a longer derivation. Worked solutions and exercise-specific hints are reserved for teaching sessions.</p>
 <div class="exercisebox">
 <div class="exercise">
 <p><span id="exr:panel-fixed-effects" class="exercise"><strong>Exercise 5.1  (Fixed effects in a panel model) </strong></span><strong>Advanced | Analytical</strong><br />
 Review Section <a href="Panel.html#FixedEffect">5.3</a>.</p>
-<p>Consider the following panel regression model: <span class="math display">\[y_{i,t} = \beta x_{i,t} + \alpha_i + \varepsilon_{i,t}, \quad i \in \{1, \dots, n\}, \quad t \in \{1, \dots, T\},\]</span> where <span class="math inline">\(x_{i,t}\)</span> and <span class="math inline">\(\beta\)</span> are scalars, where the <span class="math inline">\(\varepsilon_{i,t}\)</span>’s are i.i.d. <span class="math inline">\(\mathcal{N}(0, \sigma^2)\)</span> and where <span class="math inline">\(\mathbb{E}(\varepsilon_{i,t}|\mathbf{X}) = 0\)</span>, where <span class="math inline">\(\mathbf{X} = [\mathbf{x}_1&#39;, \dots, \mathbf{x}_n&#39;]&#39;\)</span> with <span class="math inline">\(\mathbf{x}_i = [x_{i,1}, \dots, x_{i,T}]&#39;\)</span> (i.e., <span class="math inline">\(\mathbf{x}_i\)</span> is of dimension <span class="math inline">\(T \times 1\)</span> and <span class="math inline">\(\mathbf{X}\)</span> is of dimension <span class="math inline">\((nT) \times 1\)</span>). The disturbances <span class="math inline">\(\varepsilon_{i,t}\)</span> and the explanatory variables <span class="math inline">\(x_{i,t}\)</span> are assumed to be independent across entities <span class="math inline">\(i\)</span> and across time <span class="math inline">\(t\)</span>. However, in general, the <span class="math inline">\(\alpha_i\)</span>s may be correlated to the <span class="math inline">\(x_{i,t}\)</span>.</p>
+<p>Consider the following panel regression model: <span class="math display">\[y_{i,t} = \beta x_{i,t} + \alpha_i + \varepsilon_{i,t}, \quad i \in \{1, \dots, n\}, \quad t \in \{1, \dots, T\},\]</span> where <span class="math inline">\(x_{i,t}\)</span> and <span class="math inline">\(\beta\)</span> are scalars, where <span class="math inline">\(\boldsymbol\varepsilon\mid(\mathbf X,\boldsymbol\alpha)\sim\mathcal N(\mathbf 0,\sigma^2\mathbf{Id}_{nT})\)</span> with <span class="math inline">\(\sigma^2&gt;0\)</span>. Assume <span class="math inline">\(n\ge2\)</span>, <span class="math inline">\(nT&gt;n+1\)</span>, and that the regressor varies over time for at least one entity. Here <span class="math inline">\(\mathbf{X} = [\mathbf{x}_1&#39;, \dots, \mathbf{x}_n&#39;]&#39;\)</span> with <span class="math inline">\(\mathbf{x}_i = [x_{i,1}, \dots, x_{i,T}]&#39;\)</span> (i.e., <span class="math inline">\(\mathbf{x}_i\)</span> is of dimension <span class="math inline">\(T \times 1\)</span> and <span class="math inline">\(\mathbf{X}\)</span> is of dimension <span class="math inline">\((nT) \times 1\)</span>). The disturbances <span class="math inline">\(\varepsilon_{i,t}\)</span> and the explanatory variables <span class="math inline">\(x_{i,t}\)</span> are assumed to be independent across entities <span class="math inline">\(i\)</span> and across time <span class="math inline">\(t\)</span>. However, in general, the <span class="math inline">\(\alpha_i\)</span>s may be correlated to the <span class="math inline">\(x_{i,t}\)</span>.</p>
 <ol style="list-style-type: decimal">
 <li><p>What is called this type of model?</p></li>
 <li><p>For this question only, assume that <span class="math inline">\(\alpha_i=\alpha\)</span>. Explain how to estimate the model.</p></li>
@@ -1624,7 +1636,7 @@ Review Section <a href="Panel.html#DynPanel">5.5</a>.</p>
 <span class="math display">\[
 y_{it}=\rho y_{i,t-1}+\alpha_i+\varepsilon_{it},
 \]</span>
-where <span class="math inline">\(\varepsilon_{it}\)</span> has mean zero, variance <span class="math inline">\(\sigma^2\)</span>, and is serially uncorrelated. Initial conditions are independent of future innovations.</p>
+where <span class="math inline">\(\varepsilon_{it}\)</span> has mean zero, variance <span class="math inline">\(\sigma^2\)</span>, and is serially uncorrelated. Assume positive innovation variance, independent and identically distributed entities, and finite second moments. Within each entity, innovations are orthogonal to the individual effect and the initial outcome.</p>
 <ol style="list-style-type: decimal">
 <li>First-difference the model to remove <span class="math inline">\(\alpha_i\)</span>.</li>
 <li>Show that <span class="math inline">\(\Delta y_{i,t-1}\)</span> is correlated with <span class="math inline">\(\Delta\varepsilon_{it}\)</span>. In particular, compute <span class="math inline">\(\mathbb{C}ov(\varepsilon_{i,t-1},\varepsilon_{it}-\varepsilon_{i,t-1})\)</span>.</li>

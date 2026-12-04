@@ -3,7 +3,7 @@ id: "time-series-yule-walker"
 title: "Yule-Walker equations for an AR(2)"
 difficulty: "Advanced"
 type: "Proof"
-related: "TS"
+related: "ARsection"
 source_exercise: 50
 ---
 
@@ -24,7 +24,7 @@ where $\varepsilon_t \sim i.i.d. \mathcal{N}(0, \sigma^2)$.
 
 5.  Multiply both sides of the $x_t$'s difference equation by $x_{t-2}$ and deduce a relationship between the autocovariances $\gamma_0$, $\gamma_1$ and $\gamma_2$.
 
-6.  From (c), (d), and (e) deduce a way to compute $\gamma_0$, $\gamma_1$ and $\gamma_2$.
+6.  From (3), (4), and (5) deduce a way to compute $\gamma_0$, $\gamma_1$ and $\gamma_2$.
 
 7. Given $\gamma_0$, $\gamma_1$, and $\gamma_2$, explain how to compute $\gamma_3$.
 

@@ -1,6 +1,6 @@
 ---
 id: "basics-bayes"
-title: "Bayes rule and facial recognition"
+title: "Bayes' rule and access control"
 difficulty: "Foundation"
 type: "Calculation"
 related: "basics-bayes"
